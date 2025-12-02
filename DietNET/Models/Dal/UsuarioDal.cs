@@ -7,79 +7,61 @@ namespace DietNET.Models.Dal
     public class UsuarioDal
     {
         DbConnect DbConnect = new DbConnect();
-        public Usuario GetUsuarioLogin(string userName, string pwd)
+
+        public Usuario GetUsuarioLogin(string email, string pwd)
         {
-            string query = "SELECT * FROM Usuario WHERE UserName = @UserName AND Pwd = @Pwd";
+            string query = "SELECT NombreCompleto, PasswordHash, PasswordSalt, Email FROM Usuario WHERE Email = @Email";
+
             DbConnect.Open();
 
             using (SqlCommand command = new SqlCommand(query, DbConnect.Dbconexion))
-            { 
-                command.Parameters.AddWithValue("@UserName", userName);
-                command.Parameters.AddWithValue("@Pwd", pwd);
-            using (SqlDataReader records = command.ExecuteReader())
             {
+                command.Parameters.AddWithValue("@Email", email);
+
+                using (SqlDataReader records = command.ExecuteReader())
+                {
                     if (records.Read())
                     {
-                        // Si encuentra un registro, crea y devuelve un objeto Usuario
-                        return new Usuario
+                        var passwordHash = (byte[])records["PasswordHash"];
+                        var passwordSalt = (byte[])records["PasswordSalt"];
+
+                        if (PasswordHelper.VerifyPasswordHash(pwd, passwordHash, passwordSalt))
                         {
-                            IdUsuario = (int)records["IdUsuario"],
-                            UserName = (string)records["UserName"],
-                            Pwd = (string)records["Pwd"],
-                            Apellido = (string)records["Apellido"],
-                            Email = records["Email"] as string,
-                            FechaNacimiento = records["FechaNacimiento"] as DateTime?,
-                            Telefono = records["Telefono"] as string,
-                            Direccion = records["Direccion"] as string,
-                            Ciudad = records["Ciudad"] as string,
-                            Estado = records["Estado"] as string,
-                            CodigoPostal = records["CodigoPostal"] as string,
-                            FechaRegistro = (DateTime)records["FechaRegistro"],
-                            Activo = (bool)records["Activo"]
-                        };
+                            return new Usuario
+                            {
+                                NombreCompleto = records["NombreCompleto"].ToString(),
+                                Email = records["Email"].ToString(),
+                                PasswordHash = passwordHash,
+                                PasswordSalt = passwordSalt
+                            };
+                        }
                     }
                 }
             }
-            // Si no encuentra el usuario o ocurre un error, devuelve null
+
+            DbConnect.Close();
+
             return null;
         }
-        public Usuario CreateUsuario(string userName, string pwd)
-        {
-            string query = @"
-        INSERT INTO Usuario (UserName, Pwd)
-        VALUES (@UserName, @Pwd);";
 
-            DbConnect.Open();
+        public void CreateUsuario(Usuario usuario, string password)
+        {
+            PasswordHelper.CreatePasswordHash(password, out byte[] passwordHash, out byte[] passwordSalt);
+
+           
+                string query = @"INSERT INTO Usuario 
+                                     (NombreCompleto, Email, PasswordHash, PasswordSalt)
+                                     VALUES (@NombreCompleto, @Email, @PasswordHash, @PasswordSalt)";
 
             using (SqlCommand command = new SqlCommand(query, DbConnect.Dbconexion))
             {
-                command.Parameters.AddWithValue("@UserName", userName);
-                command.Parameters.AddWithValue("@Pwd", pwd);
-
-                // Ejecutar el INSERT y obtener el ID
-                object result = command.ExecuteScalar();
-
-                if (result != null)
-                {
-                    // Crear objeto Usuario con el ID generado
-                    Usuario usuario = new Usuario()
-                    {
-                        UserName = userName,
-                        Pwd = pwd,
-                        // Campos que no llenas quedan en null o valores por defecto
-                        FechaRegistro = DateTime.Now,
-                        Activo = true
-                    };
-
-                    return usuario;
-                }
-
+                command.Parameters.AddWithValue("@NombreCompleto", usuario.NombreCompleto);
+                command.Parameters.AddWithValue("@Email", usuario.Email);
+                command.Parameters.AddWithValue("@PasswordHash", passwordHash);
+                command.Parameters.AddWithValue("@PasswordSalt", passwordSalt);
+                DbConnect.Open();
+                command.ExecuteNonQuery();
             }
-
-            // si algo falla, devolver null
-            return null;
         }
-
-
     }
 }

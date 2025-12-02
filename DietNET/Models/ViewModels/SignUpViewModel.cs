@@ -4,9 +4,15 @@ namespace DietNET.Models.ViewModels
 {
     public class SignUpViewModel
     {
-        [Required(ErrorMessage = "El nombre de usuario es obligatorio")]
-        [StringLength(50, ErrorMessage = "El nombre de usuario no puede tener más de 50 caracteres")]
-        public string Username { get; set; }
+        [Required(ErrorMessage = "El nombre es obligatorio")]
+        [StringLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
+        public string NombreCompleto { get; set; }
+
+        [Required(ErrorMessage = "El correo electrónico es obligatorio")]
+        [EmailAddress(ErrorMessage = "Formato de correo inválido")]
+        [Display(Name = "Correo electrónico")]
+        [StringLength(100, ErrorMessage = "El correo no puede exceder los 100 caracteres")]
+        public string Email { get; set; }
 
         [Required(ErrorMessage = "La contraseña es obligatoria")]
         [DataType(DataType.Password)]

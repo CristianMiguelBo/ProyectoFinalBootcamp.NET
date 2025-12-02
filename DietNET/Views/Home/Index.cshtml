@@ -1,8 +1,15 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
-}
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+    string mensaje = "Welcome";
+
+    if (ViewBag.NombreCompleto != null)
+    {
+        mensaje = "Welcome " + ViewBag.NombreCompleto;
+    }
+    <div class="text-center">
+        <h1 class="display-4">
+            @mensaje
+        </h1>
+    </div>
+}
