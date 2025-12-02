@@ -1,5 +1,5 @@
 ﻿body {
-    background-image: url('recursos/fondo login.png');
+    background-image: url('~/recursos/fondoLogin.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -28,7 +28,7 @@
     height: 80px;
     border-radius: 50%;
     object-fit: cover;
-    background-image: url('recursos/logo login.png');
+    background-image: url('~/recursos/logoLogin.png');
     background-size: cover;
     background-position: center;
     display: inline-block;
