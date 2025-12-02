@@ -1,0 +1,79 @@
+﻿body {
+    background-image: url('recursos/fondo login.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+}
+
+.login-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    max-width: 400px;
+    width: 100%;
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-image: url('recursos/logo login.png');
+    background-size: cover;
+    background-position: center;
+    display: inline-block;
+}
+
+.eslogan {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.btniniciar-sesion {
+    color: white;
+    background-color: #343a40;
+    border-color: #343a40;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    width: 100%;
+}
+
+    .btniniciar-sesion:hover {
+        color: white;
+        background-color: #23272b;
+        border-color: #23272b;
+    }
+
+.registrarse {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+    .registrarse a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .registrarse a:hover {
+            text-decoration: underline;
+        }
