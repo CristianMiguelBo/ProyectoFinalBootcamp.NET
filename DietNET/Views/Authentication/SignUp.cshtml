@@ -1,0 +1,39 @@
+﻿@using DietNET.Models.ViewModels
+@model SignUpViewModel
+@{
+    Layout = null;
+}
+<link rel="icon" type="image/png" href="recursos/logo login.png">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="~/css/LoginEstilo.css" />
+
+<div class="login-container">
+    <div class="logo-container">
+        <div class="logo"></div>
+    </div>
+    <p class="eslogan">Cocina, comparte y organiza</p>
+
+    <form asp-action="SignUp" method="post" asp-antiforgery="true">
+        <div class="mb-3">
+            <label asp-for="Username" class="form-label">Username</label>
+            <input asp-for="Username" class="form-control" />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-5">
+            <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <div asp-validation-summary="All" class="text-danger d-grid"></div>
+        <button type="submit" class="btn btniniciar-sesion">Registrer</button>
+    </form>
+
+    
+</div>
