@@ -2,7 +2,62 @@
     ViewData["Title"] = "Home Page";
 }
 
+<link rel="stylesheet" href="~/css/Index.css" asp-append-version="true" />
+
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Descubre Nuevas Recetas</h1>
+    <p>Explora nuestra colección de deliciosas recetas para cada ocasión</p>
 </div>
+<div>
+    <div class="input-group">
+        <div class="input-group-text">
+            <i class="bi bi-search"></i>
+        </div>
+        <input type="text" class="form-control" aria-label="Text input with radio button">
+    </div>
+</div>
+<div>
+    <input type="checkbox" class="btn-check" id="btn-check-1-outlined" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-1-outlined">Desayunos</label>
+
+    <input type="checkbox" class="btn-check" id="btn-check-2-outlined" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-2-outlined">Almuerzos</label>
+
+    <input type="checkbox" class="btn-check" id="btn-check-3-outlined" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-3-outlined">Cenas</label>
+
+    <input type="checkbox" class="btn-check" id="btn-check-4-outlined" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-4-outlined">Postres</label>
+
+    <input type="checkbox" class="btn-check" id="btn-check-5-outlined" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-5-outlined">Snacks</label>
+</div>
+<div class="row g-3 g-md-4">
+    @foreach (var i in Enumerable.Range(1, 20))
+    {
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="recipe-card">
+                <span class="recipe-tag">Desayuno</span>
+
+                <div class="recipe-thumb"></div>
+
+                <div class="recipe-body">
+                    <h6 class="recipe-title mb-1">Postre @i</h6>
+                    <p class="recipe-desc mb-2">Descripción de ejemplo para receta @i.</p>
+
+                    <div class="d-flex justify-content-between recipe-meta mb-1">
+                        <span><i class="bi bi-clock"></i> 25 min</span>
+                        <span><i class="bi bi-people"></i> 4 pers</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between recipe-meta">
+                        <span><i class="bi bi-person"></i> Usuario @i</span>
+                        <span><i class="bi bi-heart-fill"></i> @(i * 10)</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    }
+</div>
+
+
