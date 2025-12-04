@@ -26,13 +26,13 @@ body {
     }
 
 #logo {
-    width: 100px;
+    width: 50px;
 }
 
 .iconosNav {
     text-align: center;
     color: black;
-    font-size: 30px;
+    font-size: 20px;
 }
 
 body > header > nav > div.container-fluid {
@@ -43,7 +43,7 @@ body > header > nav > div > div.navbar-collapse.collapse.d-sm-inline-flex.justif
     justify-content: center;
 }
 
-i:hover {
-    background-color: #ffc593;
+nav i:hover {
+    background-color: #e9f0ce;
     border-radius: 20px;
 }

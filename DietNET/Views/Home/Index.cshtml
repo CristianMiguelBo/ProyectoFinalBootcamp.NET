@@ -4,34 +4,41 @@
 
 <link rel="stylesheet" href="~/css/Index.css" asp-append-version="true" />
 
+<!--Titulo-->
 <div class="text-center">
-    <h1 class="display-4">Descubre Nuevas Recetas</h1>
+    <h1>Descubre Nuevas Recetas</h1>
     <p>Explora nuestra colección de deliciosas recetas para cada ocasión</p>
 </div>
-<div>
+
+<!--Busqueda-->
+<div class="buscador-recetas">
     <div class="input-group">
         <div class="input-group-text">
             <i class="bi bi-search"></i>
         </div>
-        <input type="text" class="form-control" aria-label="Text input with radio button">
+        <input type="text" placeholder="Buscar recetas..." class="form-control" aria-label="Text input with radio button">
     </div>
 </div>
-<div>
-    <input type="checkbox" class="btn-check" id="btn-check-1-outlined" checked autocomplete="off">
-    <label class="btn btn-outline-secondary" for="btn-check-1-outlined">Desayunos</label>
 
-    <input type="checkbox" class="btn-check" id="btn-check-2-outlined" checked autocomplete="off">
-    <label class="btn btn-outline-secondary" for="btn-check-2-outlined">Almuerzos</label>
+<!--Checkbox-->
+<div id="checkboxIndex">
+    <input type="checkbox" class="btn-check" id="btn-check-1" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-1">Desayunos</label>
 
-    <input type="checkbox" class="btn-check" id="btn-check-3-outlined" checked autocomplete="off">
-    <label class="btn btn-outline-secondary" for="btn-check-3-outlined">Cenas</label>
+    <input type="checkbox" class="btn-check" id="btn-check-2" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-2">Almuerzos</label>
 
-    <input type="checkbox" class="btn-check" id="btn-check-4-outlined" checked autocomplete="off">
-    <label class="btn btn-outline-secondary" for="btn-check-4-outlined">Postres</label>
+    <input type="checkbox" class="btn-check" id="btn-check-3" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-3">Cenas</label>
 
-    <input type="checkbox" class="btn-check" id="btn-check-5-outlined" checked autocomplete="off">
-    <label class="btn btn-outline-secondary" for="btn-check-5-outlined">Snacks</label>
+    <input type="checkbox" class="btn-check" id="btn-check-4" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-4">Postres</label>
+
+    <input type="checkbox" class="btn-check" id="btn-check-5" checked autocomplete="off">
+    <label class="btn btn-outline-secondary" for="btn-check-5">Snacks</label>
 </div>
+
+<!--Tarjetas-->
 <div class="row g-3 g-md-4">
     @foreach (var i in Enumerable.Range(1, 20))
     {
@@ -39,7 +46,9 @@
             <article class="recipe-card">
                 <span class="recipe-tag">Desayuno</span>
 
-                <div class="recipe-thumb"></div>
+                <div class="recipe-thumb">
+                    <img src="~/recursos/fondoLogin.png" alt="Imagen receta" />
+                </div>
 
                 <div class="recipe-body">
                     <h6 class="recipe-title mb-1">Postre @i</h6>
@@ -49,7 +58,7 @@
                         <span><i class="bi bi-clock"></i> 25 min</span>
                         <span><i class="bi bi-people"></i> 4 pers</span>
                     </div>
-
+                    <hr />
                     <div class="d-flex justify-content-between recipe-meta">
                         <span><i class="bi bi-person"></i> Usuario @i</span>
                         <span><i class="bi bi-heart-fill"></i> @(i * 10)</span>
