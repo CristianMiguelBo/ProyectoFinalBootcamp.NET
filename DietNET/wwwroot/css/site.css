@@ -21,6 +21,29 @@ body {
     margin-bottom: 60px;
 }
 
-body > header > nav > div > div > ul {
-        justify-content: right;
+    body > header > nav > div > div > ul {
+        justify-content: space-between;
+    }
+
+#logo {
+    width: 50px;
+}
+
+.iconosNav {
+    text-align: center;
+    color: black;
+    font-size: 20px;
+}
+
+body > header > nav > div.container-fluid {
+    padding: 0 100px;
+}
+
+body > header > nav > div > div.navbar-collapse.collapse.d-sm-inline-flex.justify-content-between > ul > li > a > div {
+    justify-content: center;
+}
+
+nav i:hover {
+    background-color: #e9f0ce;
+    border-radius: 20px;
 }

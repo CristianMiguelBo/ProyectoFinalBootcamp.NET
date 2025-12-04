@@ -15,14 +15,14 @@ namespace DietNET.Controllers
 
         public IActionResult Index()
         {
-            string NombreCompleto = HttpContext.Session.GetString("NombreCompleto");
-            if (string.IsNullOrEmpty(NombreCompleto))
+           /* string username = HttpContext.Session.GetString("Username");
+            if (string.IsNullOrEmpty(username))
             {
 
                 return RedirectToAction("Login", "Authentication");
 
             }
-            ViewBag.NombreCompleto = NombreCompleto;
+            ViewBag.Username = username;*/
 
             return View();
         }
