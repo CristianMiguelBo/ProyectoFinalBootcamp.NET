@@ -58,7 +58,7 @@ namespace DietNET.Controllers
                 Usuario usuario = new Usuario();
 
                 usuario.NombreUsuario = model.NombreCompleto;
-                usuario.EmailUsuario = model.Email;
+                usuario.EmailUsuario= model.Email;
 
                 Usuario usuarioExistente = dal.GetUsuarioLogin(usuario.EmailUsuario, model.Password);
 

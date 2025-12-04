@@ -34,13 +34,11 @@ namespace DietNET.DAL
         }
         public void CreateUsuario(Usuario usuario, string password)
         {
-            // Crear hash y salt
             PasswordHelper.CreatePasswordHash(password, out byte[] passwordHash, out byte[] passwordSalt);
 
             usuario.PasswordHash = passwordHash;
             usuario.PasswordSalt = passwordSalt;
 
-            // Insertar en la BD
             _context.Usuarios.Add(usuario);
             _context.SaveChanges();
         }
