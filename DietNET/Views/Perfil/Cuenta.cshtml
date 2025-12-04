@@ -1,5 +1,81 @@
 ﻿@{
-    ViewData["Title"] = "Perfil";
+    ViewData["Title"] = "Mi Perfil";
 }
 
 <link rel="stylesheet" href="~/css/Perfil.css" asp-append-version="true" />
+
+<div class="profile-page container py-4">
+
+    <!-- CARD PERFIL -->
+    <section class="profile-card d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+            <div class="profile-avatar">
+                <!-- Aquí podrías poner <img src="..." /> -->
+            </div>
+            <div>
+                <h4 class="mb-1">Marcos Fernandez</h4>
+                <p class="mb-1 text-muted small">italianfood@gmail.com</p>
+                <p class="mb-0">Me encanta la cocina italiana</p>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column align-items-end gap-2">
+            <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-1">
+                <i class="bi bi-pencil-square"></i> Editar Perfil
+            </button>
+            <button class="btn btn-light btn-sm">
+                <i class="bi bi-gear-fill"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="row g-3 mt-3 profile-stats">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span class="stat-label">Total Recetas</span>
+                <span class="stat-value">0</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span class="stat-label">Favoritas</span>
+                <span class="stat-value">0</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span class="stat-label">Me Gusta Recibidos</span>
+                <span class="stat-value stat-value--blue">0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABS -->
+    <section class="mt-4">
+        <div class="recipes-tabs">
+            <button class="recipes-tab active">
+                <i class="bi bi-journal-text me-1"></i> Mis Recetas
+            </button>
+            <button class="recipes-tab">
+                <i class="bi bi-heart me-1"></i> Favoritas
+            </button>
+        </div>
+    </section>
+
+    <!-- EMPTY STATE -->
+    <section class="recipes-empty mt-3">
+        <div class="recipes-empty__content text-center">
+            <div class="recipes-empty__icon">
+                <i class="bi bi-emoji-smile"></i> <!-- cambia por icono de chef si tienes -->
+            </div>
+            <p class="recipes-empty__text-muted mb-1">
+                Aún no has creado ninguna receta
+            </p>
+            <button class="btn btn-dark">
+                Crear mi primera receta
+            </button>
+        </div>
+    </section>
+
+</div>
