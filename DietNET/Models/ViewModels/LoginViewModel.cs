@@ -5,7 +5,7 @@ namespace DietNET.Models.ViewModels
     {
         [Required(ErrorMessage = "El campo Usuario es obligatorio")]
         [Display(Name = "Nombre de Usuario")]
-        public string Username { get; set; }
+        public string Email { get; set; }
 
         [Required(ErrorMessage = "El campo Contraseña es obligatorio")]
         [DataType(DataType.Password)]
