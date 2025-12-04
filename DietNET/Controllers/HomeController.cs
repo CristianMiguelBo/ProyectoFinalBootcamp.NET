@@ -19,18 +19,16 @@ namespace DietNET.Controllers
 
         public IActionResult Index()
         {
-            /* string username = HttpContext.Session.GetString("Username");
+            string username = HttpContext.Session.GetString("NombreCompleto");
              if (string.IsNullOrEmpty(username))
              {
 
                  return RedirectToAction("Login", "Authentication");
 
              }
-             ViewBag.Username = username;*/
+             ViewBag.Username = username;
 
-            UsuarioDAL dal = new UsuarioDAL(_context);
-
-            dal.GetAllUsuarios();
+            
 
             return View();
         }
