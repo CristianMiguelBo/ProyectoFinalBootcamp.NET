@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Calendario";
+}
+
+<link rel="stylesheet" href="~/css/Calendario.css" asp-append-version="true" />
+
+<!-- Titulo -->
+<div class="text-center">
+    <h1>Planificador Semanal</h1>
+    <p>Organiza tus comidas de la semana y mantén una alimentación balanceada</p>
+</div>
+
+<!-- Elección calendario -->
+<div class="week-nav text-center">
+    <button class="week-nav__btn"><i class="bi bi-arrow-left-short"></i></button>
+    <span class="week-nav__label">Semana del 3–9 nov 2025</span>
+    <button class="week-nav__btn"><i class="bi bi-arrow-right-short"></i></button>
+</div>
+
+<!-- Calendario -->
+<div class="planner-grid" id="plannerGrid"></div>
+
+<script src="~/js/Calendario.js" asp-append-version="true"></script>
+
