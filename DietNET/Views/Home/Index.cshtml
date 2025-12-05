@@ -10,21 +10,19 @@
 </div>
 
 <!--Busqueda-->
-<div class="buscador-recetas">
-    <form method="get" asp-controller="Home" asp-action="Buscar" class="mb-3">
-        <div class="input-group shadow-sm rounded-3">
-            <span class="input-group-text bg-white border-end-0">
-                <i class="bi bi-search text-muted"></i>
-            </span>
-            <input type="text"
-                   name="busqueda"
-                   placeholder="Buscar recetas..."
-                   class="form-control border-start-0"
-                   value="@Context.Request.Query["busqueda"]"
-                   aria-label="Buscar recetas" />
-        </div>
-    </form>
-</div>
+<form method="get" asp-controller="Home" asp-action="Buscar" class="buscador-recetas mb-3">
+    <div class="input-group shadow-sm rounded-3">
+        <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-search text-muted"></i>
+        </span>
+        <input type="text"
+               name="busqueda"
+               placeholder="Buscar recetas..."
+               class="form-control border-start-0"
+               value="@Context.Request.Query["busqueda"]"
+               aria-label="Buscar recetas" />
+    </div>
+</form>
 
 
 <!--Checkbox-->
@@ -52,7 +50,7 @@
     @foreach (var receta in Model)
     {
         <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-            <article class="recipe-card">
+            <a asp-area="" asp-controller="Receta" asp-action="Receta" class="no-link-style recipe-card">
                 <div class="recipe-thumb">
                     <img src="@Url.Content(receta.ImgRecetaRuta)"
                          alt="Imagen receta" />
@@ -85,9 +83,9 @@
                         <span><i class="bi bi-heart-fill"></i> @receta.MeGusta</span>
                     </div>
                 </div>
-            </article>
+            </a>
         </div>
-    }
+        }
 </div>
 
 

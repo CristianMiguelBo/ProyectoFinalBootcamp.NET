@@ -3,6 +3,7 @@ using DietNET.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using DietNET.Models.ViewModels;
 
 namespace DietNET.Controllers
 {
