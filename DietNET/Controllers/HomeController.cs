@@ -4,6 +4,7 @@ using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Diagnostics;
+using DietNET.Models.ViewModels;
 
 namespace DietNET.Controllers
 {

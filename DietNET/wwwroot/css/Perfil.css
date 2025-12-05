@@ -1,6 +1,9 @@
-﻿.profile-card {
-    border: 1px solid #ddd;
+﻿.profile-card, .stat-card, .recipes-empty {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     border-radius: 18px;
+}
+
+.profile-card {
     padding: 16px 20px;
     background: #fff;
 }
@@ -30,8 +33,6 @@
 /* Stats */
 
 .stat-card {
-    border: 1px solid #000;
-    border-radius: 18px;
     padding: 12px 16px;
     background: #fff;
     display: flex;
@@ -57,8 +58,7 @@
 /* Tabs */
 
 .recipes-tabs {
-    border-radius: 999px;
-    border: 1px solid #000;
+    border-radius: 999px !important;
     padding: 3px;
     display: flex;
     gap: 4px;
@@ -83,19 +83,16 @@
 /* Empty state */
 
 .recipes-empty {
-    border-radius: 18px;
-    border: 1px solid #000;
     padding: 30px 16px;
     background: #fff;
 }
 
-.recipes-empty__icon {
-    font-size: 2.5rem;
-    margin-bottom: 8px;
-}
-
 .recipes-empty__text-muted {
     color: #999;
+}
+
+.btn {
+    border-radius: 18px;
 }
 
 /* Responsive */
@@ -103,7 +100,7 @@
 @media (max-width: 768px) {
     .profile-card {
         flex-direction: column;
-        align-items: flex-start !important;
+        align-items: center !important;
         gap: 12px;
     }
 

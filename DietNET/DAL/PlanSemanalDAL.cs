@@ -1,0 +1,59 @@
+﻿using DietNET.Models;
+
+namespace DietNET.DAL
+{
+    public class PlanSemanalDAL
+    {
+        private readonly DietNetContext _context;
+
+        public PlanSemanalDAL(DietNetContext context)
+        {
+            _context = context;
+        }
+
+        public List<PlanSemanal> GetAllPlanSemanl()
+        {
+            // todo - Test GetAllPlanSemana
+            return _context.PlanSemanals.ToList();
+        }
+
+        public PlanSemanal GetPlanSemanalById(int idPlanSemanal)
+        {
+            // todo - Test GetPlanSemanalById
+            PlanSemanal? planSemanal = _context.PlanSemanals.Find(idPlanSemanal);
+
+            return planSemanal;
+        }
+
+        public void CreatePlanSemanal(PlanSemanal AAA)
+        {
+            // todo - Test CreatePlanSemanal
+            _context.PlanSemanals.Add(AAA);
+            _context.SaveChanges();
+        }
+
+        public void UpdatePlanSemanal(PlanSemanal planSemanalMod)
+        {
+            // todo - Test UpdatePlanSemanal
+            PlanSemanal? planSemanalUpdated = _context.PlanSemanals.Where(
+                planSemanal => planSemanal.IdPlanSemanal == planSemanalMod.IdPlanSemanal).FirstOrDefault();
+
+            if (planSemanalUpdated != null)
+                _context.Entry(planSemanalUpdated).CurrentValues.SetValues(planSemanalMod);
+
+            _context.SaveChanges();
+        }
+
+        public void DeletePlanSemanal(PlanSemanal planSemanalToRemove)
+        {
+            // todo - Test DeletePlanSemanal
+            PlanSemanal? planSemanalRemoved = _context.PlanSemanals.Where(
+                planSemanal => planSemanal.IdPlanSemanal == planSemanalToRemove.IdPlanSemanal).FirstOrDefault();
+
+            if (planSemanalRemoved != null)
+                _context.Remove(planSemanalRemoved);
+
+            _context.SaveChanges();
+        }
+    }
+}

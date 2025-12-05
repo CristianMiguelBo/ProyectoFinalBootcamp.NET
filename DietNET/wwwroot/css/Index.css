@@ -6,7 +6,7 @@
 .buscador-recetas .input-group-text {
     background-color: #f5f5f7;
     border: none;
-}
+} 
 
 .buscador-recetas .form-control {
     border: none;
@@ -67,6 +67,16 @@
     display: flex;
     flex-direction: column;
 }
+
+.no-link-style {
+    color: inherit; 
+    text-decoration: none; 
+}
+
+    .no-link-style:hover {
+        text-decoration: none; 
+        color: inherit;
+    }
 
 /* Etiqueta flotante tipo "Desayuno" */
 .recipe-tag {

@@ -67,7 +67,7 @@
     @foreach (var receta in Model.listaRecetas)
     {
         <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-            <article class="recipe-card">
+            <a asp-area="" asp-controller="Receta" asp-action="Receta" class="no-link-style recipe-card">
                 <div class="recipe-thumb">
                     <img src="@Url.Content(receta.ImgRecetaRuta)"
                          alt="Imagen receta" />
@@ -98,9 +98,9 @@
                         <span><i class="bi bi-heart-fill"></i> @receta.MeGusta</span>
                     </div>
                 </div>
-            </article>
+            </a>
         </div>
-    }
+        }
 </div>
 
 
