@@ -1,7 +1,8 @@
-using System.Diagnostics;
 using DietNET.DAL;
 using DietNET.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace DietNET.Controllers
 {
@@ -17,9 +18,11 @@ namespace DietNET.Controllers
             _context = context;
         }
 
+
+
         public IActionResult Index()
         {
-            string username = HttpContext.Session.GetString("NombreCompleto");
+            string username = HttpContext.Session.GetString("NombreUsuario");
              if (string.IsNullOrEmpty(username))
              {
 
@@ -27,12 +30,27 @@ namespace DietNET.Controllers
 
              }
              ViewBag.Username = username;
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            List<Receta> listaRecetas = recetaDAL.GetAllReceta();
 
-            
 
-            return View();
+            return View(listaRecetas);
         }
 
+        [HttpGet]
+        public IActionResult Buscar(string busqueda)
+
+        {
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            List<Receta> listaRecetas = recetaDAL.GetRecetaByName(busqueda);
+
+
+            // Devuelve la misma vista Index
+            return View("Index", listaRecetas);
+        }
+
+
+        
         public IActionResult Privacy()
         {
             return View();

@@ -11,13 +11,21 @@
 
 <!--Busqueda-->
 <div class="buscador-recetas">
-    <div class="input-group">
-        <div class="input-group-text">
-            <i class="bi bi-search"></i>
+    <form method="get" asp-controller="Home" asp-action="Buscar" class="mb-3">
+        <div class="input-group shadow-sm rounded-3">
+            <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-search text-muted"></i>
+            </span>
+            <input type="text"
+                   name="busqueda"
+                   placeholder="Buscar recetas..."
+                   class="form-control border-start-0"
+                   value="@Context.Request.Query["busqueda"]"
+                   aria-label="Buscar recetas" />
         </div>
-        <input type="text" placeholder="Buscar recetas..." class="form-control" aria-label="Text input with radio button">
-    </div>
+    </form>
 </div>
+
 
 <!--Checkbox-->
 <div id="checkboxIndex">
@@ -38,29 +46,43 @@
 </div>
 
 <!--Tarjetas-->
+@model IEnumerable<DietNET.Models.Receta>
+
 <div class="row g-3 g-md-4">
-    @foreach (var i in Enumerable.Range(1, 20))
+    @foreach (var receta in Model)
     {
         <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
             <article class="recipe-card">
-                <span class="recipe-tag">Desayuno</span>
-
                 <div class="recipe-thumb">
-                    <img src="~/recursos/fondoLogin.png" alt="Imagen receta" />
+                    <img src="@Url.Content(receta.ImgRecetaRuta)"
+                         alt="Imagen receta" />
+
+                    <span class="recipe-tag">
+                        @(receta.RecetaTipoComida
+                                            .FirstOrDefault()?
+                                            .FkidTipoComidaNavigation?
+                                            .DescripcionTipoComida
+                                            ?? "Sin categoría")
+                </span>
+
                 </div>
 
                 <div class="recipe-body">
-                    <h6 class="recipe-title mb-1">Postre @i</h6>
-                    <p class="recipe-desc mb-2">Descripción de ejemplo para receta @i.</p>
+                    <h6 class="recipe-title mb-1">@receta.Titulo</h6>
+                    <p class="recipe-desc mb-2">
+                        @receta.Descripcion
+                    </p>
 
                     <div class="d-flex justify-content-between recipe-meta mb-1">
-                        <span><i class="bi bi-clock"></i> 25 min</span>
-                        <span><i class="bi bi-people"></i> 4 pers</span>
+                        <span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
+                        <span><i class="bi bi-people"></i> @receta.Comensales pers</span>
                     </div>
                     <hr />
                     <div class="d-flex justify-content-between recipe-meta">
-                        <span><i class="bi bi-person"></i> Usuario @i</span>
-                        <span><i class="bi bi-heart-fill"></i> @(i * 10)</span>
+                        <span>
+                            <i class="bi bi-person"></i> @receta.FkidUsuarioNavigation.NombreUsuario
+                        </span>
+                        <span><i class="bi bi-heart-fill"></i> @receta.MeGusta</span>
                     </div>
                 </div>
             </article>

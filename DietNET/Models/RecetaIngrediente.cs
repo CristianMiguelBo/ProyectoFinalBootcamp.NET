@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace DietNET.Models;
 
-public partial class RecetasIngrediente
+public partial class RecetaIngrediente
 {
     public int IdRecetasIngredientes { get; set; }
 
@@ -19,7 +19,7 @@ public partial class RecetasIngrediente
 
     public virtual Ingrediente FkidIngredienteNavigation { get; set; }
 
-    public virtual Recetum FkidRecetaNavigation { get; set; }
+    public virtual Receta FkidRecetaNavigation { get; set; }
 
-    public virtual Unidad FkidUnidadNavigation { get; set; }
+    public virtual Unidade FkidUnidadNavigation { get; set; }
 }

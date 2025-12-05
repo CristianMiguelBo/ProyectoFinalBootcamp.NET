@@ -19,15 +19,15 @@
    "T4TemplatePath": null,
    "Tables": [
       {
-         "Name": "[dbo].[Alergeno]",
+         "Name": "[dbo].[AlergenoIngredientes]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[AlergenoIngrediente]",
+         "Name": "[dbo].[Alergenos]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[CategoriaIngredienteRestriccion]",
+         "Name": "[dbo].[CategoriaIngredienteRestricciones]",
          "ObjectType": 0
       },
       {
@@ -35,19 +35,19 @@
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[DiaSemana]",
+         "Name": "[dbo].[DiaSemanas]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Dificultad]",
+         "Name": "[dbo].[Dificultades]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[EntradaPlan]",
+         "Name": "[dbo].[EntradaPlanes]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[IngredienteCategoriaIngrediente]",
+         "Name": "[dbo].[IngredienteCategoriaIngredientes]",
          "ObjectType": 0
       },
       {
@@ -55,7 +55,7 @@
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[PasosReceta]",
+         "Name": "[dbo].[PasoRecetas]",
          "ObjectType": 0
       },
       {
@@ -63,15 +63,15 @@
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Receta]",
+         "Name": "[dbo].[RecetaIngredientes]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[RecetasIngredientes]",
+         "Name": "[dbo].[Recetas]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[RecetaTipoComida]",
+         "Name": "[dbo].[RecetaTipoComidas]",
          "ObjectType": 0
       },
       {
@@ -79,27 +79,27 @@
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[TipoComida]",
+         "Name": "[dbo].[TipoComidas]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Unidad]",
+         "Name": "[dbo].[Unidades]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Usuario]",
+         "Name": "[dbo].[UsuarioAlergenos]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[UsuarioAlergeno]",
+         "Name": "[dbo].[UsuarioRecetaFavoritas]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[UsuarioRecetaFavorita]",
+         "Name": "[dbo].[UsuarioRestricciones]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[UsuarioRestriccion]",
+         "Name": "[dbo].[Usuarios]",
          "ObjectType": 0
       }
    ],

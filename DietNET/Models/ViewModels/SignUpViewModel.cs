@@ -6,13 +6,13 @@ namespace DietNET.Models.ViewModels
     {
         [Required(ErrorMessage = "El nombre es obligatorio")]
         [StringLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
-        public string NombreCompleto { get; set; }
+        public string NombreUsuario { get; set; }
 
         [Required(ErrorMessage = "El correo electrónico es obligatorio")]
         [EmailAddress(ErrorMessage = "Formato de correo inválido")]
         [Display(Name = "Correo electrónico")]
         [StringLength(100, ErrorMessage = "El correo no puede exceder los 100 caracteres")]
-        public string Email { get; set; }
+        public string EmailUsuario { get; set; }
 
         [Required(ErrorMessage = "La contraseña es obligatoria")]
         [DataType(DataType.Password)]

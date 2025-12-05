@@ -11,6 +11,14 @@ namespace DietNET.DAL
             _context = context;
         }
 
+        public Usuario GetUsuarioById(int idUsuario)
+        {
+            // Busca por clave primaria (IdUsuario)
+            var usuario = _context.Usuarios.Find(idUsuario);
+
+            return usuario; // Devuelve null si no existe
+        }
+
         public Usuario GetUsuarioLogin(string email, string pwd)
         {
             // Buscar usuario por email

@@ -11,5 +11,5 @@ public partial class DiaSemana
 
     public string DescripcionDiaSemana { get; set; }
 
-    public virtual ICollection<EntradaPlan> EntradaPlans { get; set; } = new List<EntradaPlan>();
+    public virtual ICollection<EntradaPlane> EntradaPlanes { get; set; } = new List<EntradaPlane>();
 }

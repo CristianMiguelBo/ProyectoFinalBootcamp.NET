@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace DietNET.Models;
 
-public partial class EntradaPlan
+public partial class EntradaPlane
 {
     public int IdEntradaPlan { get; set; }
 
@@ -25,7 +25,7 @@ public partial class EntradaPlan
 
     public virtual PlanSemanal FkplanSemanalNavigation { get; set; }
 
-    public virtual Recetum FkrecetaNavigation { get; set; }
+    public virtual Receta FkrecetaNavigation { get; set; }
 
-    public virtual TipoComidum FktipoComidaNavigation { get; set; }
+    public virtual TipoComida FktipoComidaNavigation { get; set; }
 }

@@ -5,15 +5,17 @@ using System.Collections.Generic;
 
 namespace DietNET.Models;
 
-public partial class UsuarioRestriccion
+public partial class UsuarioRecetaFavorita
 {
-    public int IdUsuarioRestriccion { get; set; }
+    public int IdUsuarioRecetaFavorita { get; set; }
 
     public int FkidUsuario { get; set; }
 
-    public int FkidRestriccion { get; set; }
+    public int FkidReceta { get; set; }
 
-    public virtual Restriccione FkidRestriccionNavigation { get; set; }
+    public DateOnly? FechaAgregado { get; set; }
+
+    public virtual Receta FkidRecetaNavigation { get; set; }
 
     public virtual Usuario FkidUsuarioNavigation { get; set; }
 }
