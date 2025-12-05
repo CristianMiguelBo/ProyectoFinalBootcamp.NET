@@ -21,8 +21,6 @@ public partial class Ingrediente
 
     public virtual CategoriaIngrediente FkidCategoriaIngredientesNavigation { get; set; }
 
-    public virtual CategoriaIngrediente FkidCategoriaIngredientesNavigation { get; set; }
-
     public virtual ICollection<IngredienteCategoriaIngrediente> IngredienteCategoriaIngredientes { get; set; } = new List<IngredienteCategoriaIngrediente>();
 
     public virtual ICollection<RecetaIngrediente> RecetaIngredientes { get; set; } = new List<RecetaIngrediente>();
