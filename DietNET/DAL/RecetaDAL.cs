@@ -69,6 +69,7 @@ namespace DietNET.DAL
             }
 
             return query.ToList();
+        }
 
         public void CreateReceta(Receta receta)
         {
