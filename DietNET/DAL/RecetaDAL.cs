@@ -14,12 +14,12 @@ namespace DietNET.DAL
 
         public List<Receta> GetAllReceta()
         {
-            var recetas = _context.Recetas
-    .Include(r => r.FkidUsuarioNavigation)
-    .ToList();
-            return recetas;
+            return _context.Recetas
+                .Include(r => r.FkidUsuarioNavigation)                        // ← NECESARIO
+                .Include(r => r.RecetaTipoComida)
+                    .ThenInclude(tc => tc.FkidTipoComidaNavigation)
+                .ToList();
         }
-
         public List<Receta> GetRecetaByName(string nombre)
         {
 
@@ -37,5 +37,30 @@ namespace DietNET.DAL
             }
             return recetasQuery.ToList();
         }
+        public List<Receta> GetRecetasFiltradas(string busqueda, int[] categorias)
+        {
+            var query = _context.Recetas
+                .Include(r => r.RecetaTipoComida)
+                    .ThenInclude(rt => rt.FkidTipoComidaNavigation)
+                .Include(r => r.FkidUsuarioNavigation)
+                .AsQueryable();
+
+            // Filtro por texto
+            if (!string.IsNullOrEmpty(busqueda))
+            {
+                query = query.Where(r => r.Titulo.Contains(busqueda) ||
+                                         r.Descripcion.Contains(busqueda));
+            }
+
+            // Filtro por categorías (TipoComida)
+            if (categorias != null && categorias.Length > 0)
+            {
+                query = query.Where(r =>
+                    r.RecetaTipoComida.Any(rt => categorias.Contains(rt.FkidTipoComida)));
+            }
+
+            return query.ToList();
+        }
+
     }
 }
