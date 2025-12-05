@@ -1,0 +1,124 @@
+﻿.recipe-tag {
+    border-radius: 999px;
+    border: 1px solid #000;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    background: #fff;
+}
+
+.recipe-hero-meta i {
+    font-size: 1rem;
+}
+
+body > div > main > div > section > div.recipe-hero-info > div.mb-4 > span {
+    height: 25px;
+}
+
+
+/* contenedor de imagen tipo placeholder */
+.recipe-hero, .author-box, .ingredients-box, .preparation-box {
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+    /* --- Caja autor + likes --- */
+
+    /* Botón "Me gusta" tipo píldora */
+
+    .author-box .btn {
+        border-radius: 999px;
+        border-color: #e3e3e3;
+        background-color: #ffffff;
+        font-size: 0.9rem;
+        padding: 0.35rem 1rem;
+    }
+
+        .author-box .btn i {
+            font-size: 1rem;
+        }
+
+        .author-box .btn:hover {
+            background-color: #f7f7f7;
+        }
+
+/* --- Cajas de Ingredientes / Preparación --- */
+
+    /* Títulos */
+
+    .ingredients-box h4,
+    .preparation-box h4 {
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    /* --- Lista de ingredientes: puntos naranjas --- */
+
+    .ingredients-box ul {
+        margin: 0;
+        padding-left: 0;
+    }
+
+        .ingredients-box ul li {
+            position: relative;
+            list-style: none;
+            padding-left: 1.4rem;
+            margin-bottom: 0.35rem;
+        }
+
+            .ingredients-box ul li::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0.55rem;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background-color: #ff7a1a; /* naranja */
+            }
+
+    /* --- Lista de preparación: pasos numerados en círculo naranja --- */
+
+    .preparation-box ol {
+        margin: 0;
+        padding-left: 0;
+        list-style: none;
+        counter-reset: step;
+    }
+
+        .preparation-box ol li {
+            position: relative;
+            counter-increment: step;
+            padding-left: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+            .preparation-box ol li::before {
+                content: counter(step);
+                position: absolute;
+                left: 0;
+                top: 0.15rem;
+                width: 1.6rem;
+                height: 1.6rem;
+                border-radius: 50%;
+                background-color: #ff7a1a;
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 600;
+                font-size: 0.9rem;
+            }
+
+/* --- Responsive --- */
+
+@media (max-width: 768px) {
+    .author-box {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.75rem;
+    }
+
+    .recipe-hero {
+        border-radius: 18px;
+    }
+}

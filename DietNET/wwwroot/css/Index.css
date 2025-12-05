@@ -68,6 +68,16 @@
     flex-direction: column;
 }
 
+.no-link-style {
+    color: inherit; 
+    text-decoration: none; 
+}
+
+    .no-link-style:hover {
+        text-decoration: none; 
+        color: inherit;
+    }
+
 /* Etiqueta flotante tipo "Desayuno" */
 .recipe-tag {
     position: absolute;

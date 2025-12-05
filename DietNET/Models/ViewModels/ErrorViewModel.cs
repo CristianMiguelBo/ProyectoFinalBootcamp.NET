@@ -1,4 +1,4 @@
-namespace DietNET.Models
+namespace DietNET.Models.ViewModels
 {
     public class ErrorViewModel
     {
