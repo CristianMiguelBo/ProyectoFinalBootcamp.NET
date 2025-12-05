@@ -66,7 +66,7 @@ namespace DietNET.DAL
 
         public void DeleteReceta(Receta receta)
         {
-            // todo - Test DeleteUsuario
+            // todo - Test DeleteReceta
             Receta? recetaToRemove = _context.Recetas.Where(r => r.IdReceta == receta.IdReceta).FirstOrDefault();
 
             if (recetaToRemove != null)
