@@ -11,6 +11,11 @@ namespace DietNET.DAL
             _context = context;
         }
 
+        public List<Usuario> GetAllUsuarios()
+        {
+            return _context.Usuarios.ToList();
+        }
+
         public Usuario GetUsuarioById(int idUsuario)
         {
             // Busca por clave primaria (IdUsuario)
@@ -48,6 +53,28 @@ namespace DietNET.DAL
             usuario.PasswordSalt = passwordSalt;
 
             _context.Usuarios.Add(usuario);
+            _context.SaveChanges();
+        }
+
+        public void UpdateUsuario(Usuario usuarioMod)
+        {
+            // todo - Test UpdateUsuario
+            Usuario? usuarioUpdated = _context.Usuarios.Where(user => user.IdUsuario == usuarioMod.IdUsuario).FirstOrDefault();
+
+            if (usuarioUpdated != null)
+                _context.Entry(usuarioUpdated).CurrentValues.SetValues(usuarioMod);
+
+            _context.SaveChanges();
+        }
+
+        public void DeleteUsuario(Usuario usuario)
+        {
+            // todo - Test DeleteUsuario
+            Usuario? usuarioToRemove = _context.Usuarios.Where(user => user.IdUsuario == usuario.IdUsuario).FirstOrDefault();
+
+            if (usuarioToRemove != null)
+                _context.Remove(usuarioToRemove);
+
             _context.SaveChanges();
         }
 
