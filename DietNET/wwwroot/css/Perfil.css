@@ -1,1 +1,113 @@
-﻿
+﻿.profile-card {
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    padding: 16px 20px;
+    background: #fff;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffaf3f, #ff7a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.profile-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+    .profile-meta i {
+        margin-right: 4px;
+    }
+
+/* Stats */
+
+.stat-card {
+    border: 1px solid #000;
+    border-radius: 18px;
+    padding: 12px 16px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 90px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    color: #ff7a1a;
+    margin-top: 8px;
+}
+
+.stat-value--blue {
+    color: #007bff;
+}
+
+/* Tabs */
+
+.recipes-tabs {
+    border-radius: 999px;
+    border: 1px solid #000;
+    padding: 3px;
+    display: flex;
+    gap: 4px;
+    background: #f7f7f7;
+}
+
+.recipes-tab {
+    flex: 1;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+    .recipes-tab.active {
+        background: #fff;
+        border: 1px solid #000;
+    }
+
+/* Empty state */
+
+.recipes-empty {
+    border-radius: 18px;
+    border: 1px solid #000;
+    padding: 30px 16px;
+    background: #fff;
+}
+
+.recipes-empty__icon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.recipes-empty__text-muted {
+    color: #999;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .profile-card {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 12px;
+    }
+
+    .profile-meta {
+        flex-wrap: wrap;
+    }
+}

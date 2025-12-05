@@ -8,8 +8,6 @@ namespace DietNET.Models;
 
 public partial class DietNetContext : DbContext
 {
-    public DietNetContext() { }
-
     public DietNetContext(DbContextOptions<DietNetContext> options)
         : base(options)
     {
@@ -61,11 +59,10 @@ public partial class DietNetContext : DbContext
     {
         modelBuilder.Entity<Alergeno>(entity =>
         {
-            entity.HasKey(e => e.IdAlergeno).HasName("PK__Alergeno__BCA6ED546B3C2BD1");
+            entity.HasKey(e => e.IdAlergeno).HasName("PK__Alergeno__BCA6ED54B4BB101F");
 
             entity.ToTable("Alergeno");
 
-            entity.Property(e => e.IdAlergeno).ValueGeneratedNever();
             entity.Property(e => e.DescripcionAlergeno)
                 .HasMaxLength(30)
                 .IsFixedLength();
@@ -73,30 +70,28 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<AlergenoIngrediente>(entity =>
         {
-            entity.HasKey(e => e.IdAlergenoIngrediente).HasName("PK__Alergeno__207DAE6D64D5AD84");
+            entity.HasKey(e => e.IdAlergenoIngrediente).HasName("PK__Alergeno__207DAE6DED83069A");
 
             entity.ToTable("AlergenoIngrediente");
 
-            entity.Property(e => e.IdAlergenoIngrediente).ValueGeneratedNever();
             entity.Property(e => e.FkidAlergeno).HasColumnName("FKIdAlergeno");
             entity.Property(e => e.FkidIngrediente).HasColumnName("FKIdIngrediente");
 
             entity.HasOne(d => d.FkidAlergenoNavigation).WithMany(p => p.AlergenoIngredientes)
                 .HasForeignKey(d => d.FkidAlergeno)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__AlergenoI__FKIdA__6E01572D");
+                .HasConstraintName("FK__AlergenoI__FKIdA__6EF57B66");
 
             entity.HasOne(d => d.FkidIngredienteNavigation).WithMany(p => p.AlergenoIngredientes)
                 .HasForeignKey(d => d.FkidIngrediente)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__AlergenoI__FKIdI__6EF57B66");
+                .HasConstraintName("FK__AlergenoI__FKIdI__6FE99F9F");
         });
 
         modelBuilder.Entity<CategoriaIngrediente>(entity =>
         {
-            entity.HasKey(e => e.IdCategoriaIngredientes).HasName("PK__Categori__6987132CB86E12BA");
+            entity.HasKey(e => e.IdCategoriaIngredientes).HasName("PK__Categori__6987132C69227F7E");
 
-            entity.Property(e => e.IdCategoriaIngredientes).ValueGeneratedNever();
             entity.Property(e => e.DescripcionCategoriaIngredientes)
                 .HasMaxLength(30)
                 .IsUnicode(false);
@@ -104,32 +99,30 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<CategoriaIngredienteRestriccion>(entity =>
         {
-            entity.HasKey(e => e.IdCategoriaIngredienteRestriccion).HasName("PK__Categori__329B195EC15556E7");
+            entity.HasKey(e => e.IdCategoriaIngredienteRestriccion).HasName("PK__Categori__329B195EC9F4AFDB");
 
             entity.ToTable("CategoriaIngredienteRestriccion");
 
-            entity.Property(e => e.IdCategoriaIngredienteRestriccion).ValueGeneratedNever();
             entity.Property(e => e.FkidCategoriaIngrediente).HasColumnName("FKIdCategoriaIngrediente");
             entity.Property(e => e.FkidRestriccion).HasColumnName("FKIdRestriccion");
 
             entity.HasOne(d => d.FkidCategoriaIngredienteNavigation).WithMany(p => p.CategoriaIngredienteRestriccions)
                 .HasForeignKey(d => d.FkidCategoriaIngrediente)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Categoria__FKIdC__71D1E811");
+                .HasConstraintName("FK__Categoria__FKIdC__72C60C4A");
 
             entity.HasOne(d => d.FkidRestriccionNavigation).WithMany(p => p.CategoriaIngredienteRestriccions)
                 .HasForeignKey(d => d.FkidRestriccion)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Categoria__FKIdR__72C60C4A");
+                .HasConstraintName("FK__Categoria__FKIdR__73BA3083");
         });
 
         modelBuilder.Entity<DiaSemana>(entity =>
         {
-            entity.HasKey(e => e.IdDiaSemana).HasName("PK__DiaSeman__7A209B4ED33BDF9C");
+            entity.HasKey(e => e.IdDiaSemana).HasName("PK__DiaSeman__7A209B4E0918FCF5");
 
             entity.ToTable("DiaSemana");
 
-            entity.Property(e => e.IdDiaSemana).ValueGeneratedNever();
             entity.Property(e => e.DescripcionDiaSemana)
                 .HasMaxLength(30)
                 .IsFixedLength();
@@ -137,21 +130,19 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<Dificultad>(entity =>
         {
-            entity.HasKey(e => e.IdDificultad).HasName("PK__Dificult__EAAC3315E67B755D");
+            entity.HasKey(e => e.IdDificultad).HasName("PK__Dificult__EAAC33158610F52E");
 
             entity.ToTable("Dificultad");
 
-            entity.Property(e => e.IdDificultad).ValueGeneratedNever();
             entity.Property(e => e.DescripcionDificultad).HasMaxLength(40);
         });
 
         modelBuilder.Entity<EntradaPlan>(entity =>
         {
-            entity.HasKey(e => e.IdEntradaPlan).HasName("PK__EntradaP__FB4BC88952845C01");
+            entity.HasKey(e => e.IdEntradaPlan).HasName("PK__EntradaP__FB4BC8898F6E638A");
 
             entity.ToTable("EntradaPlan");
 
-            entity.Property(e => e.IdEntradaPlan).ValueGeneratedNever();
             entity.Property(e => e.FkdiaSemana).HasColumnName("FKDiaSemana");
             entity.Property(e => e.Fkingrediente).HasColumnName("FKIngrediente");
             entity.Property(e => e.FkplanSemanal).HasColumnName("FKPlanSemanal");
@@ -160,64 +151,66 @@ public partial class DietNetContext : DbContext
 
             entity.HasOne(d => d.FkdiaSemanaNavigation).WithMany(p => p.EntradaPlans)
                 .HasForeignKey(d => d.FkdiaSemana)
-                .HasConstraintName("FK__EntradaPl__FKDia__5812160E");
+                .HasConstraintName("FK__EntradaPl__FKDia__59063A47");
 
             entity.HasOne(d => d.FkingredienteNavigation).WithMany(p => p.EntradaPlans)
                 .HasForeignKey(d => d.Fkingrediente)
-                .HasConstraintName("FK__EntradaPl__FKIng__5AEE82B9");
+                .HasConstraintName("FK__EntradaPl__FKIng__5BE2A6F2");
 
             entity.HasOne(d => d.FkplanSemanalNavigation).WithMany(p => p.EntradaPlans)
                 .HasForeignKey(d => d.FkplanSemanal)
-                .HasConstraintName("FK__EntradaPl__FKPla__571DF1D5");
+                .HasConstraintName("FK__EntradaPl__FKPla__5812160E");
 
             entity.HasOne(d => d.FkrecetaNavigation).WithMany(p => p.EntradaPlans)
                 .HasForeignKey(d => d.Fkreceta)
-                .HasConstraintName("FK__EntradaPl__FKRec__59FA5E80");
+                .HasConstraintName("FK__EntradaPl__FKRec__5AEE82B9");
 
             entity.HasOne(d => d.FktipoComidaNavigation).WithMany(p => p.EntradaPlans)
                 .HasForeignKey(d => d.FktipoComida)
-                .HasConstraintName("FK__EntradaPl__FKTip__59063A47");
+                .HasConstraintName("FK__EntradaPl__FKTip__59FA5E80");
         });
 
         modelBuilder.Entity<Ingrediente>(entity =>
         {
-            entity.HasKey(e => e.IdIngredientes).HasName("PK__Ingredie__D74B368BC80F08CE");
+            entity.HasKey(e => e.IdIngredientes).HasName("PK__Ingredie__D74B368B8BCEB32F");
 
-            entity.Property(e => e.IdIngredientes).ValueGeneratedNever();
+            entity.Property(e => e.FkidCategoriaIngredientes).HasColumnName("FKIdCategoriaIngredientes");
             entity.Property(e => e.KcalX100gr)
                 .HasColumnType("decimal(5, 2)")
                 .HasColumnName("KCalX100gr");
             entity.Property(e => e.NombreIngredientes)
                 .HasMaxLength(100)
                 .IsUnicode(false);
+
+            entity.HasOne(d => d.FkidCategoriaIngredientesNavigation).WithMany(p => p.Ingredientes)
+                .HasForeignKey(d => d.FkidCategoriaIngredientes)
+                .HasConstraintName("FK__Ingredien__FKIdC__4AB81AF0");
         });
 
         modelBuilder.Entity<IngredienteCategoriaIngrediente>(entity =>
         {
-            entity.HasKey(e => e.IdIngredienteCategoriaIngrediente).HasName("PK__Ingredie__948F7627EE15BA2B");
+            entity.HasKey(e => e.IdIngredienteCategoriaIngrediente).HasName("PK__Ingredie__948F7627FEDF2F89");
 
             entity.ToTable("IngredienteCategoriaIngrediente");
 
-            entity.Property(e => e.IdIngredienteCategoriaIngrediente).ValueGeneratedNever();
             entity.Property(e => e.FkidCategoriaIngrediente).HasColumnName("FKIdCategoriaIngrediente");
             entity.Property(e => e.FkidIngrediente).HasColumnName("FKIdIngrediente");
 
             entity.HasOne(d => d.FkidCategoriaIngredienteNavigation).WithMany(p => p.IngredienteCategoriaIngredientes)
                 .HasForeignKey(d => d.FkidCategoriaIngrediente)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Ingredien__FKIdC__76969D2E");
+                .HasConstraintName("FK__Ingredien__FKIdC__778AC167");
 
             entity.HasOne(d => d.FkidIngredienteNavigation).WithMany(p => p.IngredienteCategoriaIngredientes)
                 .HasForeignKey(d => d.FkidIngrediente)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Ingredien__FKIdI__75A278F5");
+                .HasConstraintName("FK__Ingredien__FKIdI__76969D2E");
         });
 
         modelBuilder.Entity<PasosRecetum>(entity =>
         {
-            entity.HasKey(e => e.IdPasosReceta).HasName("PK__PasosRec__3A6D953DD0F4F904");
+            entity.HasKey(e => e.IdPasosReceta).HasName("PK__PasosRec__3A6D953D75F9A0AA");
 
-            entity.Property(e => e.IdPasosReceta).ValueGeneratedNever();
             entity.Property(e => e.DescripcionPaso)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -230,11 +223,10 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<PlanSemanal>(entity =>
         {
-            entity.HasKey(e => e.IdPlanSemanal).HasName("PK__PlanSema__B3AEE5759ECD6C28");
+            entity.HasKey(e => e.IdPlanSemanal).HasName("PK__PlanSema__B3AEE575EE86AE53");
 
             entity.ToTable("PlanSemanal");
 
-            entity.Property(e => e.IdPlanSemanal).ValueGeneratedNever();
             entity.Property(e => e.FkidUsuario).HasColumnName("FKIdUsuario");
 
             entity.HasOne(d => d.FkidUsuarioNavigation).WithMany(p => p.PlanSemanals)
@@ -244,28 +236,26 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<RecetaTipoComidum>(entity =>
         {
-            entity.HasKey(e => e.IdRecetaTipoComida).HasName("PK__RecetaTi__B2D0C50CE374BA3C");
+            entity.HasKey(e => e.IdRecetaTipoComida).HasName("PK__RecetaTi__B2D0C50C13DFBC27");
 
-            entity.Property(e => e.IdRecetaTipoComida).ValueGeneratedNever();
             entity.Property(e => e.FkidReceta).HasColumnName("FKIdReceta");
             entity.Property(e => e.FkidTipoComida).HasColumnName("FKIdTipoComida");
 
             entity.HasOne(d => d.FkidRecetaNavigation).WithMany(p => p.RecetaTipoComida)
                 .HasForeignKey(d => d.FkidReceta)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__RecetaTip__FKIdR__6A30C649");
+                .HasConstraintName("FK__RecetaTip__FKIdR__6B24EA82");
 
             entity.HasOne(d => d.FkidTipoComidaNavigation).WithMany(p => p.RecetaTipoComida)
                 .HasForeignKey(d => d.FkidTipoComida)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__RecetaTip__FKIdT__6B24EA82");
+                .HasConstraintName("FK__RecetaTip__FKIdT__6C190EBB");
         });
 
         modelBuilder.Entity<RecetasIngrediente>(entity =>
         {
-            entity.HasKey(e => e.IdRecetasIngredientes).HasName("PK__RecetasI__45F2873BCC5CA825");
+            entity.HasKey(e => e.IdRecetasIngredientes).HasName("PK__RecetasI__45F2873BB933C6DD");
 
-            entity.Property(e => e.IdRecetasIngredientes).ValueGeneratedNever();
             entity.Property(e => e.Cantidad).HasColumnType("decimal(6, 2)");
             entity.Property(e => e.FkidIngrediente).HasColumnName("FKIdIngrediente");
             entity.Property(e => e.FkidReceta).HasColumnName("FKIdReceta");
@@ -273,22 +263,21 @@ public partial class DietNetContext : DbContext
 
             entity.HasOne(d => d.FkidIngredienteNavigation).WithMany(p => p.RecetasIngredientes)
                 .HasForeignKey(d => d.FkidIngrediente)
-                .HasConstraintName("FK__RecetasIn__FKIdI__4D94879B");
+                .HasConstraintName("FK__RecetasIn__FKIdI__5070F446");
 
             entity.HasOne(d => d.FkidRecetaNavigation).WithMany(p => p.RecetasIngredientes)
                 .HasForeignKey(d => d.FkidReceta)
-                .HasConstraintName("FK__RecetasIn__FKIdR__4CA06362");
+                .HasConstraintName("FK__RecetasIn__FKIdR__4F7CD00D");
 
             entity.HasOne(d => d.FkidUnidadNavigation).WithMany(p => p.RecetasIngredientes)
                 .HasForeignKey(d => d.FkidUnidad)
-                .HasConstraintName("FK__RecetasIn__FKIdU__4E88ABD4");
+                .HasConstraintName("FK__RecetasIn__FKIdU__5165187F");
         });
 
         modelBuilder.Entity<Recetum>(entity =>
         {
-            entity.HasKey(e => e.IdReceta).HasName("PK__Receta__2CEFF157E561DE4E");
+            entity.HasKey(e => e.IdReceta).HasName("PK__Receta__2CEFF1578B4461B9");
 
-            entity.Property(e => e.IdReceta).ValueGeneratedNever();
             entity.Property(e => e.FkidDificultad).HasColumnName("FKIdDificultad");
             entity.Property(e => e.FkidUsuario).HasColumnName("FKIdUsuario");
             entity.Property(e => e.ImgRecetaRuta).HasMaxLength(200);
@@ -305,9 +294,8 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<Restriccione>(entity =>
         {
-            entity.HasKey(e => e.IdRestriccion).HasName("PK__Restricc__B237C62CD2A2B35A");
+            entity.HasKey(e => e.IdRestriccion).HasName("PK__Restricc__B237C62CA5C0A58F");
 
-            entity.Property(e => e.IdRestriccion).ValueGeneratedNever();
             entity.Property(e => e.DescripcionRestriccion)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -318,9 +306,8 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<TipoComidum>(entity =>
         {
-            entity.HasKey(e => e.IdTipoComida).HasName("PK__TipoComi__D51C8A94EF1FCF31");
+            entity.HasKey(e => e.IdTipoComida).HasName("PK__TipoComi__D51C8A9485A5215C");
 
-            entity.Property(e => e.IdTipoComida).ValueGeneratedNever();
             entity.Property(e => e.DescripcionTipoComida)
                 .HasMaxLength(40)
                 .IsFixedLength();
@@ -328,11 +315,10 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<Unidad>(entity =>
         {
-            entity.HasKey(e => e.IdUnidad).HasName("PK__Unidad__437725E6DCA0755C");
+            entity.HasKey(e => e.IdUnidad).HasName("PK__Unidad__437725E63845E86C");
 
             entity.ToTable("Unidad");
 
-            entity.Property(e => e.IdUnidad).ValueGeneratedNever();
             entity.Property(e => e.DescripcionUnidad)
                 .HasMaxLength(20)
                 .IsUnicode(false);
@@ -340,11 +326,10 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<Usuario>(entity =>
         {
-            entity.HasKey(e => e.IdUsuario).HasName("PK__Usuario__5B65BF97B7AD9F90");
+            entity.HasKey(e => e.IdUsuario).HasName("PK__Usuario__5B65BF97ECCA8AD7");
 
             entity.ToTable("Usuario");
 
-            entity.Property(e => e.IdUsuario).ValueGeneratedNever();
             entity.Property(e => e.EmailUsuario)
                 .IsRequired()
                 .HasMaxLength(50)
@@ -367,30 +352,28 @@ public partial class DietNetContext : DbContext
 
         modelBuilder.Entity<UsuarioAlergeno>(entity =>
         {
-            entity.HasKey(e => e.IdUsuarioAlergeno).HasName("PK__UsuarioA__60D486F5D3F3E2B9");
+            entity.HasKey(e => e.IdUsuarioAlergeno).HasName("PK__UsuarioA__60D486F59C4572D0");
 
             entity.ToTable("UsuarioAlergeno");
 
-            entity.Property(e => e.IdUsuarioAlergeno).ValueGeneratedNever();
             entity.Property(e => e.FkidAlergeno).HasColumnName("FKIdAlergeno");
             entity.Property(e => e.FkidUsuario).HasColumnName("FKIdUsuario");
 
             entity.HasOne(d => d.FkidAlergenoNavigation).WithMany(p => p.UsuarioAlergenos)
                 .HasForeignKey(d => d.FkidAlergeno)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__UsuarioAl__FKIdA__6383C8BA");
+                .HasConstraintName("FK__UsuarioAl__FKIdA__6477ECF3");
 
             entity.HasOne(d => d.FkidUsuarioNavigation).WithMany(p => p.UsuarioAlergenos)
                 .HasForeignKey(d => d.FkidUsuario)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__UsuarioAl__FKIdU__628FA481");
+                .HasConstraintName("FK__UsuarioAl__FKIdU__6383C8BA");
         });
 
         modelBuilder.Entity<UsuarioRecetaFavoritum>(entity =>
         {
-            entity.HasKey(e => e.IdUsuarioRecetaFavorita).HasName("PK__UsuarioR__DCE6614C8226DE98");
+            entity.HasKey(e => e.IdUsuarioRecetaFavorita).HasName("PK__UsuarioR__DCE6614C9E0F0272");
 
-            entity.Property(e => e.IdUsuarioRecetaFavorita).ValueGeneratedNever();
             entity.Property(e => e.FechaAgregado).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.FkidReceta).HasColumnName("FKIdReceta");
             entity.Property(e => e.FkidUsuario).HasColumnName("FKIdUsuario");
@@ -398,33 +381,32 @@ public partial class DietNetContext : DbContext
             entity.HasOne(d => d.FkidRecetaNavigation).WithMany(p => p.UsuarioRecetaFavorita)
                 .HasForeignKey(d => d.FkidReceta)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__UsuarioRe__FKIdR__5FB337D6");
+                .HasConstraintName("FK__UsuarioRe__FKIdR__60A75C0F");
 
             entity.HasOne(d => d.FkidUsuarioNavigation).WithMany(p => p.UsuarioRecetaFavorita)
                 .HasForeignKey(d => d.FkidUsuario)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__UsuarioRe__FKIdU__5EBF139D");
+                .HasConstraintName("FK__UsuarioRe__FKIdU__5FB337D6");
         });
 
         modelBuilder.Entity<UsuarioRestriccion>(entity =>
         {
-            entity.HasKey(e => e.IdUsuarioRestriccion).HasName("PK__UsuarioR__39156929C5F3FE17");
+            entity.HasKey(e => e.IdUsuarioRestriccion).HasName("PK__UsuarioR__391569296F292FE3");
 
             entity.ToTable("UsuarioRestriccion");
 
-            entity.Property(e => e.IdUsuarioRestriccion).ValueGeneratedNever();
             entity.Property(e => e.FkidRestriccion).HasColumnName("FKIdRestriccion");
             entity.Property(e => e.FkidUsuario).HasColumnName("FKIdUsuario");
 
             entity.HasOne(d => d.FkidRestriccionNavigation).WithMany(p => p.UsuarioRestriccions)
                 .HasForeignKey(d => d.FkidRestriccion)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__UsuarioRe__FKIdR__6754599E");
+                .HasConstraintName("FK__UsuarioRe__FKIdR__68487DD7");
 
             entity.HasOne(d => d.FkidUsuarioNavigation).WithMany(p => p.UsuarioRestriccions)
                 .HasForeignKey(d => d.FkidUsuario)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__UsuarioRe__FKIdU__66603565");
+                .HasConstraintName("FK__UsuarioRe__FKIdU__6754599E");
         });
 
         OnModelCreatingPartial(modelBuilder);
