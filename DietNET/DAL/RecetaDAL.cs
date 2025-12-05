@@ -20,10 +20,10 @@ namespace DietNET.DAL
             return recetas;
         }
 
-        public Receta GetRecetaById(int recetaId)
+        public Receta GetRecetaById(int idReceta)
         {
             // todo - GetRecetaById 
-            Receta? receta = _context.Recetas.Find(recetaId);
+            Receta? receta = _context.Recetas.Find(idReceta);
 
             return receta;
         }

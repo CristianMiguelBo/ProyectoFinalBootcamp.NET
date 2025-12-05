@@ -36,11 +36,11 @@ namespace DietNET.DAL
         public void UpdateEntradaPlan(EntradaPlane entradaPlanMod)
         {
             // todo - Test UpdateEntradaPlan
-            EntradaPlane? EntradaPlanUpdated = _context.EntradaPlanes.Where(
+            EntradaPlane? entradaPlanUpdated = _context.EntradaPlanes.Where(
                 entrada => entrada.IdEntradaPlan == entradaPlanMod.IdEntradaPlan).FirstOrDefault();
 
-            if (EntradaPlanUpdated != null)
-                _context.Entry(EntradaPlanUpdated).CurrentValues.SetValues(entradaPlanMod);
+            if (entradaPlanUpdated != null)
+                _context.Entry(entradaPlanUpdated).CurrentValues.SetValues(entradaPlanMod);
 
             _context.SaveChanges();
         }
@@ -48,11 +48,11 @@ namespace DietNET.DAL
         public void DeleteEntradaPlan(EntradaPlane entradaPlanToRemove)
         {
             // todo - Test DeleteEntradaPlan
-            EntradaPlane? EntradaPlanRemoved = _context.EntradaPlanes.Where(
+            EntradaPlane? entradaPlanRemoved = _context.EntradaPlanes.Where(
                 entrada => entrada.IdEntradaPlan == entradaPlanToRemove.IdEntradaPlan).FirstOrDefault();
 
-            if (EntradaPlanRemoved != null)
-                _context.Remove(EntradaPlanRemoved);
+            if (entradaPlanRemoved != null)
+                _context.Remove(entradaPlanRemoved);
 
             _context.SaveChanges();
         }
