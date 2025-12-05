@@ -1,7 +1,8 @@
 using DietNET.DAL;
 using DietNET.Models;
+using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Diagnostics;
 using DietNET.Models.ViewModels;
 
@@ -24,34 +25,56 @@ namespace DietNET.Controllers
         public IActionResult Index()
         {
             string username = HttpContext.Session.GetString("NombreUsuario");
-             if (string.IsNullOrEmpty(username))
-             {
+            if (string.IsNullOrEmpty(username))
+            {
 
-                 return RedirectToAction("Login", "Authentication");
+                return RedirectToAction("Login", "Authentication");
 
-             }
-             ViewBag.Username = username;
+            }
+            ViewBag.Username = username;
             RecetaDAL recetaDAL = new RecetaDAL(_context);
-            List<Receta> listaRecetas = recetaDAL.GetAllReceta();
+            HomeViewModel view = new HomeViewModel();
+            view.listaRecetas = recetaDAL.GetAllReceta();
 
 
-            return View(listaRecetas);
+            return View(view);
         }
 
-        [HttpGet]
-        public IActionResult Buscar(string busqueda)
 
+
+        [HttpPost]
+        public IActionResult Buscar(string busqueda)
         {
             RecetaDAL recetaDAL = new RecetaDAL(_context);
-            List<Receta> listaRecetas = recetaDAL.GetRecetaByName(busqueda);
+            HomeViewModel view = new HomeViewModel();
 
+            if (!string.IsNullOrEmpty(busqueda))
+                view.listaRecetas = recetaDAL.GetRecetaByName(busqueda);
 
-            // Devuelve la misma vista Index
-            return View("Index", listaRecetas);
+            return View("Index",view);
         }
 
 
-        
+
+        [HttpPost]
+
+        public ActionResult Recetas(string busqueda, int[] categorias)
+        {
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            HomeViewModel view = new HomeViewModel();
+            view.listaRecetas = recetaDAL.GetRecetasFiltradas(busqueda, categorias);
+
+
+            ViewBag.CategoriasSeleccionadas = categorias ?? Array.Empty<int>();
+            ViewBag.Busqueda = busqueda;
+
+            return View("Index", view);
+        }
+
+
+
+
+
         public IActionResult Privacy()
         {
             return View();
