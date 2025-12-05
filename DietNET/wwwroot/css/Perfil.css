@@ -89,13 +89,12 @@
     background: #fff;
 }
 
-.recipes-empty__icon {
-    font-size: 2.5rem;
-    margin-bottom: 8px;
-}
-
 .recipes-empty__text-muted {
     color: #999;
+}
+
+.btn {
+    border-radius: 20px;
 }
 
 /* Responsive */
@@ -103,7 +102,7 @@
 @media (max-width: 768px) {
     .profile-card {
         flex-direction: column;
-        align-items: flex-start !important;
+        align-items: center !important;
         gap: 12px;
     }
 
