@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace DietNET.Models;
 
-public partial class Recetum
+public partial class Receta
 {
     public int IdReceta { get; set; }
 
@@ -25,17 +25,17 @@ public partial class Recetum
 
     public int? FkidDificultad { get; set; }
 
-    public virtual ICollection<EntradaPlan> EntradaPlans { get; set; } = new List<EntradaPlan>();
+    public virtual ICollection<EntradaPlane> EntradaPlanes { get; set; } = new List<EntradaPlane>();
 
-    public virtual Dificultad FkidDificultadNavigation { get; set; }
+    public virtual Dificultade FkidDificultadNavigation { get; set; }
 
     public virtual Usuario FkidUsuarioNavigation { get; set; }
 
-    public virtual ICollection<PasosRecetum> PasosReceta { get; set; } = new List<PasosRecetum>();
+    public virtual ICollection<PasoReceta> PasoReceta { get; set; } = new List<PasoReceta>();
 
-    public virtual ICollection<RecetaTipoComidum> RecetaTipoComida { get; set; } = new List<RecetaTipoComidum>();
+    public virtual ICollection<RecetaIngrediente> RecetaIngredientes { get; set; } = new List<RecetaIngrediente>();
 
-    public virtual ICollection<RecetasIngrediente> RecetasIngredientes { get; set; } = new List<RecetasIngrediente>();
+    public virtual ICollection<RecetaTipoComida> RecetaTipoComida { get; set; } = new List<RecetaTipoComida>();
 
-    public virtual ICollection<UsuarioRecetaFavoritum> UsuarioRecetaFavorita { get; set; } = new List<UsuarioRecetaFavoritum>();
+    public virtual ICollection<UsuarioRecetaFavorita> UsuarioRecetaFavorita { get; set; } = new List<UsuarioRecetaFavorita>();
 }

@@ -13,7 +13,7 @@ public partial class PlanSemanal
 
     public DateOnly? InicioSemana { get; set; }
 
-    public virtual ICollection<EntradaPlan> EntradaPlans { get; set; } = new List<EntradaPlan>();
+    public virtual ICollection<EntradaPlane> EntradaPlanes { get; set; } = new List<EntradaPlane>();
 
     public virtual Usuario FkidUsuarioNavigation { get; set; }
 }

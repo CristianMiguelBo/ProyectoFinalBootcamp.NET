@@ -11,7 +11,7 @@ public partial class CategoriaIngrediente
 
     public string DescripcionCategoriaIngredientes { get; set; }
 
-    public virtual ICollection<CategoriaIngredienteRestriccion> CategoriaIngredienteRestriccions { get; set; } = new List<CategoriaIngredienteRestriccion>();
+    public virtual ICollection<CategoriaIngredienteRestriccione> CategoriaIngredienteRestricciones { get; set; } = new List<CategoriaIngredienteRestriccione>();
 
     public virtual ICollection<IngredienteCategoriaIngrediente> IngredienteCategoriaIngredientes { get; set; } = new List<IngredienteCategoriaIngrediente>();
 

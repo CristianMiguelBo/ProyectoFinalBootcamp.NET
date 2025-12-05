@@ -5,11 +5,11 @@ using System.Collections.Generic;
 
 namespace DietNET.Models;
 
-public partial class Unidad
+public partial class Unidade
 {
     public int IdUnidad { get; set; }
 
     public string DescripcionUnidad { get; set; }
 
-    public virtual ICollection<RecetasIngrediente> RecetasIngredientes { get; set; } = new List<RecetasIngrediente>();
+    public virtual ICollection<RecetaIngrediente> RecetaIngredientes { get; set; } = new List<RecetaIngrediente>();
 }

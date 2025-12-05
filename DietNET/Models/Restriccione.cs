@@ -13,7 +13,7 @@ public partial class Restriccione
 
     public string DescripcionRestriccion { get; set; }
 
-    public virtual ICollection<CategoriaIngredienteRestriccion> CategoriaIngredienteRestriccions { get; set; } = new List<CategoriaIngredienteRestriccion>();
+    public virtual ICollection<CategoriaIngredienteRestriccione> CategoriaIngredienteRestricciones { get; set; } = new List<CategoriaIngredienteRestriccione>();
 
-    public virtual ICollection<UsuarioRestriccion> UsuarioRestriccions { get; set; } = new List<UsuarioRestriccion>();
+    public virtual ICollection<UsuarioRestriccione> UsuarioRestricciones { get; set; } = new List<UsuarioRestriccione>();
 }

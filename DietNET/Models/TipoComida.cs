@@ -5,13 +5,13 @@ using System.Collections.Generic;
 
 namespace DietNET.Models;
 
-public partial class TipoComidum
+public partial class TipoComida
 {
     public int IdTipoComida { get; set; }
 
     public string DescripcionTipoComida { get; set; }
 
-    public virtual ICollection<EntradaPlan> EntradaPlans { get; set; } = new List<EntradaPlan>();
+    public virtual ICollection<EntradaPlane> EntradaPlanes { get; set; } = new List<EntradaPlane>();
 
-    public virtual ICollection<RecetaTipoComidum> RecetaTipoComida { get; set; } = new List<RecetaTipoComidum>();
+    public virtual ICollection<RecetaTipoComida> RecetaTipoComida { get; set; } = new List<RecetaTipoComida>();
 }

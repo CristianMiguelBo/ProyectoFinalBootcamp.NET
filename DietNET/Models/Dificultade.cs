@@ -5,11 +5,11 @@ using System.Collections.Generic;
 
 namespace DietNET.Models;
 
-public partial class Dificultad
+public partial class Dificultade
 {
     public int IdDificultad { get; set; }
 
     public string DescripcionDificultad { get; set; }
 
-    public virtual ICollection<Recetum> Receta { get; set; } = new List<Recetum>();
+    public virtual ICollection<Receta> Receta { get; set; } = new List<Receta>();
 }

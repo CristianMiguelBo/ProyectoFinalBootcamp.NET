@@ -26,7 +26,7 @@ namespace DietNET.Controllers
 
                 if(usuario != null)
                 {
-                    HttpContext.Session.SetString("NombreCompleto", usuario.NombreUsuario);
+                    HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
                     return RedirectToAction("Index", "Home");
                 }
 
@@ -57,8 +57,8 @@ namespace DietNET.Controllers
                 
                 Usuario usuario = new Usuario();
 
-                usuario.NombreUsuario = model.NombreCompleto;
-                usuario.EmailUsuario= model.Email;
+                usuario.NombreUsuario = model.NombreUsuario;
+                usuario.EmailUsuario= model.EmailUsuario;
 
                 Usuario usuarioExistente = dal.GetUsuarioLogin(usuario.EmailUsuario, model.Password);
 
@@ -70,11 +70,11 @@ namespace DietNET.Controllers
 
                 dal.CreateUsuario(usuario, model.Password);
 
-                Usuario validarCreacion = dal.GetUsuarioLogin(model.Email, model.Password);
+                Usuario validarCreacion = dal.GetUsuarioLogin(model.EmailUsuario, model.Password);
 
                 if (validarCreacion != null)
                 {
-                    HttpContext.Session.SetString("NombreCompleto", usuario.NombreUsuario);
+                    HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
                     return RedirectToAction("Index", "Home");
                 }
 

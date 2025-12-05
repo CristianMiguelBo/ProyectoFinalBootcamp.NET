@@ -9,13 +9,13 @@ public partial class Usuario
 {
     public int IdUsuario { get; set; }
 
+    public string NombreUsuario { get; set; }
+
     public string EmailUsuario { get; set; }
 
     public byte[] PasswordHash { get; set; }
 
     public byte[] PasswordSalt { get; set; }
-
-    public string NombreUsuario { get; set; }
 
     public byte[] FotoPerfil { get; set; }
 
@@ -25,11 +25,11 @@ public partial class Usuario
 
     public virtual ICollection<PlanSemanal> PlanSemanals { get; set; } = new List<PlanSemanal>();
 
-    public virtual ICollection<Recetum> Receta { get; set; } = new List<Recetum>();
+    public virtual ICollection<Receta> Receta { get; set; } = new List<Receta>();
 
     public virtual ICollection<UsuarioAlergeno> UsuarioAlergenos { get; set; } = new List<UsuarioAlergeno>();
 
-    public virtual ICollection<UsuarioRecetaFavoritum> UsuarioRecetaFavorita { get; set; } = new List<UsuarioRecetaFavoritum>();
+    public virtual ICollection<UsuarioRecetaFavorita> UsuarioRecetaFavorita { get; set; } = new List<UsuarioRecetaFavorita>();
 
-    public virtual ICollection<UsuarioRestriccion> UsuarioRestriccions { get; set; } = new List<UsuarioRestriccion>();
+    public virtual ICollection<UsuarioRestriccione> UsuarioRestricciones { get; set; } = new List<UsuarioRestriccione>();
 }
