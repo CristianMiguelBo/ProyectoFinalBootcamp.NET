@@ -45,14 +45,14 @@ namespace DietNET.DAL
             _context.SaveChanges();
         }
 
-        public void DeleteIngrediente(Ingrediente AAA)
+        public void DeleteIngrediente(Ingrediente ingredienteToRemove)
         {
             // todo - Test DeleteIngrediente
-            Ingrediente? IngredienteToRemove = _context.Ingredientes.Where(
-                AAA => AAA.IdAAA == AAA.IdAAA).FirstOrDefault();
+            Ingrediente? ingredienteRemoved = _context.Ingredientes.Where(
+                ingrediente => ingrediente.IdIngredientes == ingredienteToRemove.IdIngredientes).FirstOrDefault();
 
-            if (IngredienteToRemove != null)
-                _context.Remove(IngredienteToRemove);
+            if (ingredienteRemoved != null)
+                _context.Remove(ingredienteRemoved);
 
             _context.SaveChanges();
         }
