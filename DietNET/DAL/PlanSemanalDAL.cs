@@ -34,10 +34,10 @@ namespace DietNET.DAL
             return planSemanal;
         }
 
-        public void CreatePlanSemanal(PlanSemanal AAA)
+        public void CreatePlanSemanal(PlanSemanal planSemanal)
         {
             // todo - Test CreatePlanSemanal
-            _context.PlanSemanals.Add(AAA);
+            _context.PlanSemanals.Add(planSemanal);
             _context.SaveChanges();
         }
 
