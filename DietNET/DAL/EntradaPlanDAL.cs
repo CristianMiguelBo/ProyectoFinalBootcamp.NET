@@ -1,4 +1,5 @@
 ﻿using DietNET.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DietNET.DAL
 {
@@ -15,13 +16,25 @@ namespace DietNET.DAL
         public List<EntradaPlane> GetAllEntradaPlanes()
         {
             // todo - Test GetAllEntradaPlanes
-            return _context.EntradaPlanes.ToList();
+            return _context.EntradaPlanes
+                .Include(e => e.FkplanSemanalNavigation)
+                .Include(e => e.FkdiaSemanaNavigation)
+                .Include(e => e.FktipoComidaNavigation)
+                .Include(e => e.FkrecetaNavigation)
+                .Include(e => e.FkingredienteNavigation)
+                .ToList();
         }
 
         public EntradaPlane GetEntradaPlanById(int idEntradaPlan)
         {
             // todo - Test GetEntradaPlanById
-            EntradaPlane? entradaPlan = _context.EntradaPlanes.Find(idEntradaPlan);
+            EntradaPlane? entradaPlan = _context.EntradaPlanes
+                .Include(e => e.FkplanSemanalNavigation)
+                .Include(e => e.FkdiaSemanaNavigation)
+                .Include(e => e.FktipoComidaNavigation)
+                .Include(e => e.FkrecetaNavigation)
+                .Include(e => e.FkingredienteNavigation)
+                .FirstOrDefault(e => e.IdEntradaPlan == idEntradaPlan);
 
             return entradaPlan;
         }
@@ -36,11 +49,14 @@ namespace DietNET.DAL
         public void UpdateEntradaPlan(EntradaPlane entradaPlanMod)
         {
             // todo - Test UpdateEntradaPlan
-            EntradaPlane? entradaPlanUpdated = _context.EntradaPlanes.Where(
-                entrada => entrada.IdEntradaPlan == entradaPlanMod.IdEntradaPlan).FirstOrDefault();
+            EntradaPlane? entradaPlanUpdated = _context.EntradaPlanes
+                .Where(entrada => entrada.IdEntradaPlan
+                == entradaPlanMod.IdEntradaPlan)
+                .FirstOrDefault();
 
             if (entradaPlanUpdated != null)
-                _context.Entry(entradaPlanUpdated).CurrentValues.SetValues(entradaPlanMod);
+                _context.Entry(entradaPlanUpdated)
+                    .CurrentValues.SetValues(entradaPlanMod);
 
             _context.SaveChanges();
         }
@@ -48,8 +64,10 @@ namespace DietNET.DAL
         public void DeleteEntradaPlan(EntradaPlane entradaPlanToRemove)
         {
             // todo - Test DeleteEntradaPlan
-            EntradaPlane? entradaPlanRemoved = _context.EntradaPlanes.Where(
-                entrada => entrada.IdEntradaPlan == entradaPlanToRemove.IdEntradaPlan).FirstOrDefault();
+            EntradaPlane? entradaPlanRemoved = _context.EntradaPlanes
+                .Where(entrada => entrada.IdEntradaPlan
+                == entradaPlanToRemove.IdEntradaPlan)
+                .FirstOrDefault();
 
             if (entradaPlanRemoved != null)
                 _context.Remove(entradaPlanRemoved);

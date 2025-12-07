@@ -1,4 +1,5 @@
 ﻿using DietNET.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DietNET.DAL
 {
@@ -15,13 +16,23 @@ namespace DietNET.DAL
         public List<Ingrediente> GetAllIngredientes()
         {
             // todo - Test GetAllIngredientes
-            return _context.Ingredientes.ToList();
+            return _context.Ingredientes
+                .Include(i => i.IngredienteCategoriaIngredientes)
+                    .ThenInclude(ic => ic.FkidCategoriaIngredienteNavigation)
+                .Include(i => i.RecetaIngredientes)
+                    .ThenInclude(ri => ri.FkidRecetaNavigation)
+                .ToList();
         }
 
         public Ingrediente GetIngredienteById(int idIngrediente)
         {
             // todo - Test GetIngredienteById
-            Ingrediente? ingrediente = _context.Ingredientes.Find(idIngrediente);
+            Ingrediente? ingrediente = _context.Ingredientes
+                .Include(i => i.IngredienteCategoriaIngredientes)
+                    .ThenInclude(ic => ic.FkidCategoriaIngredienteNavigation)
+                .Include(i => i.RecetaIngredientes)
+                    .ThenInclude(ri => ri.FkidRecetaNavigation)
+                .FirstOrDefault(i => i.IdIngredientes == idIngrediente);
 
             return ingrediente;
         }
@@ -36,11 +47,14 @@ namespace DietNET.DAL
         public void UpdateIngrediente(Ingrediente ingredienteMod)
         {
             // todo - Test UpdateIngrediente
-            Ingrediente? ingredienteUpdated = _context.Ingredientes.Where(
-                AAA => AAA.IdIngredientes == ingredienteMod.IdIngredientes).FirstOrDefault();
+            Ingrediente? ingredienteUpdated = _context.Ingredientes
+                .Where(i => i.IdIngredientes
+                == ingredienteMod.IdIngredientes)
+                .FirstOrDefault();
 
             if (ingredienteUpdated != null)
-                _context.Entry(ingredienteUpdated).CurrentValues.SetValues(ingredienteMod);
+                _context.Entry(ingredienteUpdated)
+                    .CurrentValues.SetValues(ingredienteMod);
 
             _context.SaveChanges();
         }
