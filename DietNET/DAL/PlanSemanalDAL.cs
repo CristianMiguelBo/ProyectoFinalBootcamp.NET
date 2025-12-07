@@ -1,4 +1,5 @@
 ﻿using DietNET.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DietNET.DAL
 {
@@ -14,13 +15,21 @@ namespace DietNET.DAL
         public List<PlanSemanal> GetAllPlanSemanl()
         {
             // todo - Test GetAllPlanSemana
-            return _context.PlanSemanals.ToList();
+            List<PlanSemanal>? plansSemanal = _context.PlanSemanals.
+                Include(p => p.FkidUsuarioNavigation)
+                .ToList();
+
+            return plansSemanal;
         }
 
         public PlanSemanal GetPlanSemanalById(int idPlanSemanal)
         {
             // todo - Test GetPlanSemanalById
-            PlanSemanal? planSemanal = _context.PlanSemanals.Find(idPlanSemanal);
+            //PlanSemanal? planSemanal = _context.PlanSemanals.Find(idPlanSemanal);
+
+            PlanSemanal? planSemanal = _context.PlanSemanals
+                .Include(p => p.FkidUsuarioNavigation)
+                .FirstOrDefault();
 
             return planSemanal;
         }
@@ -35,11 +44,14 @@ namespace DietNET.DAL
         public void UpdatePlanSemanal(PlanSemanal planSemanalMod)
         {
             // todo - Test UpdatePlanSemanal
-            PlanSemanal? planSemanalUpdated = _context.PlanSemanals.Where(
-                planSemanal => planSemanal.IdPlanSemanal == planSemanalMod.IdPlanSemanal).FirstOrDefault();
+            PlanSemanal? planSemanalUpdated = _context.PlanSemanals
+                .Where(planSemanal =>
+                planSemanal.IdPlanSemanal == planSemanalMod.IdPlanSemanal)
+                .FirstOrDefault();
 
             if (planSemanalUpdated != null)
-                _context.Entry(planSemanalUpdated).CurrentValues.SetValues(planSemanalMod);
+                _context.Entry(planSemanalUpdated)
+                    .CurrentValues.SetValues(planSemanalMod);
 
             _context.SaveChanges();
         }
@@ -47,8 +59,10 @@ namespace DietNET.DAL
         public void DeletePlanSemanal(PlanSemanal planSemanalToRemove)
         {
             // todo - Test DeletePlanSemanal
-            PlanSemanal? planSemanalRemoved = _context.PlanSemanals.Where(
-                planSemanal => planSemanal.IdPlanSemanal == planSemanalToRemove.IdPlanSemanal).FirstOrDefault();
+            PlanSemanal? planSemanalRemoved = _context.PlanSemanals
+                .Where(planSemanal =>
+                planSemanal.IdPlanSemanal == planSemanalToRemove.IdPlanSemanal)
+                .FirstOrDefault();
 
             if (planSemanalRemoved != null)
                 _context.Remove(planSemanalRemoved);

@@ -1,4 +1,5 @@
 ﻿using DietNET.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DietNET.DAL
 {
@@ -14,13 +15,17 @@ namespace DietNET.DAL
         public List<PasoReceta> GetAllPasosRecetas()
         {
             // todo - Test GetAllPasosRecetas
-            return _context.PasoRecetas.ToList();
+            return _context.PasoRecetas
+                .Include(p => p.FkidRecetaNavigation)
+                .ToList();
         }
 
         public PasoReceta GetPasosRecetaById(int idPasosReceta)
         {
             // todo - Test 
-            PasoReceta? pasosReceta = _context.PasoRecetas.Find(idPasosReceta);
+            PasoReceta? pasosReceta = _context.PasoRecetas
+                .Include(p => p.FkidRecetaNavigation)
+                .FirstOrDefault(p => p.IdPasosReceta == idPasosReceta);
 
             return pasosReceta;
         }
@@ -35,11 +40,15 @@ namespace DietNET.DAL
         public void UpdatePasosReceta(PasoReceta PasosRecetaMod)
         {
             // todo - Test UpdatePasosReceta
-            PasoReceta? PasosRecetaUpdated = _context.PasoRecetas.Where(
-                pasosReceta => pasosReceta.IdPasosReceta == PasosRecetaMod.IdPasosReceta).FirstOrDefault();
+            PasoReceta? PasosRecetaUpdated = _context.PasoRecetas
+                .Where(pasosReceta =>
+                pasosReceta.IdPasosReceta
+                == PasosRecetaMod.IdPasosReceta)
+                .FirstOrDefault();
 
             if (PasosRecetaUpdated != null)
-                _context.Entry(PasosRecetaUpdated).CurrentValues.SetValues(PasosRecetaMod);
+                _context.Entry(PasosRecetaUpdated)
+                    .CurrentValues.SetValues(PasosRecetaMod);
 
             _context.SaveChanges();
         }
@@ -47,8 +56,11 @@ namespace DietNET.DAL
         public void DeletePasosReceta(PasoReceta PasosRecetaToRemove)
         {
             // todo - Test DeletePasosReceta
-            PasoReceta? pasosRecetaRemoved = _context.PasoRecetas.Where(
-                pasosReceta => pasosReceta.IdPasosReceta == PasosRecetaToRemove.IdPasosReceta).FirstOrDefault();
+            PasoReceta? pasosRecetaRemoved = _context.PasoRecetas
+                .Where(pasosReceta =>
+                pasosReceta.IdPasosReceta
+                == PasosRecetaToRemove.IdPasosReceta)
+                .FirstOrDefault();
 
             if (pasosRecetaRemoved != null)
                 _context.Remove(pasosRecetaRemoved);
