@@ -5,7 +5,6 @@ namespace DietNET.DAL
 {
     public class TipoComidaDAL
     {
-
         private readonly DietNetContext _context;
 
         public TipoComidaDAL(DietNetContext context)
