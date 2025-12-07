@@ -1,49 +1,77 @@
 html {
-    font-size: 14px;
-}
-
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
     position: relative;
     min-height: 100%;
 }
-
-body {
-    margin-bottom: 60px;
-}
-
-    body > header > nav > div > div > ul {
-        justify-content: space-between;
-    }
 
 #logo {
     width: 50px;
 }
 
-.iconosNav {
-    text-align: center;
-    color: black;
-    font-size: 20px;
+/* Botones que se agrandan */
+.scale-hover:hover {
+    transform: scale(1.05) !important;
 }
 
-body > header > nav > div.container-fluid {
-    padding: 0 100px;
+/* ============================
+   NAVBAR
+   ============================ */
+
+/* Espaciado extra */
+.main-nav__link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px; /* más separación icono–texto */
+    padding: 10px 14px; /* más aire */
+    border-radius: 16px;
+    color: #000;
+    text-decoration: none;
 }
 
-body > header > nav > div > div.navbar-collapse.collapse.d-sm-inline-flex.justify-content-between > ul > li > a > div {
-    justify-content: center;
+/* ICONO INACTIVO */
+.main-nav__icon {
+    font-size: 1.4rem;
+    color: #888; /* gris suave */
+    transition: color .2s ease, transform .15s ease;
 }
 
-nav i:hover {
+/* ICONO ACTIVO (solo el icono cambia de color) */
+.main-nav__link.is-active .main-nav__icon-wrapper, .main-nav__link:hover .main-nav__icon-wrapper {
+    color: #a5b945 !important;
     background-color: #e9f0ce;
     border-radius: 20px;
+}
+
+#mainNav > ul > li > a > span.main-nav__icon-wrapper {
+    width: 50px;
+    text-align: center;
+}
+
+/* El texto NO cambia de color */
+.main-nav__label {
+    font-size: .85rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Accesibilidad */
+.main-nav__link:focus-visible {
+    outline: 2px solid #e9f0ce;
+    outline-offset: 4px;
+}
+
+/* Móvil: layout limpio y más espaciado */
+@media (max-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+    .main-nav__list {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .main-nav__link {
+        padding: 6px 10px;
+    }
 }

@@ -5,20 +5,50 @@
 <link rel="stylesheet" href="~/css/Calendario.css" asp-append-version="true" />
 
 <!-- Titulo -->
-<div class="text-center">
+<div class="text-center mb-3">
     <h1>Planificador Semanal</h1>
     <p>Organiza tus comidas de la semana y mantén una alimentación balanceada</p>
 </div>
 
 <!-- Elección calendario -->
-<div class="week-nav text-center">
-    <button class="week-nav__btn"><i class="bi bi-arrow-left-short"></i></button>
+<div class="week-nav mb-4">
+    <button class="week-nav__btn" type="button">
+        <i class="bi bi-arrow-left-short"></i>
+    </button>
     <span class="week-nav__label">Semana del 3–9 nov 2025</span>
-    <button class="week-nav__btn"><i class="bi bi-arrow-right-short"></i></button>
+    <button class="week-nav__btn" type="button">
+        <i class="bi bi-arrow-right-short"></i>
+    </button>
 </div>
 
 <!-- Calendario -->
 <div class="planner-grid" id="plannerGrid"></div>
 
-<script src="~/js/Calendario.js" asp-append-version="true"></script>
+<!-- MODAL FAVORITAS -->
+<div id="favoritesModal" class="calendar-modal d-none">
+    <div class="calendar-modal__backdrop"></div>
 
+    <div class="calendar-modal__dialog">
+        <div class="calendar-modal__header">
+            <h5 class="mb-0">
+                Agregar receta para
+                <span id="modalMeal"></span> – <span id="modalDay"></span>
+            </h5>
+            <button type="button"
+                    class="calendar-modal__close"
+                    aria-label="Cerrar">
+                &times;
+            </button>
+        </div>
+
+        <div class="calendar-modal__body">
+            <div id="favoritesGrid" class="favorites-grid">
+                @* C# (futuro):
+                   Aquí podrías renderizar las recetas favoritas del usuario y
+                   leerlas desde JS, por ahora lo llenamos desde Calendario.js *@
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/Calendario.js" asp-append-version="true"></script>
