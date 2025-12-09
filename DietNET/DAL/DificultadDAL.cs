@@ -20,7 +20,8 @@ namespace DietNET.DAL
         public Dificultade GetDificultadById(int idDificultad)
         {
             // todo - Test GetDificultadById
-            Dificultade? difictuldad = _context.Dificultades.Find(idDificultad);
+            Dificultade? difictuldad = _context.Dificultades
+                .FirstOrDefault(d => d.IdDificultad == idDificultad);
 
             return difictuldad;
         }
@@ -35,11 +36,14 @@ namespace DietNET.DAL
         public void UpdateDificultad(Dificultade dificultadMod)
         {
             // todo - Test UpdateDificultad
-            Dificultade? dificultadUpdated = _context.Dificultades.Where(
-        dificultad => dificultad.IdDificultad == dificultadMod.IdDificultad).FirstOrDefault();
+            Dificultade? dificultadUpdated = _context.Dificultades
+                .Where(dificultad => dificultad.IdDificultad
+                == dificultadMod.IdDificultad)
+                .FirstOrDefault();
 
             if (dificultadUpdated != null)
-                _context.Entry(dificultadUpdated).CurrentValues.SetValues(dificultadMod);
+                _context.Entry(dificultadUpdated)
+                    .CurrentValues.SetValues(dificultadMod);
 
             _context.SaveChanges();
         }
@@ -47,8 +51,10 @@ namespace DietNET.DAL
         public void DeleteDificultad(Dificultade dificultadToRemove)
         {
             // todo - Test DeleteDificultad
-            Dificultade? dificultadRemoved = _context.Dificultades.Where(
-        AAA => AAA.IdDificultad == dificultadToRemove.IdDificultad).FirstOrDefault();
+            Dificultade? dificultadRemoved = _context.Dificultades
+                .Where(d =>
+                d.IdDificultad == dificultadToRemove.IdDificultad)
+                .FirstOrDefault();
 
             if (dificultadRemoved != null)
                 _context.Remove(dificultadRemoved);

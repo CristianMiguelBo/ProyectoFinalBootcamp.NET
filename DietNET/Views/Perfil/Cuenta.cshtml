@@ -10,6 +10,7 @@
     <section class="profile-card d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center gap-3">
             <div class="profile-avatar">
+
                 <!-- Imagen de perfil -->
             </div>
             <div>
@@ -19,13 +20,20 @@
             </div>
         </div>
 
-        <div class="d-flex flex-column align-items-center gap-2">
-            <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center gap-2">
+            <!-- Editar perfil: navegación -->
+            <a asp-controller="Perfil"
+               asp-action="Editar"
+               class="btn btn-sm d-flex align-items-center gap-1 scale-hover me-4 btn-edit-profile">
                 <i class="bi bi-pencil-square"></i> Editar Perfil
-            </button>
-            <button class="btn btn-light btn-sm">
+            </a>
+
+            <!-- Ajustes: navegación -->
+            <a asp-controller="Perfil"
+               asp-action="Ajustes"
+               class="btn btn-sm scale-hover me-4 btn-settings">
                 <i class="bi bi-gear-fill"></i>
-            </button>
+            </a>
         </div>
     </section>
 
@@ -51,56 +59,59 @@
         </div>
     </section>
 
-    <!-- arroba if (Model.MisRecetas.Any()) -->
-    <!--{-->
-        <!-- TABS -->
-        <section class="mt-4">
-            <div class="recipes-tabs">
-                <button class="recipes-tab active" data-target="#panel-mis-recetas">
-                    <i class="bi bi-journal-text me-1"></i> Mis Recetas
-                </button>
-                <button class="recipes-tab" data-target="#panel-favoritas">
-                    <i class="bi bi-heart me-1"></i> Favoritas
-                </button>
-            </div>
-        </section>
+    <!-- TABS -->
+    <section class="mt-4">
+        <div class="recipes-tabs">
+            <button class="recipes-tab active" type="button" data-target="#panel-mis-recetas">
+                <i class="bi bi-journal-text me-1"></i> Mis Recetas
+            </button>
+            <button class="recipes-tab" type="button" data-target="#panel-favoritas">
+                <i class="bi bi-heart me-1"></i> Favoritas
+            </button>
+        </div>
+    </section>
 
-    <!--}-->
-    <!--else-->
-    <!--{-->
-        <!-- PANEL: MIS RECETAS -->
-        <section id="panel-mis-recetas" class="recipes-panel recipes-empty mt-3">
-            <div class="recipes-empty__content text-center">
-                <div class="recipes-empty__icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16">
-                        <!-- tu icono de fork-knife -->
-                        <path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z" />
-                    </svg>
-                </div>
-                <p class="recipes-empty__text-muted mb-1">
-                    Aún no has creado ninguna receta
-                </p>
-                <button class="btn btn-dark">
-                    Crear mi primera receta
-                </button>
+    <!-- PANEL: MIS RECETAS (estado vacío) -->
+    <section id="panel-mis-recetas" class="recipes-panel recipes-empty mt-3">
+        <div class="recipes-empty__content text-center">
+            <div class="recipes-empty__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                     fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z" />
+                </svg>
             </div>
-        </section>
+            <p class="recipes-empty__text-muted mb-1">
+                Aún no has creado ninguna receta
+            </p>
 
-        <!-- PANEL: FAVORITAS -->
-        <section id="panel-favoritas" class="recipes-panel recipes-empty mt-3 d-none">
-            <div class="recipes-empty__content text-center">
-                <div class="recipes-empty__icon">
-                    <i class="bi bi-heart" style="font-size: 40px;"></i>
-                </div>
-                <p class="recipes-empty__text-muted mb-1">
-                    Aún no tienes recetas favoritas
-                </p>
-                <button class="btn btn-dark">
-                    Explorar recetas
-                </button>
+            <!-- Crear mi primera receta: navegación -->
+            <a asp-controller="Recetas"
+               asp-action="Crear"
+               class="btn btn-dark scale-hover btn-create-receta">
+                Crear mi primera receta
+            </a>
+        </div>
+    </section>
+
+    <!-- PANEL: FAVORITAS (estado vacío) -->
+    <section id="panel-favoritas" class="recipes-panel recipes-empty mt-3 d-none">
+        <div class="recipes-empty__content text-center">
+            <div class="recipes-empty__icon">
+                <i class="bi bi-heart"></i>
             </div>
-        </section>
-   <!-- }-->
+            <p class="recipes-empty__text-muted mb-1">
+                Aún no tienes recetas favoritas
+            </p>
+
+            <!-- Explorar recetas: ir al inicio -->
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-dark scale-hover btn-explorar-recetas">
+                Explorar recetas
+            </a>
+        </div>
+    </section>
+
 </div>
 
 <script src="~/js/Perfil.js" asp-append-version="true"></script>

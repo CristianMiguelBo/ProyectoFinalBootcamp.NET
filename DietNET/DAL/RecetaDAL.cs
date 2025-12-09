@@ -18,6 +18,11 @@ namespace DietNET.DAL
                 .Include(r => r.FkidUsuarioNavigation)                        // ← NECESARIO
                 .Include(r => r.RecetaTipoComida)
                     .ThenInclude(tc => tc.FkidTipoComidaNavigation)
+                // comentad si no funciona
+                .Include(r => r.FkidDificultadNavigation)
+                .Include(r => r.RecetaIngredientes)
+                    .ThenInclude(ri => ri.FkidIngredienteNavigation)
+                // hasta aqui
                 .ToList();
         }
 
@@ -43,10 +48,10 @@ namespace DietNET.DAL
         {
 
             var recetasQuery = _context.Recetas
-       .Include(r => r.FkidUsuarioNavigation)
-       .Include(r => r.RecetaTipoComida)
-           .ThenInclude(rt => rt.FkidTipoComidaNavigation)
-       .AsQueryable();
+                .Include(r => r.FkidUsuarioNavigation)
+                .Include(r => r.RecetaTipoComida)
+                    .ThenInclude(rt => rt.FkidTipoComidaNavigation)
+                .AsQueryable();
 
             if (!string.IsNullOrEmpty(nombre))
             {
@@ -74,8 +79,8 @@ namespace DietNET.DAL
             // Filtro por categorías (TipoComida)
             if (categorias != null && categorias.Length > 0)
             {
-                query = query.Where(r =>
-                    r.RecetaTipoComida.Any(rt => categorias.Contains(rt.FkidTipoComida)));
+                query = query.Where(r => r.RecetaTipoComida
+                    .Any(rt => categorias.Contains(rt.FkidTipoComida)));
             }
 
             return query.ToList();
@@ -91,10 +96,13 @@ namespace DietNET.DAL
         public void UpdateReceta(Receta recetaMod)
         {
             // todo - Test UpdateReceta
-            Receta? recetaUpdated = _context.Recetas.Where(r => r.IdReceta == recetaMod.IdReceta).FirstOrDefault();
+            Receta? recetaUpdated = _context.Recetas
+                .Where(r => r.IdReceta == recetaMod.IdReceta)
+                .FirstOrDefault();
 
             if (recetaUpdated != null)
-                _context.Entry(recetaUpdated).CurrentValues.SetValues(recetaMod);
+                _context.Entry(recetaUpdated)
+                    .CurrentValues.SetValues(recetaMod);
 
             _context.SaveChanges();
         }
@@ -102,7 +110,10 @@ namespace DietNET.DAL
         public void DeleteReceta(Receta receta)
         {
             // todo - Test DeleteReceta
-            Receta? recetaToRemove = _context.Recetas.Where(r => r.IdReceta == receta.IdReceta).FirstOrDefault();
+            Receta? recetaToRemove = _context.Recetas
+                .Where(r =>
+                r.IdReceta == receta.IdReceta)
+                .FirstOrDefault();
 
             if (recetaToRemove != null)
                 _context.Remove(recetaToRemove);

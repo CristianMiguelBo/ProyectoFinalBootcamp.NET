@@ -1,4 +1,8 @@
-﻿.week-nav {
+﻿/* =======================
+   Navegación de semana
+   ======================= */
+
+.week-nav {
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -10,24 +14,28 @@
 
 .week-nav__btn {
     border: none;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    background: white;
+    background: #ffffff;
     box-shadow: 0 0 0 1px #ddd;
     cursor: pointer;
     font-size: 16px;
     line-height: 1;
 }
 
+    .week-nav__btn:hover {
+        box-shadow: 0 0 0 1px #bbb;
+    }
+
 .week-nav__label {
     font-weight: 600;
     font-size: 14px;
 }
 
-/*CALENDARIO*/
-
-/* Cabecera */
+/* =======================
+   Cabecera (por si la usas)
+   ======================= */
 
 .planner-header {
     display: flex;
@@ -41,26 +49,9 @@
         margin: 0;
     }
 
-
-.week-nav__btn {
-    border: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 0 1px #ddd;
-    cursor: pointer;
-}
-
-    .week-nav__btn:hover {
-        box-shadow: 0 0 0 1px #bbb;
-    }
-
-.week-nav__label {
-    font-weight: 600;
-}
-
-/* Grid de días */
+/* =======================
+   Grid de días
+   ======================= */
 
 .planner-grid {
     display: grid;
@@ -68,7 +59,9 @@
     gap: 16px;
 }
 
-/* Columna de día */
+/* =======================
+   Columna de día
+   ======================= */
 
 .day-column {
     background: white;
@@ -95,7 +88,9 @@
     gap: 10px;
 }
 
-/* Slot de comida (chip + botón +) */
+/* =======================
+   Slot de comida (chip + botón +)
+   ======================= */
 
 .meal-slot {
     display: flex;
@@ -136,7 +131,9 @@
         box-shadow: 0 0 0 1px #687339;
     }
 
-/* Tarjeta de receta */
+/* =======================
+   Tarjeta de receta (dentro de la columna)
+   ======================= */
 
 .recipe-card {
     position: relative;
@@ -205,10 +202,105 @@
         background: #ffe5e5;
     }
 
-/* Responsive básico */
+/* =======================
+   Responsive básico
+   ======================= */
 
 @media (max-width: 1024px) {
     .planner-grid {
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     }
+}
+
+/* =======================
+   MODAL FAVORITAS
+   ======================= */
+
+.calendar-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .calendar-modal.d-none {
+        display: none;
+    }
+
+.calendar-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.calendar-modal__dialog {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    border-radius: 24px;
+    width: min(900px, 95vw);
+    max-height: 90vh;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.calendar-modal__close {
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.calendar-modal__body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Grid de recetas favoritas en el modal */
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+/* Tarjeta dentro del modal */
+
+.modal-recipe-card {
+    background: #f2ecff;
+    border-radius: 18px;
+    padding: 12px;
+    border: 1px solid #e0d9f7;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-recipe-card__thumb {
+    height: 90px;
+    border-radius: 14px;
+    background: #e2d8f6;
+    margin-bottom: 6px;
+}
+
+.modal-recipe-card__title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-recipe-card__desc {
+    font-size: 12px;
+    color: #666;
 }

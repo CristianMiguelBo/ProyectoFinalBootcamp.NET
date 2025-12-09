@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Receta";
+}
+
+<link href="~/css/Receta.css" rel="stylesheet" />
+
+<div class="container py-4 recipe-detail-page">
+
+    <!-- BOTÓN VOLVER -->
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="Index" class="text-dark d-inline-flex align-items-center">
+            <i class="bi bi-arrow-left me-1"></i>
+            <span>Volver</span>
+        </a>
+    </div>
+
+    <!-- Cabecera receta -->
+    <section class="recipe-hero p-3 p-md-4 mb-4">
+        <div class="recipe-hero-image mb-3">
+            @* Más adelante:
+               <img src="~/recursos/receta1.jpg" alt="Plato" class="img-fluid" /> *@
+        </div>
+
+        <div class="recipe-hero-info">
+            <div class="align-items-center d-flex">
+                <h3 class="me-4">Plato</h3>
+
+                <span class="recipe-tag">
+                    Desayuno
+                </span>
+            </div>
+
+            <p class="text-muted mb-3">
+                Clásica pasta italiana bla bla bla
+            </p>
+
+            <div class="recipe-hero-meta d-flex flex-wrap gap-3 small">
+                <span class="d-inline-flex align-items-center">
+                    <i class="bi bi-clock me-1"></i> 25 min
+                </span>
+                <span class="d-inline-flex align-items-center">
+                    <i class="bi bi-people me-1"></i> 4 pers
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTOR + LIKE -->
+    <section class="d-flex justify-content-between align-items-center p-3 mb-4 author-box">
+        <!-- Autor -->
+        <div class="d-flex align-items-center gap-2">
+            <img src="~/recursos/avatar.png" alt="Autor" class="rounded-circle" style="width:48px; height:48px;">
+            <span class="fw-semibold">Mari Carmen</span>
+        </div>
+
+        <!-- Likes -->
+        <button class="btn scale-hover btn-outline-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-heart"></i>
+            <span>245 Me gusta</span>
+        </button>
+    </section>
+
+    <!-- INGREDIENTES + PREPARACIÓN -->
+    <section class="row g-4 mb-4">
+        <!-- Ingredientes -->
+        <div class="col-md-6">
+            <div class="p-4 ingredients-box">
+                <h4 class="mb-3">Ingredientes</h4>
+                <ul class="list-unstyled mb-0">
+                    <li>200g de panceta o guanciale</li>
+                    <li>4 huevos</li>
+                    <li>100g de queso parmesano rallado</li>
+                    <li>Pimienta negra al gusto</li>
+                    <li>Sal al gusto</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Preparación -->
+        <div class="col-md-6">
+            <div class="p-4 preparation-box">
+                <h4 class="mb-3">Preparación</h4>
+                <ol class="ps-3 mb-0">
+                    <li class="mb-3">
+                        Cocina la pasta en agua con sal según las instrucciones del paquete.
+                    </li>
+                    <li>
+                        Mientras tanto, corta la panceta en cubos pequeños y fríela en una sartén hasta que esté crujiente.
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+</div>

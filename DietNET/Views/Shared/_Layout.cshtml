@@ -1,82 +1,133 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Diet.NET</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/DietNET.styles.css" asp-append-version="true" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    @RenderSection("Styles", required: false)
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - Diet.NET</title>
+
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/DietNET.styles.css" asp-append-version="true" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+	@RenderSection("Styles", required: false)
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a asp-area="" asp-controller="Home" asp-action="Index"><img id="logo" class="col-3" src="~/recursos/logo.png" alt="Diet.NET" /></a>
-                <div class="col-6"></div>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="col-3 navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
-                                <div class="row">
-                                    <i class="bi bi-house iconosNav"></i>
-                                    Inicio
-                                </div>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Calendario" asp-action="PlanSemanal">
-                                <div class="row">
-                                    <i class="bi bi-calendar-event iconosNav"></i>
-                                    Calendario
-                                </div>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Mapa" asp-action="Mapa">
-                                <div class="row">
-                                    <i class="bi bi-map iconosNav"></i>
-                                    Mapa
-                                </div>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Perfil" asp-action="Cuenta">
-                                <div class="row">
-                                    <i class="bi bi-person-circle iconosNav"></i>
-                                    Perfil
-                                </div>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Authentication" asp-action="Login">
-                                <div class="row">
-                                    <i class="bi bi-box-arrow-in-right iconosNav"></i>
-                                    Salir
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+	@{
+		var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+		var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - DietNET - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+		bool IsActive(string controller, string action) =>
+		string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) &&
+		string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
+	}
+
+	<header>
+		<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm main-nav" aria-label="Navegación principal">
+			<div class="container-fluid px-3 px-md-5">
+				<!-- Logo -->
+				<a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+					<img id="logo" src="~/recursos/logo.png" alt="Diet.NET" />
+				</a>
+
+				<!-- Botón -->
+				<button class="navbar-toggler" type="button"
+						data-bs-toggle="collapse"
+						data-bs-target="#mainNav"
+						aria-controls="mainNav"
+						aria-expanded="false"
+						aria-label="Mostrar u ocultar navegación">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<!-- Links navegación -->
+				<div class="collapse navbar-collapse justify-content-end" id="mainNav">
+					<ul class="navbar-nav main-nav__list">
+						<li class="nav-item mx-4">
+							<a class="nav-link main-nav__link @(IsActive("Home", "Index") ? "is-active" : "")"
+							   asp-area=""
+							   asp-controller="Home"
+							   asp-action="Index"
+							   aria-current="@(IsActive("Home", "Index") ? "page" : null)">
+								<span class="main-nav__icon-wrapper">
+									<i class="bi bi-house main-nav__icon" aria-hidden="true"></i>
+								</span>
+								<span class="main-nav__label">Inicio</span>
+							</a>
+						</li>
+
+						<li class="nav-item mx-4">
+							<a class="nav-link main-nav__link @(IsActive("Calendario", "PlanSemanal") ? "is-active" : "")"
+							   asp-area=""
+							   asp-controller="Calendario"
+							   asp-action="PlanSemanal"
+							   aria-current="@(IsActive("Calendario", "PlanSemanal") ? "page" : null)">
+								<span class="main-nav__icon-wrapper">
+									<i class="bi bi-calendar-event main-nav__icon" aria-hidden="true"></i>
+								</span>
+								<span class="main-nav__label">Calendario</span>
+							</a>
+						</li>
+
+						<li class="nav-item mx-4">
+							<a class="nav-link main-nav__link @(IsActive("Mapa", "Mapa") ? "is-active" : "")"
+							   asp-area=""
+							   asp-controller="Mapa"
+							   asp-action="Mapa"
+							   aria-current="@(IsActive("Mapa", "Mapa") ? "page" : null)">
+								<span class="main-nav__icon-wrapper">
+									<i class="bi bi-map main-nav__icon" aria-hidden="true"></i>
+								</span>
+								<span class="main-nav__label">Mapa</span>
+							</a>
+						</li>
+
+						<li class="nav-item mx-4">
+							<a class="nav-link main-nav__link @(IsActive("Perfil", "Cuenta") ? "is-active" : "")"
+							   asp-area=""
+							   asp-controller="Perfil"
+							   asp-action="Cuenta"
+							   aria-current="@(IsActive("Perfil", "Cuenta") ? "page" : null)">
+								<span class="main-nav__icon-wrapper">
+									<i class="bi bi-person-circle main-nav__icon" aria-hidden="true"></i>
+								</span>
+								<span class="main-nav__label">Perfil</span>
+							</a>
+						</li>
+
+						<li class="nav-item mx-4">
+							<a class="nav-link main-nav__link"
+							   asp-area=""
+							   asp-controller="Authentication"
+							   asp-action="Login">
+								<span class="main-nav__icon-wrapper">
+									<i class="bi bi-box-arrow-in-right main-nav__icon" aria-hidden="true"></i>
+								</span>
+								<span class="main-nav__label">Salir</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<div class="container">
+		<main role="main" class="pb-3">
+			@RenderBody()
+		</main>
+	</div>
+
+	<footer class="border-top footer text-muted">
+		<div class="container">
+			&copy; 2025 - DietNET -
+			<a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+		</div>
+	</footer>
+
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

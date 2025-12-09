@@ -19,7 +19,8 @@ namespace DietNET.DAL
         public Usuario GetUsuarioById(int idUsuario)
         {
             // Busca por clave primaria (IdUsuario)
-            var usuario = _context.Usuarios.Find(idUsuario);
+            Usuario? usuario = _context.Usuarios
+                .FirstOrDefault(u => u.IdUsuario == idUsuario);
 
             return usuario; // Devuelve null si no existe
         }
@@ -59,10 +60,14 @@ namespace DietNET.DAL
         public void UpdateUsuario(Usuario usuarioMod)
         {
             // todo - Test UpdateUsuario
-            Usuario? usuarioUpdated = _context.Usuarios.Where(user => user.IdUsuario == usuarioMod.IdUsuario).FirstOrDefault();
+            Usuario? usuarioUpdated = _context.Usuarios
+                .Where(user =>
+                user.IdUsuario == usuarioMod.IdUsuario)
+                .FirstOrDefault();
 
             if (usuarioUpdated != null)
-                _context.Entry(usuarioUpdated).CurrentValues.SetValues(usuarioMod);
+                _context.Entry(usuarioUpdated)
+                    .CurrentValues.SetValues(usuarioMod);
 
             _context.SaveChanges();
         }
@@ -70,7 +75,10 @@ namespace DietNET.DAL
         public void DeleteUsuario(Usuario usuario)
         {
             // todo - Test DeleteUsuario
-            Usuario? usuarioToRemove = _context.Usuarios.Where(user => user.IdUsuario == usuario.IdUsuario).FirstOrDefault();
+            Usuario? usuarioToRemove = _context.Usuarios
+                .Where(user =>
+                user.IdUsuario == usuario.IdUsuario)
+                .FirstOrDefault();
 
             if (usuarioToRemove != null)
                 _context.Remove(usuarioToRemove);

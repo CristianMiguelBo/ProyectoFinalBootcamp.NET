@@ -1,60 +1,65 @@
 ﻿@using DietNET.Models.ViewModels
 @model HomeViewModel
+
 @{
 	ViewData["Title"] = "Home Page";
 	var categoriasSel = (int[])(ViewBag.CategoriasSeleccionadas ?? Array.Empty<int>());
 	var busquedaActual = ViewBag.Busqueda as string ?? "";
 }
+
 <link rel="stylesheet" href="~/css/Index.css" asp-append-version="true" />
 
-<!--Titulo-->
-<div class="text-center">
+<!-- Título -->
+<div class="text-center mt-4 mb-4">
 	<h1>Descubre Nuevas Recetas</h1>
 	<p>Explora nuestra colección de deliciosas recetas para cada ocasión</p>
 </div>
 
-<!--Busqueda-->
-<form method="post" asp-controller="Home" asp-action="Buscar" class="mb-3 buscador-recetas">
-	<div class="input-group shadow-sm rounded-3">
-		<span class="input-group-text bg-white border-end-0">
+<!-- Buscador -->
+<form method="post"
+	  asp-controller="Home"
+	  asp-action="Buscar"
+	  class="mb-3 buscador-recetas">
+	<div class="input-group">
+		<span class="input-group-text">
 			<i class="bi bi-search text-muted"></i>
 		</span>
 		<input type="text"
 			   name="busqueda"
 			   placeholder="Buscar recetas..."
-			   class="form-control border-start-0"
-			   value="@Context.Request.Query["busqueda"]"
+			   class="form-control"
+			   value="@busquedaActual"
 			   aria-label="Buscar recetas" />
 	</div>
 </form>
 
+<!-- Filtros -->
 <form method="post" asp-controller="Home" asp-action="Recetas">
-
 	<div id="checkboxIndex" class="mt-3">
 		<input type="checkbox" class="btn-check" id="btn-Desayuno" name="categorias" value="1"
 			   @(categoriasSel.Contains(1) ? "checked" : "")
 			   onchange="this.form.submit()" />
-		<label class="btn btn-outline-secondary" for="btn-Desayuno">Desayuno</label>
+		<label class="btn btn-outline-secondary filtro-chip" for="btn-Desayuno">Desayuno</label>
 
 		<input type="checkbox" class="btn-check" id="btn-Almuerzo" name="categorias" value="2"
 			   @(categoriasSel.Contains(2) ? "checked" : "")
 			   onchange="this.form.submit()" />
-		<label class="btn btn-outline-secondary" for="btn-Almuerzo">Almuerzo</label>
+		<label class="btn btn-outline-secondary filtro-chip" for="btn-Almuerzo">Almuerzo</label>
 
 		<input type="checkbox" class="btn-check" id="btn-Comida" name="categorias" value="3"
 			   @(categoriasSel.Contains(3) ? "checked" : "")
 			   onchange="this.form.submit()" />
-		<label class="btn btn-outline-secondary" for="btn-Comida">Comida</label>
+		<label class="btn btn-outline-secondary filtro-chip" for="btn-Comida">Comida</label>
 
 		<input type="checkbox" class="btn-check" id="btn-postres" name="categorias" value="4"
 			   @(categoriasSel.Contains(4) ? "checked" : "")
 			   onchange="this.form.submit()" />
-		<label class="btn btn-outline-secondary" for="btn-postres">Postre</label>
+		<label class="btn btn-outline-secondary filtro-chip" for="btn-postres">Postre</label>
 
 		<input type="checkbox" class="btn-check" id="btn-Merienda" name="categorias" value="5"
 			   @(categoriasSel.Contains(5) ? "checked" : "")
 			   onchange="this.form.submit()" />
-		<label class="btn btn-outline-secondary" for="btn-Merienda">Merienda</label>
+		<label class="btn btn-outline-secondary filtro-chip" for="btn-Merienda">Merienda</label>
 		<input type="checkbox" class="btn-check" id="btn-Cena" name="categorias" value="6"
 			   @(categoriasSel.Contains(6) ? "checked" : "")
 			   onchange="this.form.submit()" />
@@ -63,9 +68,7 @@
 	</div>
 </form>
 
-
-<!--Tarjetas-->
-
+<!-- Tarjetas -->
 <div class="row g-3 g-md-4">
 	@foreach (var receta in Model.listaRecetas)
 	{
@@ -74,36 +77,48 @@
 				<div class="recipe-thumb">
 					<img src="@Url.Content(receta.ImgRecetaRuta)"
 						 alt="Imagen receta" />
+			@*<a class="recipe-card-link"
+			   asp-area=""
+			   asp-controller="Receta"
+			   asp-action="Receta"
+			   asp-route-id="@receta.IdReceta" @* id de la receta (detalle) >
+				<div class="recipe-card">
+					<div class="recipe-thumb">
+						<img src="@Url.Content(receta.ImgRecetaRuta)"
+							 alt="Imagen receta" />*@
 
-					<span class="recipe-tag">
-						@string.Join("| ",
-						receta.RecetaTipoComida
-						.Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida))
-				</span>
-
-			</div>
-
-			<div class="recipe-body">
-				<h6 class="recipe-title mb-1">@receta.Titulo</h6>
-				<p class="recipe-desc mb-2">
-					@receta.Descripcion
-				</p>
-
-				<div class="d-flex justify-content-between recipe-meta mb-1">
-					<span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
-					<span><i class="bi bi-people"></i> @receta.Comensales pers</span>
-				</div>
-				<hr />
-				<div class="d-flex justify-content-between recipe-meta">
-					<span>
-						<i class="bi bi-person"></i> @receta.FkidUsuarioNavigation.NombreUsuario
+						<span class="recipe-tag">
+							@string.Join(" | ",
+							receta.RecetaTipoComida
+							.Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida))
 					</span>
-					<span><i class="bi bi-heart-fill"></i> @receta.MeGusta</span>
+				@*</div>*@
+
+				<div class="recipe-body">
+					<h6 class="recipe-title mb-1">@receta.Titulo</h6>
+
+					<p class="recipe-desc mb-2">
+						@receta.Descripcion
+					</p>
+
+					<div class="d-flex justify-content-between recipe-meta mb-1">
+						<span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
+						<span><i class="bi bi-people"></i> @receta.Comensales pers</span>
+					</div>
+
+					<hr class="my-2" />
+
+					<div class="d-flex justify-content-between recipe-meta">
+						<span>
+							<i class="bi bi-person"></i> @receta.FkidUsuarioNavigation.NombreUsuario
+						</span>
+						<span>
+							<i class="bi bi-heart-fill"></i> @receta.MeGusta
+						</span>
+					</div>
 				</div>
 			</div>
 		</a>
 	</div>
 		}
 </div>
-
-
