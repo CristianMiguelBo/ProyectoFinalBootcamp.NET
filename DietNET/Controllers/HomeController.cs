@@ -1,4 +1,5 @@
-using DietNET.DAL;
+﻿using DietNET.DAL;
+using DietNET.DAL.DietNET.DAL;
 using DietNET.Models;
 using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -77,21 +78,37 @@ namespace DietNET.Controllers
 
         public IActionResult DetallesReceta(int id)
         {
-            
-           RecetaDAL recetaDAL = new RecetaDAL(_context);
-           Receta receta = recetaDAL.GetRecetaById(id);
+            var recetaDAL = new RecetaDAL(_context);
+            var usuarioDAL = new UsuarioDAL(_context);
+            var favoritoDAL = new FavoritoDAL(_context);
 
+            Receta receta = recetaDAL.GetRecetaById(id);
 
             if (receta == null)
                 return RedirectToAction("Index", "Home");
 
-            var vm = new DetallesRecetaViewModel()
+            string email = HttpContext.Session.GetString("NombreUsuario");
+            bool esFavorita = false;
+
+            if (email != null)
             {
-                recetaDetails = receta
+                var usuario = usuarioDAL.ObtenerUsuarioPorEmail(email);
+
+                if (usuario != null)
+                    esFavorita = favoritoDAL.EsFavorita(usuario.IdUsuario, id);
+            }
+
+            var vm = new DetallesRecetaViewModel
+            {
+                recetaDetails = receta,
+                esFavorita = esFavorita
             };
 
             return View("~/Views/Receta/DetallesReceta.cshtml", vm);
         }
+
+
+
 
 
 

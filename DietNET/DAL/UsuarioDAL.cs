@@ -1,4 +1,5 @@
 ﻿using DietNET.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DietNET.DAL
 {
@@ -85,6 +86,21 @@ namespace DietNET.DAL
 
             _context.SaveChanges();
         }
+
+        public Usuario ObtenerUsuarioPorEmail(string email)
+        {
+            return _context.Usuarios
+                .Include(u => u.PlanSemanals)
+                .Include(u => u.Receta)
+                .Include(u => u.UsuarioAlergenos)
+                    .ThenInclude(ua => ua.FkidAlergenoNavigation)
+                .Include(u => u.UsuarioRestricciones)
+                    .ThenInclude(ur => ur.FkidRestriccionNavigation)
+                .Include(u => u.UsuarioRecetaFavorita)
+                    .ThenInclude(uf => uf.FkidRecetaNavigation)
+                .FirstOrDefault(u => u.EmailUsuario == email);
+        }
+
 
     }
 }

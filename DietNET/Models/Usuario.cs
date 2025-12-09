@@ -23,6 +23,8 @@ public partial class Usuario
 
     public int? ObjetivoCalUsuario { get; set; }
 
+    public string DescripcionUsuario { get; set; }
+
     public virtual ICollection<PlanSemanal> PlanSemanals { get; set; } = new List<PlanSemanal>();
 
     public virtual ICollection<Receta> Receta { get; set; } = new List<Receta>();

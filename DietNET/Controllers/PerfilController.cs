@@ -1,12 +1,42 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using DietNET.DAL;
+using DietNET.DAL.DietNET.DAL;
+using DietNET.Models;
+using DietNET.Models.ViewModels;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DietNET.Controllers
 {
     public class PerfilController : Controller
     {
-        public IActionResult Cuenta()
+        private readonly ILogger<PerfilController> _logger;
+        private readonly DietNetContext _context;
+
+
+        public PerfilController(ILogger<PerfilController> logger, DietNetContext context)
         {
-            return View();
+            _logger = logger;
+            _context = context;
+        }
+        public IActionResult Perfil()
+        {
+            string emailUsuario = HttpContext.Session.GetString("NombreUsuario");
+            UsuarioDAL dal = new UsuarioDAL(_context);
+            Usuario usuario = dal.ObtenerUsuarioPorEmail(emailUsuario);
+            FavoritoDAL favoritoDal = new FavoritoDAL(_context);
+            PerfilViewModel viewModel = new PerfilViewModel();
+            viewModel.usuarioActivo = usuario;
+            viewModel.TotalRecetas = usuario.Receta.Count;
+            viewModel.TotalFavoritas = usuario.UsuarioRecetaFavorita.Count;
+            viewModel.TotalMeGusta = usuario.Receta.Sum(r => r.MeGusta ?? 0);
+            viewModel.RecetasUsuario = usuario.Receta.ToList();
+            viewModel.RecetasFavoritas = favoritoDal.GetFavoritasByUsuario(usuario.IdUsuario);
+
+
+
+
+
+
+            return View(viewModel);
         }
 
         public IActionResult CrearReceta()

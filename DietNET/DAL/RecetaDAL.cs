@@ -14,39 +14,52 @@ namespace DietNET.DAL
 
         public List<Receta> GetAllReceta()
         {
-            return _context.Recetas
-                .Include(r => r.FkidUsuarioNavigation)                        // ← NECESARIO
+            var recetas = _context.Recetas
+                .Include(r => r.FkidUsuarioNavigation)
                 .Include(r => r.RecetaTipoComida)
                     .ThenInclude(tc => tc.FkidTipoComidaNavigation)
-                // comentad si no funciona
                 .Include(r => r.FkidDificultadNavigation)
                 .Include(r => r.RecetaIngredientes)
                     .ThenInclude(ri => ri.FkidIngredienteNavigation)
-                // hasta aqui
                 .ToList();
+
+            // ➤ Asigna el total de favoritos (MeGusta) a cada receta
+            foreach (var receta in recetas)
+            {
+                receta.MeGusta = _context.UsuarioRecetaFavoritas
+                    .Count(f => f.FkidReceta == receta.IdReceta);
+            }
+
+            return recetas;
         }
+
 
         public Receta GetRecetaById(int idReceta)
         {
-            //Receta? receta = _context.Recetas.Find(idReceta);
-
             var receta = _context.Recetas
-    .Include(r => r.RecetaTipoComida)
-        .ThenInclude(tc => tc.FkidTipoComidaNavigation)
-    .Include(r => r.FkidUsuarioNavigation)
-    .Include(r => r.RecetaIngredientes)
-        .ThenInclude(ri => ri.FkidIngredienteNavigation)
-    .Include(r => r.RecetaIngredientes)
-        .ThenInclude(ri => ri.FkidUnidadNavigation)
-    .Include(r => r.PasoReceta)   // <-- ESTE ES NECESARIO
-    .FirstOrDefault(r => r.IdReceta == idReceta);
+                .Include(r => r.RecetaTipoComida)
+                    .ThenInclude(tc => tc.FkidTipoComidaNavigation)
+                .Include(r => r.FkidUsuarioNavigation)
+                .Include(r => r.RecetaIngredientes)
+                    .ThenInclude(ri => ri.FkidIngredienteNavigation)
+                .Include(r => r.RecetaIngredientes)
+                    .ThenInclude(ri => ri.FkidUnidadNavigation)
+                .Include(r => r.PasoReceta)
+                .FirstOrDefault(r => r.IdReceta == idReceta);
+
+            if (receta == null)
+                return null;
+
+            // ➤ Asignar total de MeGusta (favoritos)
+            receta.MeGusta = _context.UsuarioRecetaFavoritas
+                .Count(f => f.FkidReceta == receta.IdReceta);
 
             return receta;
         }
 
+
         public List<Receta> GetRecetaByName(string nombre)
         {
-
             var recetasQuery = _context.Recetas
                 .Include(r => r.FkidUsuarioNavigation)
                 .Include(r => r.RecetaTipoComida)
@@ -59,8 +72,20 @@ namespace DietNET.DAL
                     r.Titulo.Contains(nombre) ||
                     r.Descripcion.Contains(nombre));
             }
-            return recetasQuery.ToList();
+
+            var recetas = recetasQuery.ToList();
+
+            // Asignar total de MeGusta real
+            foreach (var r in recetas)
+            {
+                r.MeGusta = _context.UsuarioRecetaFavoritas
+                    .Count(f => f.FkidReceta == r.IdReceta);
+            }
+
+            return recetas;
         }
+
+
         public List<Receta> GetRecetasFiltradas(string busqueda, int[] categorias)
         {
             var query = _context.Recetas
@@ -69,22 +94,30 @@ namespace DietNET.DAL
                 .Include(r => r.FkidUsuarioNavigation)
                 .AsQueryable();
 
-            // Filtro por texto
             if (!string.IsNullOrEmpty(busqueda))
             {
                 query = query.Where(r => r.Titulo.Contains(busqueda) ||
                                          r.Descripcion.Contains(busqueda));
             }
 
-            // Filtro por categorías (TipoComida)
             if (categorias != null && categorias.Length > 0)
             {
                 query = query.Where(r => r.RecetaTipoComida
                     .Any(rt => categorias.Contains(rt.FkidTipoComida)));
             }
 
-            return query.ToList();
+            var recetas = query.ToList();
+
+            // Asignar el total de favoritos real
+            foreach (var r in recetas)
+            {
+                r.MeGusta = _context.UsuarioRecetaFavoritas
+                    .Count(f => f.FkidReceta == r.IdReceta);
+            }
+
+            return recetas;
         }
+
 
         public void CreateReceta(Receta receta)
         {
