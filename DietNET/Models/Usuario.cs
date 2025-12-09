@@ -9,15 +9,15 @@ public partial class Usuario
 {
     public int IdUsuario { get; set; }
 
-    public string NombreUsuario { get; set; }
-
     public string EmailUsuario { get; set; }
 
     public byte[] PasswordHash { get; set; }
 
     public byte[] PasswordSalt { get; set; }
 
-    public byte[] FotoPerfil { get; set; }
+    public string NombreUsuario { get; set; }
+
+    public string FotoPerfil { get; set; }
 
     public DateOnly? FechaRegistroUsuario { get; set; }
 

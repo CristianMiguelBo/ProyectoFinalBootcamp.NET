@@ -23,8 +23,18 @@ namespace DietNET.DAL
 
         public Receta GetRecetaById(int idReceta)
         {
-            // todo - GetRecetaById 
-            Receta? receta = _context.Recetas.Find(idReceta);
+            //Receta? receta = _context.Recetas.Find(idReceta);
+
+            var receta = _context.Recetas
+    .Include(r => r.RecetaTipoComida)
+        .ThenInclude(tc => tc.FkidTipoComidaNavigation)
+    .Include(r => r.FkidUsuarioNavigation)
+    .Include(r => r.RecetaIngredientes)
+        .ThenInclude(ri => ri.FkidIngredienteNavigation)
+    .Include(r => r.RecetaIngredientes)
+        .ThenInclude(ri => ri.FkidUnidadNavigation)
+    .Include(r => r.PasoReceta)   // <-- ESTE ES NECESARIO
+    .FirstOrDefault(r => r.IdReceta == idReceta);
 
             return receta;
         }

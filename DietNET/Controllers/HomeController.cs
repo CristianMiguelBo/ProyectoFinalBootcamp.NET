@@ -2,9 +2,7 @@ using DietNET.DAL;
 using DietNET.Models;
 using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Diagnostics;
-using DietNET.Models.ViewModels;
 
 namespace DietNET.Controllers
 {
@@ -19,8 +17,6 @@ namespace DietNET.Controllers
             _logger = logger;
             _context = context;
         }
-
-
 
         public IActionResult Index()
         {
@@ -40,8 +36,6 @@ namespace DietNET.Controllers
             return View(view);
         }
 
-
-
         [HttpPost]
         public IActionResult Buscar(string busqueda)
         {
@@ -49,15 +43,25 @@ namespace DietNET.Controllers
             HomeViewModel view = new HomeViewModel();
 
             if (!string.IsNullOrEmpty(busqueda))
-                view.listaRecetas = recetaDAL.GetRecetaByName(busqueda);
+            {
+            view.listaRecetas = recetaDAL.GetRecetaByName(busqueda);
 
             return View("Index",view);
+
+            }
+            else
+            {
+                view.listaRecetas = recetaDAL.GetAllReceta();
+
+                return View("Index", view);
+            }
+                
+
+            
+
         }
 
-
-
         [HttpPost]
-
         public ActionResult Recetas(string busqueda, int[] categorias)
         {
             RecetaDAL recetaDAL = new RecetaDAL(_context);
@@ -68,8 +72,28 @@ namespace DietNET.Controllers
             ViewBag.CategoriasSeleccionadas = categorias ?? Array.Empty<int>();
             ViewBag.Busqueda = busqueda;
 
-            return View("Index", view);
+            return View("Index",view);
         }
+
+        public IActionResult DetallesReceta(int id)
+        {
+            
+           RecetaDAL recetaDAL = new RecetaDAL(_context);
+           Receta receta = recetaDAL.GetRecetaById(id);
+
+
+            if (receta == null)
+                return RedirectToAction("Index", "Home");
+
+            var vm = new RecetaViewModel
+            {
+                recetaDetails = receta
+            };
+
+            return View("~/Views/Receta/DetallesReceta.cshtml", vm);
+        }
+
+
 
 
 

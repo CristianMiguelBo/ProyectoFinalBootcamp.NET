@@ -25,7 +25,12 @@
         <input asp-for="Password" type="password" class="form-control" />
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
-
+        @if (ViewData.ModelState["LoginError"]?.Errors.Count > 0)
+        {
+            <div class="text-danger mb-2">
+                @ViewData.ModelState["LoginError"].Errors[0].ErrorMessage
+            </div>
+        }
     <button type="submit" class="btn btniniciar-sesion">Login</button>
 </form>
 

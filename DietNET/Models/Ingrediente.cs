@@ -13,13 +13,9 @@ public partial class Ingrediente
 
     public decimal? KcalX100gr { get; set; }
 
-    public int? FkidCategoriaIngredientes { get; set; }
-
     public virtual ICollection<AlergenoIngrediente> AlergenoIngredientes { get; set; } = new List<AlergenoIngrediente>();
 
     public virtual ICollection<EntradaPlane> EntradaPlanes { get; set; } = new List<EntradaPlane>();
-
-    public virtual CategoriaIngrediente FkidCategoriaIngredientesNavigation { get; set; }
 
     public virtual ICollection<IngredienteCategoriaIngrediente> IngredienteCategoriaIngredientes { get; set; } = new List<IngredienteCategoriaIngrediente>();
 

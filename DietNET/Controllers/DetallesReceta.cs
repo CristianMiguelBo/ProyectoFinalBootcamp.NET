@@ -2,11 +2,11 @@
 
 namespace DietNET.Controllers
 {
-    public class RecetaController : Controller
+    public class DetallesReceta : Controller
     {
         public IActionResult Receta()
         {
-            return View("Receta", "Receta");
+            return View("DetallesReceta", "DetallesReceta");
         }
     }
 }

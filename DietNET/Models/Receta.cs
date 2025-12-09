@@ -25,6 +25,8 @@ public partial class Receta
 
     public int? FkidDificultad { get; set; }
 
+    public bool? EsPublica { get; set; }
+
     public virtual ICollection<EntradaPlane> EntradaPlanes { get; set; } = new List<EntradaPlane>();
 
     public virtual Dificultade FkidDificultadNavigation { get; set; }

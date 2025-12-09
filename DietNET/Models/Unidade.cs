@@ -11,5 +11,7 @@ public partial class Unidade
 
     public string DescripcionUnidad { get; set; }
 
+    public string DiminutivoUnidad { get; set; }
+
     public virtual ICollection<RecetaIngrediente> RecetaIngredientes { get; set; } = new List<RecetaIngrediente>();
 }

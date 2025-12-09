@@ -30,7 +30,7 @@ namespace DietNET.Controllers
                     return RedirectToAction("Index", "Home");
                 }
 
-                ModelState.AddModelError("", "Usuario o contraseña incorrectos.");
+                ModelState.AddModelError("LoginError", "Usuario o contraseña incorrectos");
             }
             return View(model);
         }
@@ -64,7 +64,7 @@ namespace DietNET.Controllers
 
                 if (usuarioExistente != null)
                 {
-                    ModelState.AddModelError("", "Usuario existente");
+                    ModelState.AddModelError("LoginError", "Usuario existente, debe utilizar otro correo");
                     return View(model);
                 }
 
