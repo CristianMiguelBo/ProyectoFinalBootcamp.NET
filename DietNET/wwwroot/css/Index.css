@@ -1,47 +1,55 @@
-﻿.btn-check {
-    border: solid 1px black;
-}
-
-/* Buscador */
-.buscador-recetas .input-group-text {
-    background-color: #f5f5f7;
-    border: none;
-} 
-
-.buscador-recetas .form-control {
-    border: none;
-    background-color: #f5f5f7;
-    border-radius: 999px;
-}
-
-.form-control:focus{
-    box-shadow: none;
-}
+﻿/* =======================
+   Buscador
+   ======================= */
 
 .buscador-recetas {
     border-radius: 999px;
     overflow: hidden;
-    box-shadow: 0 0 0 1px #e2e2ea;
+    box-shadow: 0 0 0 1px #e2e2ea; /* contorno gris suave */
 }
 
-/* Checkbox de filtros */
+    /* Lupa del buscador */
+    .buscador-recetas .input-group-text,
+    .buscador-recetas .form-control {
+        background-color: #f7f7f7;
+        border: none;
+    }
 
-#checkboxIndex label {
-    margin: 30px 0;
+        /* Quitar focus azul */
+        .buscador-recetas .form-control:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+
+/* =======================
+   Checkbox de filtros
+   ======================= */
+
+.btn-check {
+    /* Checkbox de Bootstrap es invisible, no necesita borde */
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+}
+
+#checkboxIndex .filtro-chip {
+    margin: 30px 8px 30px 0;
     border-radius: 20px;
 }
 
-.btn-check:active + .btn-outline-secondary:focus, .btn-check:checked + .btn-outline-secondary:focus, .btn-outline-secondary.active:focus, .btn-outline-secondary.dropdown-toggle.show:focus, .btn-outline-secondary:active:focus, .btn-check:focus + .btn-outline-secondary, .btn-outline-secondary:focus {
-    box-shadow: none;
-}
-
-.btn-check:active + .btn-outline-secondary, .btn-outline-secondary:hover, .btn-check:checked + .btn-outline-secondary, .btn-outline-secondary.active, .btn-outline-secondary.dropdown-toggle.show, .btn-outline-secondary:active {
+/* estado checked / hover */
+.btn-check:active + .btn-outline-secondary,
+.btn-outline-secondary:hover,
+.btn-check:checked + .btn-outline-secondary,
+.btn-outline-secondary.active,
+.btn-outline-secondary.dropdown-toggle.show,
+.btn-outline-secondary:active {
     color: black;
     background: #e9f0ce;
     border-color: #687339;
 }
 
-/* Ocultamos el contenido por defecto del pseudo-elemento */
+/* tick cuando está marcado */
 .btn-outline-secondary::before {
     content: "";
     margin-right: 6px;
@@ -49,62 +57,85 @@
     width: 0;
 }
 
-/* Cuando el checkbox está checked, añadimos el tick */
 .btn-check:checked + .btn-outline-secondary::before {
     content: "✓";
     width: auto;
     transition: .2s;
 }
 
-/* Tarjetas */
+
+/* =======================
+   Tarjetas
+   ======================= */
+
+/* enlace sin aspecto de enlace */
+.recipe-card-link {
+    display: block;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+    /* evitar color azul/subrayado en TODOS los estados del enlace */
+    .recipe-card-link:hover,
+    .recipe-card-link:focus,
+    .recipe-card-link:active {
+        text-decoration: none !important;
+        color: inherit !important;
+    }
 
 .recipe-card {
     position: relative;
     border-radius: 20px;
-    background-color: #f5f3ff;
     padding: 6px;
-    box-shadow: 0 8px 18px rgba(0,0,0,.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     display: flex;
     flex-direction: column;
+    background-color: transparent;
+    transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.no-link-style {
-    color: inherit; 
-    text-decoration: none; 
+/* hover solo mueve la tarjeta */
+.recipe-card-link:hover .recipe-card {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
 }
 
-    .no-link-style:hover {
-        text-decoration: none; 
-        color: inherit;
+/* contenedor de imagen */
+.recipe-thumb {
+    position: relative;
+}
+
+    .recipe-thumb img {
+        height: 120px;
+        width: 100%;
+        border-radius: 16px 16px 12px 12px;
+        background: #e9e5f8;
+        margin-bottom: 6px;
+        object-fit: cover;
     }
 
-/* Etiqueta flotante tipo "Desayuno" */
+/* etiqueta flotante con tipos de comida */
 .recipe-tag {
-    color: black;
     position: absolute;
     top: 10px;
-    right: 16px;
-    background-color: #ffffff;
+    right: 10px;
+    background: #ffffff;
     border-radius: 999px;
-    padding: 2px 10px;
-    font-size: .75rem;
     border: 1px solid #d0d0d8;
+    padding: 3px 10px;
+    font-size: .70rem;
+    color: #000;
+    white-space: nowrap;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Zona gris superior (imagen/placeholder) */
-.recipe-thumb img {
-    height: 120px;
-    width: 100%;
-    border-radius: 16px 16px 12px 12px;
-    background: #e9e5f8;
-    margin-bottom: 6px;
-}
-
-/* Zona blanca inferior con texto */
+/* zona texto */
 .recipe-body {
     background-color: #ffffff;
     border-radius: 14px;
-    padding: 10px 12px 10px 12px;
+    padding: 10px 12px;
     display: flex;
     flex-direction: column;
 }
@@ -126,11 +157,3 @@
     .recipe-meta i {
         margin-right: 4px;
     }
-
-/* Pequeño hover */
-.recipe-card:hover {
-    transform: translateY(-2px);
-    transition: transform .15s ease, box-shadow .15s ease;
-    box-shadow: 0 12px 25px rgba(0,0,0,.08);
-}
-

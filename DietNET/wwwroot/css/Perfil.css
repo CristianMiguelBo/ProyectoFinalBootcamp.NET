@@ -1,7 +1,12 @@
-﻿.profile-card, .stat-card, .recipes-empty {
+﻿/* Card principal, stats y estados vacíos comparten sombra y radio */
+.profile-card,
+.stat-card,
+.recipes-empty {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     border-radius: 18px;
 }
+
+/* Perfil */
 
 .profile-card {
     padding: 16px 20px;
@@ -19,16 +24,10 @@
     overflow: hidden;
 }
 
-.profile-meta {
-    display: flex;
-    gap: 16px;
-    font-size: 0.85rem;
-    color: #666;
+/* Botón "Editar perfil" con borde negro */
+.btn-edit-profile {
+    border: 1px solid #000;
 }
-
-    .profile-meta i {
-        margin-right: 4px;
-    }
 
 /* Stats */
 
@@ -58,7 +57,7 @@
 /* Tabs */
 
 .recipes-tabs {
-    border-radius: 999px !important;
+    border-radius: 999px;
     padding: 3px;
     display: flex;
     gap: 4px;
@@ -91,7 +90,16 @@
     color: #999;
 }
 
-.btn {
+/* Iconos de estado vacío (svg o icono font) centrados verticalmente */
+.recipes-empty__icon svg,
+.recipes-empty__icon i {
+    margin: 10px 0;
+    font-size: 40px;
+}
+
+/* Botones redondeados SOLO dentro de la página de perfil */
+
+.profile-page .btn {
     border-radius: 18px;
 }
 
@@ -102,9 +110,5 @@
         flex-direction: column;
         align-items: center !important;
         gap: 12px;
-    }
-
-    .profile-meta {
-        flex-wrap: wrap;
     }
 }
