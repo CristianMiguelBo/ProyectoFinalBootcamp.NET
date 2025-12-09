@@ -1,12 +1,71 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using DietNET.DAL;
+using DietNET.Models;
+using DietNET.Tools;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DietNET.Controllers
 {
     public class CalendarioController : Controller
     {
+        private readonly DietNetContext _context;
+
+        public CalendarioController(DietNetContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult PlanSemanal()
         {
+            UsuarioDAL usuarioDAL = new UsuarioDAL(_context);
+            PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+            DiaSemanaDAL diaSemanaDAL = new DiaSemanaDAL(_context);
+
+            DateOnly lunes = LunesHelper.GetLunes(DateOnly.Parse(DateTime.Now.ToString("yyyy-MM-dd")));
+
+            int userID = int.Parse(HttpContext.Session.GetString("IDUsuario"));
+
+            // el plan no existe
+            PlanSemanal planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
+            if (planSemanal == null)
+            {
+                // crear Plan semanal
+                PlanSemanal p = new PlanSemanal();
+                p.FkidUsuario = userID;
+                p.FkidUsuarioNavigation = usuarioDAL.GetUsuarioById(userID);
+                p.InicioSemana = lunes;
+
+                if (planSemanalDAL.CreatePlanSemanal(p) != 0)
+                {
+                    planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
+
+                    List<TipoComida> tiposComida = tipoComidaDAL.GetAllTipoComida();
+                    List<DiaSemana> diasSemana = diaSemanaDAL.GetAllDiasSemana();
+
+                    foreach (DiaSemana dia in diasSemana)
+                    {
+                        foreach (TipoComida tipo in tiposComida)
+                        {
+                            EntradaPlane entradaPlan = new EntradaPlane();
+
+                            entradaPlan.FkplanSemanal = planSemanal.IdPlanSemanal;
+                            entradaPlan.FkplanSemanalNavigation = planSemanal;
+                            entradaPlan.FkdiaSemana = dia.IdDiaSemana;
+                            entradaPlan.FkdiaSemanaNavigation = dia;
+                            entradaPlan.FktipoComida = tipo.IdTipoComida;
+                            entradaPlan.FktipoComidaNavigation = tipo;
+
+                            entradaPlanDAL.CreateEntradaPlan(entradaPlan);
+                        }
+                    }
+
+                }
+            }
+
             return View();
         }
+
+
     }
 }

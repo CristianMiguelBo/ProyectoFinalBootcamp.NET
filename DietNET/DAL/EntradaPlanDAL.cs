@@ -8,6 +8,10 @@ namespace DietNET.DAL
 
         private readonly DietNetContext _context;
 
+        public EntradaPlanDAL()
+        {
+            _context = new DietNetContext();
+        }
         public EntradaPlanDAL(DietNetContext context)
         {
             _context = context;

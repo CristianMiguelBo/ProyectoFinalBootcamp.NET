@@ -34,11 +34,19 @@ namespace DietNET.DAL
             return planSemanal;
         }
 
-        public void CreatePlanSemanal(PlanSemanal planSemanal)
+        public PlanSemanal GetPlanSemanalByDate(DateOnly date, int userID)
+        {
+            PlanSemanal? planSemanal = _context.PlanSemanals
+                .Include(p => p.FkidUsuarioNavigation)
+                .FirstOrDefault(p => p.InicioSemana == date && p.FkidUsuario == userID);
+            return planSemanal;
+        }
+
+        public int CreatePlanSemanal(PlanSemanal planSemanal)
         {
             // todo - Test CreatePlanSemanal
             _context.PlanSemanals.Add(planSemanal);
-            _context.SaveChanges();
+            return _context.SaveChanges();
         }
 
         public void UpdatePlanSemanal(PlanSemanal planSemanalMod)
@@ -69,5 +77,6 @@ namespace DietNET.DAL
 
             _context.SaveChanges();
         }
+
     }
 }
