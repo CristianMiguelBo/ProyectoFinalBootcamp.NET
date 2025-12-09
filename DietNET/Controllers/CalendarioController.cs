@@ -22,7 +22,7 @@ namespace DietNET.Controllers
             TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
             DiaSemanaDAL diaSemanaDAL = new DiaSemanaDAL(_context);
 
-            DateOnly lunes = LunesHelper.GetLunes(DateOnly.Parse(DateTime.Now.ToString("yyyy-MM-dd")));
+            DateOnly lunes = LunesHelper.GetLunes(DateTime.Now);
 
             int userID = int.Parse(HttpContext.Session.GetString("IDUsuario"));
 
