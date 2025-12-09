@@ -8,5 +8,10 @@ namespace DietNET.Controllers
         {
             return View();
         }
+
+        public IActionResult CrearReceta()
+        {
+            return RedirectToAction("CrearReceta", "Receta");
+        }
     }
 }

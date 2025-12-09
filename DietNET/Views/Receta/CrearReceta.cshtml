@@ -1,0 +1,118 @@
+﻿@{
+    ViewData["Title"] = "Crear receta";
+}
+
+<div class="container py-4 recipe-detail-page">
+
+    <!-- BOTÓN VOLVER -->
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="Index" class="text-dark d-inline-flex align-items-center">
+            <i class="bi bi-arrow-left me-1"></i>
+            <span>Volver</span>
+        </a>
+    </div>
+
+    <!-- CREAR RECETA -->
+    <section class="">
+
+        <!-- Nombre de receta -->
+        <div>
+            <label class="form-label">Nombre de la receta</label>
+            <input type="text" aria-label="Titulo receta" class="form-control">
+        </div>
+
+        <!-- Descripción -->
+        <div class="input-group">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" aria-label="Descripción..."></textarea>
+        </div>
+
+        <!-- Ingredientes -->
+        <div class="input-group">
+            <h3>Ingredientes</h3>
+            <form method="post"
+                  asp-controller="Home"
+                  asp-action="Buscar"
+                  class="mb-3 buscador-recetas">
+                <div class="input-group">
+                    <input type="text"
+                           name="busqueda"
+                           placeholder="Buscar recetas..."
+                           class="form-control"
+                           @* value="@busquedaActual"*@
+                           aria-label="Buscar recetas" />
+                </div>
+            </form>
+            <input type="text" aria-label="Last name" class="form-control">
+        </div>
+
+        <!-- Para cuantas personas -->
+        <select class="form-select" aria-label="Default select example">
+            <option selected>Para cuantas personas?</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="3">4</option>
+        </select>
+
+        <!-- Etiqueta -->
+        <div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="desayuno">
+                <label class="form-check-label" for="desayuno">
+                    Desayuno
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="almuerzo">
+                <label class="form-check-label" for="almuerzo">
+                    Almuerzo
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="comida">
+                <label class="form-check-label" for="comida">
+                    Comida
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="postre">
+                <label class="form-check-label" for="postre">
+                    Postre
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="merienda">
+                <label class="form-check-label" for="merienda">
+                    Merienda
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="cena">
+                <label class="form-check-label" for="cena">
+                    Cena
+                </label>
+            </div>
+        </div>
+
+
+        <!-- Rango de tiempo -->
+        <label for="range4" class="form-label">Tiempo de preparación (minutos)</label>
+        <input type="range" class="form-range" min="0" max="100" value="5" id="range4">
+        <output for="range4" id="rangeValue" aria-hidden="true"></output>
+
+        <script>
+            // This is an example script, please modify as needed
+            const rangeInput = document.getElementById('range4');
+            const rangeOutput = document.getElementById('rangeValue');
+
+            // Set initial value
+            rangeOutput.textContent = rangeInput.value;
+
+            rangeInput.addEventListener('input', function() {
+              rangeOutput.textContent = this.value;
+            });
+        </script>
+    </section>
+
+</div>
