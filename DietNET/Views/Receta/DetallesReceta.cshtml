@@ -7,7 +7,6 @@
 <link href="~/css/Receta.css" rel="stylesheet" />
 
 <div class="container py-4 recipe-detail-page">
-
     <!-- BOTÓN VOLVER -->
     <div class="mb-3">
         <a asp-controller="Home" asp-action="Index" class="text-dark d-inline-flex align-items-center">
@@ -59,9 +58,12 @@
             </span>
         </div>
 
-        <button class="btn scale-hover btn-outline-secondary d-flex align-items-center gap-2">
-            <i class="bi bi-heart"></i>
-            <span>@Model.recetaDetails.MeGusta Me gusta</span>
+        <button id="btnFavorita"
+                data-id="@Model.recetaDetails.IdReceta"
+                class="btn scale-hover btn-outline-secondary d-flex align-items-center gap-2">
+
+            <i id="iconFav" class="bi @(Model.esFavorita ? "bi-heart-fill text-danger" : "bi-heart")"></i>
+            <span id="textFav">@Model.recetaDetails.MeGusta Me gusta</span>
         </button>
     </section>
 
@@ -129,3 +131,46 @@
     </section>
 
 </div>
+
+
+<script>
+        document.getElementById("btnFavorita").addEventListener("click", async function (e) {
+        e.preventDefault();
+
+        const idReceta = this.dataset.id;
+
+        const response = await fetch("/DetallesReceta/ToggleFavorita", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ idReceta })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            console.log("Acción no permitida o sesión cerrada");
+            return;
+        }
+
+        // Actualizar icono
+        const icon = document.getElementById("iconFav");
+        const text = document.getElementById("textFav");
+
+        // ← Obtener número actual de likes (primer número del texto)
+        let likesActuales = parseInt(text.textContent);
+
+        if (result.favorita) {
+            icon.className = "bi bi-heart-fill text-danger";
+            likesActuales++;
+        } else {
+            icon.className = "bi bi-heart";
+            likesActuales--;
+        }
+
+        // ← Actualizar texto
+        text.textContent = likesActuales + " Me gusta";
+    });
+
+</script>
