@@ -85,7 +85,7 @@ namespace DietNET.Controllers
             if (receta == null)
                 return RedirectToAction("Index", "Home");
 
-            var vm = new RecetaViewModel
+            var vm = new DetallesRecetaViewModel()
             {
                 recetaDetails = receta
             };
