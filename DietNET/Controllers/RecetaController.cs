@@ -1,5 +1,6 @@
 ﻿using DietNET.DAL;
 using DietNET.Models;
+using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DietNET.Controllers
@@ -23,24 +24,51 @@ public class RecetaController : Controller
     }
 
     [HttpGet]
-    public IActionResult Receta()
-    {
-        return View();
-    }
+    public ActionResult DetallesReceta(int id)
+        {
+            var recetaDAL = new RecetaDAL(_context);
+            var usuarioDAL = new UsuarioDAL(_context);
+            var favoritoDAL = new FavoritoDAL(_context);
 
-    [HttpPost]
+            Receta receta = recetaDAL.GetRecetaById(id);
+
+            if (receta == null)
+                return RedirectToAction("Index", "Home");
+
+            int? idUsuario = HttpContext.Session.GetInt32("IDUsuario");
+            bool esFavorita = false;
+
+            if (id != null)
+            {
+                var usuario = usuarioDAL.GetUsuarioById(idUsuario);
+
+                if (usuario != null)
+                    esFavorita = favoritoDAL.EsFavorita(usuario.IdUsuario, id);
+            }
+
+            var vm = new RecetaViewModel
+            {
+                recetaDetails = receta,
+                esFavorita = esFavorita
+            };
+
+            return View(vm);
+    }
+       
+
+        [HttpPost]
     public IActionResult Favorita([FromBody] FavoritaRequest request)
     {
-        string email = HttpContext.Session.GetString("EmailUsuario");
-
-        if (email == null)
+            int? id = HttpContext.Session.GetInt32("IDUsuario");
+           
+            if (id == null)
             return Json(new { success = false });
 
         var usuarioDAL = new UsuarioDAL(_context);
         var favoritoDAL = new FavoritoDAL(_context);
 
-        var usuario = usuarioDAL.ObtenerUsuarioPorEmail(email);
-        if (usuario == null)
+            Usuario usuario = usuarioDAL.GetUsuarioById(id);
+            if (usuario == null)
             return Json(new { success = false });
 
         bool nuevoEstado = favoritoDAL.Favorito(usuario.IdUsuario, request.idReceta);

@@ -8,8 +8,13 @@ namespace DietNET.Models;
 
 public partial class DietNetContext : DbContext
 {
-    public DietNetContext() { }
-    public DietNetContext(DbContextOptions<DietNetContext> options) : base(options) { }
+    public DietNetContext()
+    {
+    }
+    public DietNetContext(DbContextOptions<DietNetContext> options)
+        : base(options)
+    {
+    }
 
     public virtual DbSet<Alergeno> Alergenos { get; set; }
 

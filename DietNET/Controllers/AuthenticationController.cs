@@ -27,7 +27,7 @@ namespace DietNET.Controllers
                 if (usuario != null)
                 {
                     HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
-                    HttpContext.Session.SetString("IDUsuario", usuario.IdUsuario.ToString());
+                    HttpContext.Session.SetInt32("IDUsuario", usuario.IdUsuario);
                     HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
                     return RedirectToAction("Index", "Home");
                 }

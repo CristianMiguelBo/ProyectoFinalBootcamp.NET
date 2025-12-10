@@ -18,9 +18,9 @@ namespace DietNET.Controllers
         }
         public IActionResult Cuenta()
         {
-            string emailUsuario = HttpContext.Session.GetString("EmailUsuario");
+            int? id = HttpContext.Session.GetInt32("IDUsuario");
             UsuarioDAL dal = new UsuarioDAL(_context);
-            Usuario usuario = dal.ObtenerUsuarioPorEmail(emailUsuario);
+            Usuario usuario = dal.GetUsuarioById(id);
             RecetaDAL recetaDAL = new RecetaDAL(_context);  
             FavoritoDAL favoritoDal = new FavoritoDAL(_context);
             PerfilViewModel viewModel = new PerfilViewModel();
@@ -37,9 +37,71 @@ namespace DietNET.Controllers
         {
             return RedirectToAction("CrearReceta", "Receta");
         }
+
+        [HttpGet]
         public IActionResult EditarPerfil()
         {
-            return View();
+            int? id = HttpContext.Session.GetInt32("IDUsuario");
+            UsuarioDAL dal = new UsuarioDAL(_context);
+            Usuario usuario = dal.GetUsuarioById(id);
+
+
+            EditarPerfilViewModel viewModel = new EditarPerfilViewModel
+            {
+                NombreUsuario = usuario.NombreUsuario,
+                EmailUsuario = usuario.EmailUsuario,
+                DescripcionUsuario = usuario.DescripcionUsuario
+            };
+
+            return View(viewModel);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EditarPerfil(EditarPerfilViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View("Index", model);
+
+            // 1. Obtener usuario desde sesión
+            int? id = HttpContext.Session.GetInt32("IDUsuario");
+
+
+            UsuarioDAL dal = new UsuarioDAL(_context);
+
+            // 2. Obtener el usuario real desde la BD
+            Usuario usuario = dal.GetUsuarioById(id);
+
+
+            // 3. Antes de actualizar, comprobar si cambia el email
+            if (usuario.EmailUsuario != model.EmailUsuario)
+            {
+                bool existeEmail = dal.ExisteEmail(model.EmailUsuario);
+                if (existeEmail)
+                {
+                    ModelState.AddModelError("EmailUsuario", "Ya existe un usuario con este correo.");
+
+                    // ❗ MUY IMPORTANTE → VOLVER A LA VISTA Y NO CONTINUAR
+                    return View("EditarPerfil", model);
+                }
+            }
+
+            // 4. Actualizar datos
+            usuario.NombreUsuario = model.NombreUsuario;
+            usuario.EmailUsuario = model.EmailUsuario;
+            usuario.DescripcionUsuario = model.DescripcionUsuario;
+
+            // 5. Guardar cambios en el DAL
+            dal.ActualizarUsuario(usuario);
+
+            // 6. Actualizar sesión
+            HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
+            HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
+
+            return RedirectToAction("Cuenta", "Perfil");
+        }
+
+
     }
 }
+
