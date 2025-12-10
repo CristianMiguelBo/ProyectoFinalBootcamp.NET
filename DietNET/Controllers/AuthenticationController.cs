@@ -9,8 +9,8 @@ namespace DietNET.Controllers
     {
         private readonly DietNetContext _context;
 
-        public AuthenticationController(DietNetContext context) 
-        { 
+        public AuthenticationController(DietNetContext context)
+        {
             _context = context;
         }
 
@@ -24,8 +24,10 @@ namespace DietNET.Controllers
 
                 Usuario usuario = dal.GetUsuarioLogin(model.Email, model.Password);
 
-                if(usuario != null)
+                if (usuario != null)
                 {
+                    HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
+                    HttpContext.Session.SetString("IDUsuario", usuario.IdUsuario.ToString());
                     HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
                     return RedirectToAction("Index", "Home");
                 }
@@ -38,7 +40,6 @@ namespace DietNET.Controllers
         [HttpGet]
         public IActionResult Login()
         {
-           
             return View();
         }
 
@@ -54,11 +55,11 @@ namespace DietNET.Controllers
             if (ModelState.IsValid)
             {
                 UsuarioDAL dal = new UsuarioDAL(_context);
-                
+
                 Usuario usuario = new Usuario();
 
                 usuario.NombreUsuario = model.NombreUsuario;
-                usuario.EmailUsuario= model.EmailUsuario;
+                usuario.EmailUsuario = model.EmailUsuario;
 
                 Usuario usuarioExistente = dal.GetUsuarioLogin(usuario.EmailUsuario, model.Password);
 
@@ -74,6 +75,8 @@ namespace DietNET.Controllers
 
                 if (validarCreacion != null)
                 {
+                    HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
+                    HttpContext.Session.SetString("IDUsuario", usuario.IdUsuario.ToString());
                     HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
                     return RedirectToAction("Index", "Home");
                 }

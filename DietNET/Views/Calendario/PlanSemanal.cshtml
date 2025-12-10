@@ -1,4 +1,6 @@
-﻿@{
+﻿@using DietNET.Models.ViewModels
+@model CalendarioViewModel;
+@{
     ViewData["Title"] = "Calendario";
 }
 
@@ -15,7 +17,10 @@
     <button class="week-nav__btn" type="button">
         <i class="bi bi-arrow-left-short"></i>
     </button>
-    <span class="week-nav__label">Semana del 3–9 nov 2025</span>
+    <span class="week-nav__label">
+        Semana del 
+        –9 nov 2025
+        </span>
     <button class="week-nav__btn" type="button">
         <i class="bi bi-arrow-right-short"></i>
     </button>

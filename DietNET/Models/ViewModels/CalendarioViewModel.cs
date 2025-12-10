@@ -2,5 +2,7 @@
 {
     public class CalendarioViewModel
     {
+        public EntradaPlane entradaPlan { get; set; }
+        public PlanSemanal planSemanal { get; set; }
     }
 }
