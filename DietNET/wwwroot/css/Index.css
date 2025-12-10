@@ -52,13 +52,13 @@
 /* tick cuando está marcado */
 .btn-outline-secondary::before {
     content: "";
-    margin-right: 6px;
     display: inline-block;
     width: 0;
 }
 
 .btn-check:checked + .btn-outline-secondary::before {
     content: "✓";
+    margin-right: 6px;
     width: auto;
     transition: .2s;
 }
@@ -142,18 +142,45 @@
 
 .recipe-title {
     font-weight: 600;
+    font-weight: 600;
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .recipe-desc {
     font-size: .8rem;
     color: #7a7a85;
+    font-size: .85rem;
+    color: #4b4b57;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 2.5rem;
 }
 
 .recipe-meta {
     font-size: .75rem;
-    color: #73737d;
+    color: #50505a;
 }
 
     .recipe-meta i {
         margin-right: 4px;
     }
+
+
+@media (max-width: 768px) {
+    #checkboxIndex {
+        margin: 10px 0;
+        align-items: center !important;
+        text-align: center;
+    }
+    #checkboxIndex .filtro-chip {
+        margin: 10px;
+    }
+}

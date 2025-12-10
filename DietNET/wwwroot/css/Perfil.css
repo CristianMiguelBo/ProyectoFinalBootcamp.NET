@@ -17,11 +17,14 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ffaf3f, #ff7a1a);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
 }
 
 /* Botón "Editar perfil" con borde negro */

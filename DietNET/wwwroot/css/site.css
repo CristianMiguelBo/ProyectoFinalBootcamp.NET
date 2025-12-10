@@ -21,8 +21,8 @@ html {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px; /* más separación icono–texto */
-    padding: 10px 14px; /* más aire */
+    gap: 6px;
+    padding: 10px 14px;
     border-radius: 16px;
     color: #000;
     text-decoration: none;
@@ -31,7 +31,7 @@ html {
 /* ICONO INACTIVO */
 .main-nav__icon {
     font-size: 1.4rem;
-    color: #888; /* gris suave */
+    color: #888;
     transition: color .2s ease, transform .15s ease;
 }
 
