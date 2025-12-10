@@ -1,6 +1,8 @@
 ﻿using DietNET.DAL;
 using DietNET.Models;
+using DietNET.Models.ViewModels;
 using DietNET.Tools;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DietNET.Controllers
@@ -22,9 +24,25 @@ namespace DietNET.Controllers
             TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
             DiaSemanaDAL diaSemanaDAL = new DiaSemanaDAL(_context);
 
+            CalendarioViewModel vm = new CalendarioViewModel();
+
+            vm.planesSemanales = planSemanalDAL
+                .GetAllPlanesSemanalesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+
             DateOnly lunes = LunesHelper.GetLunes(DateTime.Now);
 
-            int userID = int.Parse(HttpContext.Session.GetString("IDUsuario"));
+            vm.planSemanalActual = planSemanalDAL
+                .GetPlanSemanalByDate(lunes, HttpContext.Session.GetInt32("IDUsuario"));
+
+            vm.entradasPlanSemanaActual = entradaPlanDAL
+                .GetAllEntradasPlanByDateAndUserID(lunes, HttpContext.Session.GetInt32("IDUsuario"));
+
+            vm.PrimerDia = vm.planSemanalActual.InicioSemana.Value;
+            vm.UltimoDia = vm.PrimerDia.Value.AddDays(6);
+
+
+
+            int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
 
             // el plan no existe
             PlanSemanal planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
@@ -63,7 +81,7 @@ namespace DietNET.Controllers
                 }
             }
 
-            return View();
+            return View(vm);
         }
 
 

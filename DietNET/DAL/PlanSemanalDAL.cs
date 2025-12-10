@@ -1,5 +1,8 @@
 ﻿using DietNET.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Collections.Generic;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DietNET.DAL
 {
@@ -34,12 +37,34 @@ namespace DietNET.DAL
             return planSemanal;
         }
 
-        public PlanSemanal GetPlanSemanalByDate(DateOnly date, int userID)
+        public PlanSemanal GetPlanSemanalByDate(DateOnly date, int? userID)
         {
-            PlanSemanal? planSemanal = _context.PlanSemanals
-                .Include(p => p.FkidUsuarioNavigation)
-                .FirstOrDefault(p => p.InicioSemana == date && p.FkidUsuario == userID);
-            return planSemanal;
+            //PlanSemanal? planSemanal = _context.PlanSemanals
+            //    .Include(p => p.FkidUsuarioNavigation)
+            //    .FirstOrDefault(p => p.InicioSemana == date && p.FkidUsuario == userID);
+
+            List<PlanSemanal> allPlanesByUser = GetAllPlanesSemanalesByUserID(userID);
+
+            if (!allPlanesByUser.IsNullOrEmpty())
+            {
+                PlanSemanal allPlanesByUserAndDate = allPlanesByUser.Where(p => p.InicioSemana == date).FirstOrDefault();
+                return allPlanesByUserAndDate;
+            }
+
+            throw new NotImplementedException();
+        }
+
+        public List<PlanSemanal> GetAllPlanesSemanalesByUserID(int? userID)
+        {
+            List<PlanSemanal> allPlanes = GetAllPlanSemanl();
+
+            if (!allPlanes.IsNullOrEmpty())
+            {
+                List<PlanSemanal> allPlanesByUser = allPlanes.Where(p => p.FkidUsuario == userID).ToList();
+                return allPlanesByUser;
+            }
+
+            throw new NotImplementedException();
         }
 
         public int CreatePlanSemanal(PlanSemanal planSemanal)
