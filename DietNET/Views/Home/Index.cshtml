@@ -33,7 +33,7 @@
                aria-label="Buscar recetas" />
 
         <!-- BOTÓN DE BUSCAR -->
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn shadow-none btn-primary">
             Buscar
         </button>
     </div>
@@ -46,31 +46,31 @@
         <input type="checkbox" class="btn-check" id="btn-Desayuno" name="categorias" value="1"
                @(categoriasSel.Contains(1) ? "checked" : "")
                onchange="this.form.submit()" />
-        <label class="btn btn-outline-secondary filtro-chip" for="btn-Desayuno">Desayuno</label>
+        <label class="btn shadow-none btn-outline-secondary filtro-chip" for="btn-Desayuno">Desayuno</label>
 
         <input type="checkbox" class="btn-check" id="btn-Almuerzo" name="categorias" value="2"
                @(categoriasSel.Contains(2) ? "checked" : "")
                onchange="this.form.submit()" />
-        <label class="btn btn-outline-secondary filtro-chip" for="btn-Almuerzo">Almuerzo</label>
+        <label class="btn shadow-none btn-outline-secondary filtro-chip" for="btn-Almuerzo">Almuerzo</label>
 
         <input type="checkbox" class="btn-check" id="btn-Comida" name="categorias" value="3"
                @(categoriasSel.Contains(3) ? "checked" : "")
                onchange="this.form.submit()" />
-        <label class="btn btn-outline-secondary filtro-chip" for="btn-Comida">Comida</label>
+        <label class="btn shadow-none btn-outline-secondary filtro-chip" for="btn-Comida">Comida</label>
 
         <input type="checkbox" class="btn-check" id="btn-postres" name="categorias" value="4"
                @(categoriasSel.Contains(4) ? "checked" : "")
                onchange="this.form.submit()" />
-        <label class="btn btn-outline-secondary filtro-chip" for="btn-postres">Postre</label>
+        <label class="btn shadow-none btn-outline-secondary filtro-chip" for="btn-postres">Postre</label>
 
         <input type="checkbox" class="btn-check" id="btn-Merienda" name="categorias" value="5"
                @(categoriasSel.Contains(5) ? "checked" : "")
                onchange="this.form.submit()" />
-        <label class="btn btn-outline-secondary filtro-chip" for="btn-Merienda">Merienda</label>
+        <label class="btn shadow-none btn-outline-secondary filtro-chip" for="btn-Merienda">Merienda</label>
         <input type="checkbox" class="btn-check" id="btn-Cena" name="categorias" value="6"
                @(categoriasSel.Contains(6) ? "checked" : "")
                onchange="this.form.submit()" />
-        <label class="btn btn-outline-secondary filtro-chip" for="btn-Cena">Cena</label>
+        <label class="btn shadow-none btn-outline-secondary filtro-chip" for="btn-Cena">Cena</label>
 
     </div>
 </form>
@@ -99,9 +99,9 @@
                 </div>
 
                 <div class="recipe-body">
-                    <h6 class="recipe-title mb-1">@receta.Titulo</h6>
+                    <h2 class="recipe-title mb-1">@receta.Titulo</h2>
 
-                    <p class="recipe-desc mb-2">
+                    <p class="mb-4 recipe-desc mb-2">
                         @receta.Descripcion
                     </p>
 
