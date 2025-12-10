@@ -104,14 +104,11 @@ namespace DietNET.Controllers
             return View("~/Views/Receta/DetallesReceta.cshtml", vm);
         }
 
-
-
-
-
-
-
-
-
+        [HttpGet]
+        public IActionResult CrearReceta()
+        {
+            return RedirectToAction("CrearReceta", "Receta");
+        }
 
         public IActionResult Privacy()
         {
