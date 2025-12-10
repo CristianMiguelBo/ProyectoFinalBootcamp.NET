@@ -68,6 +68,10 @@ namespace DietNET.DAL
                 return _context.UsuarioRecetaFavoritas
                     .Where(f => f.FkidUsuario == idUsuario)
                     .Include(f => f.FkidRecetaNavigation)
+                        .ThenInclude(r => r.RecetaTipoComida)
+                            .ThenInclude(rc => rc.FkidTipoComidaNavigation)
+                    .Include(f => f.FkidRecetaNavigation)
+                        .ThenInclude(r => r.FkidUsuarioNavigation)
                     .Select(f => f.FkidRecetaNavigation)
                     .ToList();
             }
