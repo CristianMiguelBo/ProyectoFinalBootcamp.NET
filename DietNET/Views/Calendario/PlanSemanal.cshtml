@@ -17,10 +17,20 @@
     <button class="week-nav__btn" type="button">
         <i class="bi bi-arrow-left-short"></i>
     </button>
-    <span class="week-nav__label">
-        Semana del 
-        –9 nov 2025
+
+    @if (Model.PrimerDia != null && Model.UltimoDia != null)
+    {
+        <span class="week-nav__label">
+            Semana del @(Model.PrimerDia.Value.Day)–@(Model.UltimoDia.Value.Day) @(Model.PrimerDia.Value.Month) @(Model.PrimerDia.Value.Year)
         </span>
+    }
+    else
+    {
+        <span class="week-nav__label">
+            Semana del 0–0 nov 2025
+        </span>
+    }
+
     <button class="week-nav__btn" type="button">
         <i class="bi bi-arrow-right-short"></i>
     </button>

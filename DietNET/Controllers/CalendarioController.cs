@@ -1,6 +1,8 @@
 ﻿using DietNET.DAL;
 using DietNET.Models;
+using DietNET.Models.ViewModels;
 using DietNET.Tools;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DietNET.Controllers
@@ -21,6 +23,18 @@ namespace DietNET.Controllers
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
             TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
             DiaSemanaDAL diaSemanaDAL = new DiaSemanaDAL(_context);
+
+            CalendarioViewModel vm = new CalendarioViewModel();
+
+            vm.planesSemanales = planSemanalDAL
+                .GetAllEntradaPlanesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+            //vm.planSemanalActual = planSemanalDAL
+            //    .GetAllEntradaPlanesDateAndByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+            //vm.entradasPlan = entradaPlanDAL
+            //    .GetAllPlanesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+            //vm.entradasPlanSemanaActual = entradaPlanDAL
+            //    .GetAllPlanesDateAndByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+
 
             DateOnly lunes = LunesHelper.GetLunes(DateTime.Now);
 

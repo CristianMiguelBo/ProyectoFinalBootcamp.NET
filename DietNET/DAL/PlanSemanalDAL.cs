@@ -1,5 +1,7 @@
 ﻿using DietNET.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DietNET.DAL
 {
@@ -40,6 +42,15 @@ namespace DietNET.DAL
                 .Include(p => p.FkidUsuarioNavigation)
                 .FirstOrDefault(p => p.InicioSemana == date && p.FkidUsuario == userID);
             return planSemanal;
+        }
+
+        public List<PlanSemanal> GetAllEntradaPlanesByUserID(int? userID)
+        {
+            //List<PlanSemanal>? planesSemanal = _context.PlanSemanals
+            //    .Include(p => p.FkidUsuarioNavigation)
+            //    .ToList(p => p.InicioSemana == date && p.FkidUsuario == userID);
+            //return planesSemanal;
+            throw new NotImplementedException();
         }
 
         public int CreatePlanSemanal(PlanSemanal planSemanal)
