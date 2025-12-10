@@ -8,20 +8,7 @@
         public List<EntradaPlane> entradasPlan { get; set; }
         public List<EntradaPlane> entradasPlanSemanaActual { get; set; }
         public List<PlanSemanal> planesSemanales { get; set; }
-        public PlanSemanal planSemanalActual
-        {
-            get { return planSemanalActual; }
-            set
-            {
-                planSemanalActual = value;
-
-                if (value != null)
-                {
-                    PrimerDia = planSemanalActual.InicioSemana;
-                    UltimoDia = PrimerDia.Value.AddDays(6);
-                }
-            }
-        }
+        public PlanSemanal planSemanalActual { get; set; }
 
     }
 }

@@ -27,18 +27,22 @@ namespace DietNET.Controllers
             CalendarioViewModel vm = new CalendarioViewModel();
 
             vm.planesSemanales = planSemanalDAL
-                .GetAllEntradaPlanesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
-            //vm.planSemanalActual = planSemanalDAL
-            //    .GetAllEntradaPlanesDateAndByUserID(HttpContext.Session.GetInt32("IDUsuario"));
-            //vm.entradasPlan = entradaPlanDAL
-            //    .GetAllPlanesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
-            //vm.entradasPlanSemanaActual = entradaPlanDAL
-            //    .GetAllPlanesDateAndByUserID(HttpContext.Session.GetInt32("IDUsuario"));
-
+                .GetAllPlanesSemanalesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
 
             DateOnly lunes = LunesHelper.GetLunes(DateTime.Now);
 
-            int userID = int.Parse(HttpContext.Session.GetString("IDUsuario"));
+            vm.planSemanalActual = planSemanalDAL
+                .GetPlanSemanalByDate(lunes, HttpContext.Session.GetInt32("IDUsuario"));
+
+            vm.entradasPlanSemanaActual = entradaPlanDAL
+                .GetAllEntradasPlanByDateAndUserID(lunes, HttpContext.Session.GetInt32("IDUsuario"));
+
+            vm.PrimerDia = vm.planSemanalActual.InicioSemana.Value;
+            vm.UltimoDia = vm.PrimerDia.Value.AddDays(6);
+
+
+
+            int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
 
             // el plan no existe
             PlanSemanal planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
@@ -77,7 +81,7 @@ namespace DietNET.Controllers
                 }
             }
 
-            return View();
+            return View(vm);
         }
 
 
