@@ -11,6 +11,8 @@ public partial class Usuario
 
     public string EmailUsuario { get; set; }
 
+    public string DescripcionUsuario { get; set; }
+
     public byte[] PasswordHash { get; set; }
 
     public byte[] PasswordSalt { get; set; }
@@ -22,8 +24,6 @@ public partial class Usuario
     public DateOnly? FechaRegistroUsuario { get; set; }
 
     public int? ObjetivoCalUsuario { get; set; }
-
-    public string DescripcionUsuario { get; set; }
 
     public virtual ICollection<PlanSemanal> PlanSemanals { get; set; } = new List<PlanSemanal>();
 

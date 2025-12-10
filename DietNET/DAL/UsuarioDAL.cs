@@ -1,4 +1,5 @@
 ﻿using DietNET.Models;
+using DietNET.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace DietNET.DAL
@@ -17,10 +18,18 @@ namespace DietNET.DAL
             return _context.Usuarios.ToList();
         }
 
-        public Usuario GetUsuarioById(int idUsuario)
+        public Usuario GetUsuarioById(int? idUsuario)
         {
             // Busca por clave primaria (IdUsuario)
             Usuario? usuario = _context.Usuarios
+                .Include(u => u.PlanSemanals)
+                .Include(u => u.Receta)
+                .Include(u => u.UsuarioAlergenos)
+                    .ThenInclude(ua => ua.FkidAlergenoNavigation)
+                .Include(u => u.UsuarioRestricciones)
+                    .ThenInclude(ur => ur.FkidRestriccionNavigation)
+                .Include(u => u.UsuarioRecetaFavorita)
+                    .ThenInclude(uf => uf.FkidRecetaNavigation)
                 .FirstOrDefault(u => u.IdUsuario == idUsuario);
 
             return usuario; // Devuelve null si no existe
@@ -58,6 +67,12 @@ namespace DietNET.DAL
             _context.SaveChanges();
         }
 
+        public void ActualizarUsuario(Usuario usuario)
+        {
+            _context.Usuarios.Update(usuario);
+            _context.SaveChanges();
+        }
+
         public void UpdateUsuario(Usuario usuarioMod)
         {
             // todo - Test UpdateUsuario
@@ -87,7 +102,7 @@ namespace DietNET.DAL
             _context.SaveChanges();
         }
 
-        public Usuario ObtenerUsuarioPorEmail(string email)
+        /*public Usuario ObtenerUsuarioPorEmail(string email)
         {
             return _context.Usuarios
                 .Include(u => u.PlanSemanals)
@@ -99,7 +114,13 @@ namespace DietNET.DAL
                 .Include(u => u.UsuarioRecetaFavorita)
                     .ThenInclude(uf => uf.FkidRecetaNavigation)
                 .FirstOrDefault(u => u.EmailUsuario == email);
+        }*/
+
+        public bool ExisteEmail(string email)
+        {
+            return _context.Usuarios.Any(u => u.EmailUsuario == email);
         }
+
 
 
     }

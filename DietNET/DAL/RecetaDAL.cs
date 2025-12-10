@@ -113,6 +113,30 @@ namespace DietNET.DAL
 
             return recetas;
         }
+
+        public List<Receta> RecetasByUserID(int userId)
+        {
+            var recetas = _context.Recetas
+            .Where(r => r.FkidUsuario == userId)
+            .Include(r => r.RecetaTipoComida)
+                .ThenInclude(rt => rt.FkidTipoComidaNavigation)
+            .Include(r => r.RecetaIngredientes)
+                .ThenInclude(ri => ri.FkidIngredienteNavigation)
+            .Include(r => r.RecetaIngredientes)
+                .ThenInclude(ri => ri.FkidUnidadNavigation)
+            .Include(r => r.PasoReceta)
+            .Include(r => r.UsuarioRecetaFavorita)
+            .ToList();
+
+            // ➤ Asigna el total de favoritos (MeGusta) a cada receta
+            foreach (var receta in recetas)
+            {
+                receta.MeGusta = _context.UsuarioRecetaFavoritas
+                    .Count(f => f.FkidReceta == receta.IdReceta);
+            }
+
+            return recetas;
+        }
         public void CreateReceta(Receta receta)
         {
             // todo - Test CreateReceta
