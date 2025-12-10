@@ -1,5 +1,4 @@
 ﻿using DietNET.DAL;
-using DietNET.DAL.DietNET.DAL;
 using DietNET.Models;
 using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -19,7 +18,7 @@ namespace DietNET.Controllers
         }
         public IActionResult Perfil()
         {
-            string emailUsuario = HttpContext.Session.GetString("NombreUsuario");
+            string emailUsuario = HttpContext.Session.GetString("EmailUsuario");
             UsuarioDAL dal = new UsuarioDAL(_context);
             Usuario usuario = dal.ObtenerUsuarioPorEmail(emailUsuario);
             FavoritoDAL favoritoDal = new FavoritoDAL(_context);
@@ -30,12 +29,6 @@ namespace DietNET.Controllers
             viewModel.TotalMeGusta = usuario.Receta.Sum(r => r.MeGusta ?? 0);
             viewModel.RecetasUsuario = usuario.Receta.ToList();
             viewModel.RecetasFavoritas = favoritoDal.GetFavoritasByUsuario(usuario.IdUsuario);
-
-
-
-
-
-
             return View(viewModel);
         }
 

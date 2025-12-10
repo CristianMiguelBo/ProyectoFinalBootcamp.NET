@@ -26,7 +26,7 @@ namespace DietNET.Controllers
 
                 if(usuario != null)
                 {
-                    HttpContext.Session.SetString("NombreUsuario", usuario.EmailUsuario);
+                    HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
                     return RedirectToAction("Index", "Home");
                 }
 
@@ -74,11 +74,11 @@ namespace DietNET.Controllers
 
                 if (validarCreacion != null)
                 {
-                    HttpContext.Session.SetString("NombreUsuario", usuario.EmailUsuario);
+                    HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
                     return RedirectToAction("Index", "Home");
                 }
 
-                ModelState.AddModelError("", "No se ha podido crear usuario");
+                ModelState.AddModelError("LoginError", "No se ha podido crear usuario");
             }
 
             return View(model);
