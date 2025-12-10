@@ -40,7 +40,14 @@ namespace DietNET.Controllers
             vm.PrimerDia = vm.planSemanalActual.InicioSemana.Value;
             vm.UltimoDia = vm.PrimerDia.Value.AddDays(6);
 
+            string mes = vm.PrimerDia.Value.ToString("dd-MMM-yyyy");
+            vm.Mes = mes.Substring(3, 4);
 
+            if (vm.PrimerDia.Value.Month != vm.UltimoDia.Value.Month)
+            {
+                mes = vm.UltimoDia.Value.ToString("dd-MMM-yyyy");
+                vm.Mes += " y " + mes.Substring(3, 4);
+            }
 
             int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
 
