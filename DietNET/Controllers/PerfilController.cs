@@ -21,13 +21,14 @@ namespace DietNET.Controllers
             string emailUsuario = HttpContext.Session.GetString("EmailUsuario");
             UsuarioDAL dal = new UsuarioDAL(_context);
             Usuario usuario = dal.ObtenerUsuarioPorEmail(emailUsuario);
+            RecetaDAL recetaDAL = new RecetaDAL(_context);  
             FavoritoDAL favoritoDal = new FavoritoDAL(_context);
             PerfilViewModel viewModel = new PerfilViewModel();
             viewModel.usuarioActivo = usuario;
             viewModel.TotalRecetas = usuario.Receta.Count;
             viewModel.TotalFavoritas = usuario.UsuarioRecetaFavorita.Count;
-            viewModel.TotalMeGusta = usuario.Receta.Sum(r => r.MeGusta ?? 0);
-            viewModel.RecetasUsuario = usuario.Receta.ToList();
+            viewModel.TotalMeGusta = favoritoDal.GetTotalMeGustaRecibidos(usuario.IdUsuario);
+            viewModel.RecetasUsuario = recetaDAL.RecetasByUserID(usuario.IdUsuario);
             viewModel.RecetasFavoritas = favoritoDal.GetFavoritasByUsuario(usuario.IdUsuario);
             return View(viewModel);
         }

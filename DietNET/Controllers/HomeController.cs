@@ -35,8 +35,9 @@ namespace DietNET.Controllers
 
             return View(view);
         }
+        
 
-        [HttpPost]
+        [HttpGet]
         public IActionResult Buscar(string busqueda)
         {
             RecetaDAL recetaDAL = new RecetaDAL(_context);
@@ -59,7 +60,7 @@ namespace DietNET.Controllers
             }
         }
 
-        [HttpPost]
+        [HttpGet]
         public ActionResult Recetas(string busqueda, int[] categorias)
         {
             RecetaDAL recetaDAL = new RecetaDAL(_context);
