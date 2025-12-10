@@ -1,4 +1,6 @@
-﻿@{
+﻿@using DietNET.Models.ViewModels
+@model CrearRecetaViewModel
+@{
     ViewData["Title"] = "Crear receta";
 }
 
@@ -90,60 +92,19 @@
                 <div class="mb-3">
                     <legend class="form-label mb-1">Tipo de comida</legend>
                     <div class="row row-cols-2 g-1">
-                        <div class="col">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="tagDesayuno"
-                                       name="TiposComida" value="Desayuno">
-                                <label class="form-check-label" for="tagDesayuno">
-                                    Desayuno
-                                </label>
+                        @foreach (TipoComida tipo in Model.CheckTiposComida)
+                        {
+                            <div class="col">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           name="TiposComida"
+                                           value="@tipo.IdTipoComida" />
+                                    <label class="form-check-label">@tipo.DescripcionTipoComida</label>
+
+                                </div>
                             </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="tagAlmuerzo"
-                                       name="TiposComida" value="Almuerzo">
-                                <label class="form-check-label" for="tagAlmuerzo">
-                                    Almuerzo
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="tagComida"
-                                       name="TiposComida" value="Comida">
-                                <label class="form-check-label" for="tagComida">
-                                    Comida
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="tagMerienda"
-                                       name="TiposComida" value="Merienda">
-                                <label class="form-check-label" for="tagMerienda">
-                                    Merienda
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="tagCena"
-                                       name="TiposComida" value="Cena">
-                                <label class="form-check-label" for="tagCena">
-                                    Cena
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="tagSnack"
-                                       name="TiposComida" value="Snack">
-                                <label class="form-check-label" for="tagSnack">
-                                    Snack
-                                </label>
-                            </div>
-                        </div>
+                        }
                     </div>
                 </div>
 
@@ -223,4 +184,7 @@
     </form>
 </div>
 
+<script>
+    const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
+</script>
 <script src="~/js/CrearReceta.js" asp-append-version="true"></script>

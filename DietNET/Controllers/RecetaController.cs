@@ -1,5 +1,6 @@
 ﻿using DietNET.DAL;
 using DietNET.Models;
+using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DietNET.Controllers
@@ -19,10 +20,23 @@ public class RecetaController : Controller
     [HttpGet]
     public IActionResult CrearReceta()
     {
-        return View();
+        TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+        IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+
+        CrearRecetaViewModel view = new CrearRecetaViewModel();
+        view.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
+        view.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+
+        return View(view);
     }
 
-    [HttpGet]
+    [HttpPost]
+    public IActionResult Crear(CrearRecetaViewModel model)
+    {
+        return View(model);
+    }
+
+        [HttpGet]
     public IActionResult Receta()
     {
         return View();

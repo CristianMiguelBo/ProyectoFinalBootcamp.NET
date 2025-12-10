@@ -24,6 +24,18 @@ namespace DietNET.DAL
                 .ToList();
         }
 
+        public List<Ingrediente> GetAllIngredientesIdDesc()
+        {
+            // todo - Test GetAllIngredientesIdDesc
+            return _context.Ingredientes
+                .Select(i => new Ingrediente
+                {
+                    IdIngredientes = i.IdIngredientes,
+                    NombreIngredientes = i.NombreIngredientes
+                })
+                .ToList();
+        }
+
         public Ingrediente GetIngredienteById(int idIngrediente)
         {
             // todo - Test GetIngredienteById
