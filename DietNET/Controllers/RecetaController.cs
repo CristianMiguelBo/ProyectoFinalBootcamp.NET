@@ -20,7 +20,14 @@ public class RecetaController : Controller
     [HttpGet]
     public IActionResult CrearReceta()
     {
-        return View();
+        TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+        IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+
+        CrearRecetaViewModel view = new CrearRecetaViewModel();
+        view.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
+        view.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+
+        return View(view);
     }
 
     [HttpGet]

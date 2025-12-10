@@ -1,5 +1,6 @@
 ﻿using DietNET.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 namespace DietNET.DAL
 {
@@ -41,6 +42,34 @@ namespace DietNET.DAL
                 .FirstOrDefault(e => e.IdEntradaPlan == idEntradaPlan);
 
             return entradaPlan;
+        }
+
+        public List<EntradaPlane> GetAllEntradasPlanByUserID(int? userID)
+        {
+            List<EntradaPlane> allEntradas = GetAllEntradaPlanes();
+
+            if (!allEntradas.IsNullOrEmpty())
+            {
+                return allEntradas.Where(e =>
+                    e.FkplanSemanalNavigation.FkidUsuario == userID)
+                    .ToList();
+            }
+
+            throw new NotImplementedException();
+        }
+
+        public List<EntradaPlane> GetAllEntradasPlanByDateAndUserID(DateOnly date, int? userID)
+        {
+            List<EntradaPlane> allUserEntradas = GetAllEntradasPlanByUserID(userID);
+
+            if (!allUserEntradas.IsNullOrEmpty())
+            {
+                return allUserEntradas.Where(e =>
+                    e.FkplanSemanalNavigation.InicioSemana == date)
+                    .ToList();
+            }
+
+            throw new NotImplementedException();
         }
 
         public void CreateEntradaPlan(EntradaPlane entradaPlan)

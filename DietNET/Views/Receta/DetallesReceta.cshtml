@@ -15,14 +15,12 @@
     </div>
 
     <!-- Cabecera receta -->
-    <section class="recipe-hero p-3 p-md-4 mb-4">
-        <div class="recipe-hero-image mb-3">
-            <img src="@Url.Content(Model.recetaDetails.ImgRecetaRuta)"
-                 alt="Plato"
-                 class="img-fluid" />
-        </div>
+    <section class="recipe-hero mb-4">
+        <img src="@Url.Content(Model.recetaDetails.ImgRecetaRuta)"
+             alt="Plato"
+             id="imgDetalleReceta" />
 
-        <div class="recipe-hero-info">
+        <div class="recipe-hero-info p-4">
             <div class="align-items-center d-flex">
                 <h3 class="me-4">@Model.recetaDetails.Titulo</h3>
 
@@ -51,6 +49,10 @@
     <!-- AUTOR + LIKE -->
     <section class="d-flex justify-content-between align-items-center p-3 mb-4 author-box">
         <div class="d-flex align-items-center gap-2">
+            <div class="profile-avatar mx-2">
+
+                <img src="@Url.Content(Model.recetaDetails.FkidUsuarioNavigation.FotoPerfil)" alt="Autor" />
+            </div>
             <span class="fw-semibold">
                 @Model.recetaDetails.FkidUsuarioNavigation.NombreUsuario
 
@@ -59,7 +61,7 @@
 
         <button id="btnFavorita"
                 data-id="@Model.recetaDetails.IdReceta"
-                class="btn scale-hover btn-outline-secondary d-flex align-items-center gap-2">
+                class="btn shadow-none scale-hover btn-outline-secondary d-flex align-items-center gap-2">
 
             <i id="iconFav" class="bi @(Model.esFavorita ? "bi-heart-fill text-danger" : "bi-heart")"></i>
             <span id="textFav">@Model.recetaDetails.MeGusta Me gusta</span>
