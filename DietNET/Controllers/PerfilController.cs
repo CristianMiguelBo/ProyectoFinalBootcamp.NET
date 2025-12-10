@@ -16,7 +16,7 @@ namespace DietNET.Controllers
             _logger = logger;
             _context = context;
         }
-        public IActionResult Perfil()
+        public IActionResult Cuenta()
         {
             string emailUsuario = HttpContext.Session.GetString("EmailUsuario");
             UsuarioDAL dal = new UsuarioDAL(_context);
@@ -35,6 +35,10 @@ namespace DietNET.Controllers
         public IActionResult CrearReceta()
         {
             return RedirectToAction("CrearReceta", "Receta");
+        }
+        public IActionResult EditarPerfil()
+        {
+            return View();
         }
     }
 }
