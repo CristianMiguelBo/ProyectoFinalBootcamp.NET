@@ -307,6 +307,9 @@ public partial class DietNetContext : DbContext
         {
             entity.HasKey(e => e.IdUsuario).HasName("PK__Usuarios__5B65BF974923F813");
 
+            entity.Property(e => e.DescripcionUsuario)
+                .HasMaxLength(200)
+                .IsUnicode(false);
             entity.Property(e => e.EmailUsuario)
                 .IsRequired()
                 .HasMaxLength(50)

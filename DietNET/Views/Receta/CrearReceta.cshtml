@@ -1,0 +1,226 @@
+﻿@{
+    ViewData["Title"] = "Crear receta";
+}
+
+<link rel="stylesheet" href="~/css/CrearReceta.css" asp-append-version="true" />
+
+<div class="container py-4">
+
+    <!-- BOTÓN VOLVER -->
+    <div class="mb-3">
+        <a asp-controller="Perfil" asp-action="Cuenta" class="text-dark d-inline-flex align-items-center">
+            <i class="bi bi-arrow-left me-1"></i>
+            <span>Volver</span>
+        </a>
+    </div>
+
+    <h2 class="mb-4">Crear nueva receta</h2>
+
+    <!-- FORMULARIO -->
+    <form method="post" asp-controller="Receta" asp-action="Crear" enctype="multipart/form-data" novalidate>
+
+        <div class="row g-4">
+
+            <!-- Nombre -->
+            <div class="col-12">
+                <label class="form-label">Nombre de la receta</label>
+                <input type="text" name="Titulo" class="form-control" required aria-required="true">
+            </div>
+
+            <!-- Descripción -->
+            <div class="col-12">
+                <label class="form-label">Descripción</label>
+                <textarea name="Descripcion" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <!-- Ingredientes -->
+            <div class="col-12 col-md-6">
+                <label for="ingredientSearch" class="form-label">Ingredientes</label>
+
+                <!-- Buscador -->
+                <div class="mb-2 position-relative">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text"
+                               id="ingredientSearch"
+                               class="form-control"
+                               placeholder="Buscar ingrediente..."
+                               autocomplete="off">
+                        <button type="button" id="clearIngredientSearch" class="btn btn-outline-secondary">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+
+                    <!-- Sugerencias -->
+                    <ul id="ingredientSuggestions"
+                        class="list-group position-absolute w-100 mt-1 d-none"
+                        role="listbox">
+                    </ul>
+                </div>
+
+                <p class="form-text mb-2">Selecciona un ingrediente y luego indica la cantidad y unidad.</p>
+
+                <!-- Tabla de ingredientes -->
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ingrediente</th>
+                                <th style="width: 40%;">Cantidad / Unidad</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ingredientsList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Para cuántas personas -->
+            <div class="col-12 col-md-6">
+                <label class="form-label">Personas</label>
+                <select name="Comensales" class="form-select" required>
+                    <option value="">Selecciona...</option>
+                    <option value="1">1 persona</option>
+                    <option value="2">2 personas</option>
+                    <option value="3">3 personas</option>
+                    <option value="4">4 personas</option>
+                </select>
+
+                <!-- Etiquetas -->
+                <div class="mb-3">
+                    <legend class="form-label mb-1">Tipo de comida</legend>
+                    <div class="row row-cols-2 g-1">
+                        <div class="col">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="tagDesayuno"
+                                       name="TiposComida" value="Desayuno">
+                                <label class="form-check-label" for="tagDesayuno">
+                                    Desayuno
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="tagAlmuerzo"
+                                       name="TiposComida" value="Almuerzo">
+                                <label class="form-check-label" for="tagAlmuerzo">
+                                    Almuerzo
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="tagComida"
+                                       name="TiposComida" value="Comida">
+                                <label class="form-check-label" for="tagComida">
+                                    Comida
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="tagMerienda"
+                                       name="TiposComida" value="Merienda">
+                                <label class="form-check-label" for="tagMerienda">
+                                    Merienda
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="tagCena"
+                                       name="TiposComida" value="Cena">
+                                <label class="form-check-label" for="tagCena">
+                                    Cena
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="tagSnack"
+                                       name="TiposComida" value="Snack">
+                                <label class="form-check-label" for="tagSnack">
+                                    Snack
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tiempo preparación -->
+                <div class="mb-3">
+                    <label for="tiempoPreparacion" class="form-label">
+                        Tiempo de preparación (minutos)
+                    </label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range"
+                               class="form-range"
+                               min="0"
+                               max="180"
+                               step="5"
+                               value="20"
+                               id="tiempoPreparacion"
+                               name="TiempoPreparacionMin" @* asp-for="TiempoPreparacionMin" *@
+                               aria-describedby="tiempoHelp tiempoValor" />
+                        <span id="tiempoValor" class="badge bg-light text-dark border">
+                            20 min
+                        </span>
+                    </div>
+                    <div id="tiempoHelp" class="form-text">
+                        Ajusta el tiempo aproximado que tarda en prepararse.
+                    </div>
+                </div>
+
+
+                <!-- PREPARACIÓN (pasos) -->
+                <section class="mt-4">
+                    <h2 class="h5 mb-3">Preparación</h2>
+
+                    <div class="mb-3">
+                        <label for="stepText" class="form-label">
+                            Escribe el paso <span id="currentStepNumber">1</span>
+                        </label>
+                        <textarea id="stepText"
+                                  class="form-control"
+                                  rows="3"
+                                  aria-describedby="stepHelp"></textarea>
+                        <div id="stepHelp" class="form-text">
+                            Escribe el paso y pulsa <strong>Añadir paso</strong>. Luego podrás editarlo o eliminarlo.
+                        </div>
+                    </div>
+
+                    <div class="mb-3 d-flex flex-wrap gap-2">
+                        <button type="button" id="btnAddStep" class="btn btn-dark btn-sm">
+                            Añadir paso
+                        </button>
+                        <button type="button" id="btnClearStep" class="btn btn-outline-secondary btn-sm">
+                            Limpiar texto
+                        </button>
+                    </div>
+
+                    <ol id="stepsList"
+                        class="list-group list-group-numbered"
+                        aria-live="polite"
+                        aria-label="Lista de pasos de la receta">
+                        @* C#: aquí podrías rellenar pasos existentes si editas una receta *@
+                    </ol>
+
+                    <!-- C#: aquí puedes tener un input oculto donde guardes los pasos serializados -->
+                    @* <input type="hidden" name="PasosJson" id="PasosJson" /> *@
+                </section>
+
+                <!-- BOTONES FORM -->
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Guardar receta
+                    </button>
+                    <a asp-controller="Perfil" asp-action="Cuenta" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </div>
+    </form>
+</div>
+
+<script src="~/js/CrearReceta.js" asp-append-version="true"></script>
