@@ -46,7 +46,6 @@ namespace DietNET.DAL
                 }
             }
 
-            // Toggle (alternar)
             public bool Favorito(int idUsuario, int idReceta)
             {
                 var existente = _context.UsuarioRecetaFavoritas
@@ -72,6 +71,13 @@ namespace DietNET.DAL
                     .Select(f => f.FkidRecetaNavigation)
                     .ToList();
             }
+
+        public int GetTotalMeGustaRecibidos(int idUsuario)
+        {
+            return _context.UsuarioRecetaFavoritas
+                .Count(f => f.FkidRecetaNavigation.FkidUsuario == idUsuario);
         }
+
     }
+}
 
