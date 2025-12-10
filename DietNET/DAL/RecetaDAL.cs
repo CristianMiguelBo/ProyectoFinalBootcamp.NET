@@ -56,8 +56,6 @@ namespace DietNET.DAL
 
             return receta;
         }
-
-
         public List<Receta> GetRecetaByName(string nombre)
         {
             var recetasQuery = _context.Recetas
@@ -84,8 +82,6 @@ namespace DietNET.DAL
 
             return recetas;
         }
-
-
         public List<Receta> GetRecetasFiltradas(string busqueda, int[] categorias)
         {
             var query = _context.Recetas
@@ -117,15 +113,12 @@ namespace DietNET.DAL
 
             return recetas;
         }
-
-
         public void CreateReceta(Receta receta)
         {
             // todo - Test CreateReceta
             _context.Recetas.Add(receta);
             _context.SaveChanges();
         }
-
         public void UpdateReceta(Receta recetaMod)
         {
             // todo - Test UpdateReceta
@@ -139,7 +132,6 @@ namespace DietNET.DAL
 
             _context.SaveChanges();
         }
-
         public void DeleteReceta(Receta receta)
         {
             // todo - Test DeleteReceta

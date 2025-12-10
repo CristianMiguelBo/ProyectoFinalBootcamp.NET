@@ -1,12 +1,9 @@
 ﻿using DietNET.Models;
 using Microsoft.EntityFrameworkCore;
+
 namespace DietNET.DAL
 {
-    
-
-    namespace DietNET.DAL
-    {
-        public class FavoritoDAL
+    public class FavoritoDAL
         {
             private readonly DietNetContext _context;
 
@@ -50,7 +47,7 @@ namespace DietNET.DAL
             }
 
             // Toggle (alternar)
-            public bool Toggle(int idUsuario, int idReceta)
+            public bool Favorito(int idUsuario, int idReceta)
             {
                 var existente = _context.UsuarioRecetaFavoritas
                     .FirstOrDefault(f => f.FkidUsuario == idUsuario && f.FkidReceta == idReceta);
@@ -77,4 +74,4 @@ namespace DietNET.DAL
             }
         }
     }
-}
+

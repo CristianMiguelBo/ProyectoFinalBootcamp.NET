@@ -1,5 +1,4 @@
 ﻿using DietNET.DAL;
-using DietNET.DAL.DietNET.DAL;
 using DietNET.Models;
 using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -21,7 +20,7 @@ namespace DietNET.Controllers
 
         public IActionResult Index()
         {
-            string username = HttpContext.Session.GetString("NombreUsuario");
+            string username = HttpContext.Session.GetString("EmailUsuario");
             if (string.IsNullOrEmpty(username))
             {
 
@@ -42,6 +41,8 @@ namespace DietNET.Controllers
         {
             RecetaDAL recetaDAL = new RecetaDAL(_context);
             HomeViewModel view = new HomeViewModel();
+            ViewBag.Busqueda = busqueda; // <-- AQUÍ GUARDAMOS EL TEXTO BUSCADO
+
 
             if (!string.IsNullOrEmpty(busqueda))
             {
@@ -56,10 +57,6 @@ namespace DietNET.Controllers
 
                 return View("Index", view);
             }
-                
-
-            
-
         }
 
         [HttpPost]
@@ -87,7 +84,7 @@ namespace DietNET.Controllers
             if (receta == null)
                 return RedirectToAction("Index", "Home");
 
-            string email = HttpContext.Session.GetString("NombreUsuario");
+            string email = HttpContext.Session.GetString("EmailUsuario");
             bool esFavorita = false;
 
             if (email != null)
@@ -98,7 +95,7 @@ namespace DietNET.Controllers
                     esFavorita = favoritoDAL.EsFavorita(usuario.IdUsuario, id);
             }
 
-            var vm = new DetallesRecetaViewModel
+            var vm = new RecetaViewModel
             {
                 recetaDetails = receta,
                 esFavorita = esFavorita

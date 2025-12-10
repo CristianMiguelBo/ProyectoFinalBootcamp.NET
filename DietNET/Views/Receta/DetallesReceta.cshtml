@@ -1,9 +1,8 @@
 ﻿@using DietNET.Models.ViewModels
-@model DetallesRecetaViewModel
+@model RecetaViewModel
 @{
-    ViewData["Title"] = "Receta";
+    ViewData["Title"] = Model.recetaDetails.Titulo;
 }
-
 <link href="~/css/Receta.css" rel="stylesheet" />
 
 <div class="container py-4 recipe-detail-page">
@@ -30,8 +29,7 @@
                 <span class="recipe-tag">
                     @string.Join(" | ",
                     Model.recetaDetails.RecetaTipoComida
-                    .Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida)
-                                        )
+                    .Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida))
                 </span>
             </div>
 
@@ -139,7 +137,7 @@
 
         const idReceta = this.dataset.id;
 
-        const response = await fetch("/DetallesReceta/ToggleFavorita", {
+        const response = await fetch("/Receta/Favorita", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -168,8 +166,6 @@
             icon.className = "bi bi-heart";
             likesActuales--;
         }
-
-        // ← Actualizar texto
         text.textContent = likesActuales + " Me gusta";
     });
 
