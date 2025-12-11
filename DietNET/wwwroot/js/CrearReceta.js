@@ -202,17 +202,17 @@ console.log(availableUnits);
     tr.innerHTML = `
     <td>
         ${ing.nombre}
-        <input type="hidden" name="Ingredientes[${index}].IdIngrediente" value="${ing.id}">
+        <input type="hidden" name="Ingredietes" value="${ing.id}">
     </td>
     <td>
         <div class="input-group input-group-sm">
             <input type="text"
                 class="form-control"
-                name="Ingredientes[${index}].Cantidad"
+                name="Cantidades"
                 value="${ing.cantidad}"
                 placeholder="Cantidad">
                 <select class="form-select"
-                    name="Ingredientes[${index}].IdUnidad">
+                    name="Unidades">
                     <option value="" disabled selected>Elige</option>
                     ${options}
                 </select>

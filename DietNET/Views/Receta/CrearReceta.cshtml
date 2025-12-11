@@ -19,7 +19,7 @@
     <h2 class="mb-4">Crear nueva receta</h2>
 
     <!-- FORMULARIO -->
-    <form method="post" asp-controller="Receta" asp-action="Crear" enctype="multipart/form-data" novalidate>
+    <form method="post" asp-controller="Receta" asp-action="Crear">
 
         <div class="row g-4">
 
@@ -175,7 +175,7 @@
                     <button type="submit" class="btn btn-primary">
                         Guardar receta
                     </button>
-                    <a asp-controller="Perfil" asp-action="Cuenta" class="btn btn-outline-secondary">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
                         Cancelar
                     </a>
                 </div>

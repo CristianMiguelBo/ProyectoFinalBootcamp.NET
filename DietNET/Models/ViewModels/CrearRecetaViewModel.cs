@@ -13,12 +13,15 @@
         public int? Comensales { get; set; }
 
         public List<TipoComida> CheckTiposComida = new List<TipoComida>(); // get  tipos de comida para mostrar en checkbox
-
         public List<int> TiposComida { get; set; } // para guardar los tipos de comida seleccionados
 
         public List<Ingrediente> ListaIngredientes = new List<Ingrediente>();
+        public List<int> Ingredietes { get; set; }
 
         public List<Unidade> ListaUnidades = new List<Unidade>();
+        public List<int> Unidades { get; set; }
+
+        public List<float> Cantidades { get; set; }
 
     }
 }

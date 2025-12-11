@@ -32,7 +32,13 @@ public class RecetaController : Controller
         return View(view);
     }
 
-    [HttpGet]
+    [HttpPost]
+    public IActionResult Crear(CrearRecetaViewModel model)
+    {
+        return View("CrearReceta",model);
+    }
+
+        [HttpGet]
     public ActionResult DetallesReceta(int id)
         {
             var recetaDAL = new RecetaDAL(_context);
