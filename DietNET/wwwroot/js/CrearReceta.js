@@ -184,7 +184,37 @@ console.log(availableUnits);
 }
 
     function renderIngredientsTable() {
-    if (!ingredientsListBody) return;
+        if (!ingredientsListBody) return;
+
+        // Guardar valores actuales antes de borrar
+        const rows = ingredientsListBody.querySelectorAll("tr");
+        rows.forEach((row, index) => {
+            console.log("==row==");
+            console.log(row);
+            console.log("==index==");
+            console.log(index);
+            const input = row.querySelector("input.cantidad");
+            const select = row.querySelector("select");
+            if (input) {
+                console.log("Input")
+
+                console.log(input)
+                console.log(input.value)
+                console.log(selectedIngredients[index].cantidad)
+
+                selectedIngredients[index].cantidad = input.value;
+
+            }
+
+            if (select) {
+                console.log("SELECT")
+                console.log(select)
+                console.log(select.value)
+                console.log(selectedIngredients[index].cantidad)
+
+                selectedIngredients[index].unidadId = select.value ? parseInt(select.value) : null;
+            }
+        });
 
     ingredientsListBody.innerHTML = "";
 
@@ -207,7 +237,7 @@ console.log(availableUnits);
     <td>
         <div class="input-group input-group-sm">
             <input type="text"
-                class="form-control"
+                class="form-control cantidad"
                 name="Cantidades"
                 value="${ing.cantidad}"
                 placeholder="Cantidad">
