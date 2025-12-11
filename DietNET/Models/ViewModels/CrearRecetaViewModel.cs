@@ -18,5 +18,7 @@
 
         public List<Ingrediente> ListaIngredientes = new List<Ingrediente>();
 
+        public List<Unidade> ListaUnidades = new List<Unidade>();
+
     }
 }

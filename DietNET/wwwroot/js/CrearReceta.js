@@ -116,13 +116,15 @@
     // ⚠️ Aquí ya tienes los datos del servidor en tu vista Razor:
     // const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
 
-    const availableUnits = [
-    {id: 1, nombre: "g" },
-    {id: 2, nombre: "kg" },
-    {id: 3, nombre: "ml" },
-    {id: 4, nombre: "l" },
-    {id: 5, nombre: "ud" }
-    ];
+    //const availableUnits = [
+    //{id: 1, nombre: "g" },
+    //{id: 2, nombre: "kg" },
+    //{id: 3, nombre: "ml" },
+    //{id: 4, nombre: "l" },
+    //{id: 5, nombre: "ud" }
+//];
+
+console.log(availableUnits);
 
     let selectedIngredients = [];
 
@@ -190,8 +192,12 @@
         const tr = document.createElement("tr");
 
         const options = availableUnits.map(u =>
-    `<option value="${u.id}" ${ing.unidadId === u.id ? "selected" : ""}>${u.nombre}</option>`
-    ).join("");
+            `<option value="${u.IdUnidad}" ${ing.unidadId === u.IdUnidad ? "selected" : ""}>
+      ${u.DiminutivoUnidad}
+   </option>`
+        ).join("");
+
+
 
     tr.innerHTML = `
     <td>
@@ -207,7 +213,7 @@
                 placeholder="Cantidad">
                 <select class="form-select"
                     name="Ingredientes[${index}].IdUnidad">
-                    <option value="">Unidad</option>
+                    <option value="" disabled selected>Elige</option>
                     ${options}
                 </select>
         </div>

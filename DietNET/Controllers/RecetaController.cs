@@ -22,10 +22,12 @@ public class RecetaController : Controller
     {
         TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
         IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+        UnidadDAL unidadDAL = new UnidadDAL(_context);
 
         CrearRecetaViewModel view = new CrearRecetaViewModel();
         view.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
         view.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+        view.ListaUnidades = unidadDAL.GetAllUnidad();
 
         return View(view);
     }
