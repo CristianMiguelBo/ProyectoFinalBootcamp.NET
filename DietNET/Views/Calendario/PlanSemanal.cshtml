@@ -32,17 +32,26 @@
 <!-- Calendario -->
 <div class="planner-grid" id="plannerGrid">
 
-    @* <section class="day-column">
-        <header class="day-column__header">Lunes</header>
-        <div class="day-column__body">
-            <div class="meal-slot" data-day="Lunes" data-meal="Desayuno">
-                <button class="meal-chip" type="button">Desayuno</button>
-                <button class="meal-add" type="button" aria-label="Añadir receta a Desayuno Lunes">
-                    <i class="bi bi-plus"></i>
-                </button>
+    @foreach (DiaSemana dia in Model.DiasDeLaSetmana)
+    {
+        <section class="day-column">
+            <header class="day-column__header">@dia.DescripcionDiaSemana</header>
+            <div class="day-column__body">
+
+                @foreach (TipoComida tipo in Model.TipoComidas)
+                {
+                    <div class="meal-slot" data-day="@dia.IdDiaSemana" data-meal="@tipo.IdTipoComida">
+                        <button class="meal-chip" type="button">@tipo.DescripcionTipoComida</button>
+                        <button class="meal-add" type="button" aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana">
+                            <i class="bi bi-plus"></i>
+                        </button>
+                    </div>
+                }
+
             </div>
-        </div>
-    </section> *@
+        </section>
+    }
+
 
 </div>
 

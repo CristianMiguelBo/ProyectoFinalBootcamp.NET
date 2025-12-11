@@ -26,18 +26,21 @@ namespace DietNET.Controllers
 
             CalendarioViewModel vm = new CalendarioViewModel();
 
-            vm.planesSemanales = planSemanalDAL
+            vm.TipoComidas = tipoComidaDAL.GetAllTipoComida();
+            vm.DiasDeLaSetmana = diaSemanaDAL.GetAllDiasSemana();
+
+            vm.PlanesSemanales = planSemanalDAL
                 .GetAllPlanesSemanalesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
 
             DateOnly lunes = LunesHelper.GetLunes(DateTime.Now);
 
-            vm.planSemanalActual = planSemanalDAL
+            vm.PlanSemanalActual = planSemanalDAL
                 .GetPlanSemanalByDate(lunes, HttpContext.Session.GetInt32("IDUsuario"));
 
-            vm.entradasPlanSemanaActual = entradaPlanDAL
+            vm.EntradasPlanSemanaActual = entradaPlanDAL
                 .GetAllEntradasPlanByDateAndUserID(lunes, HttpContext.Session.GetInt32("IDUsuario"));
 
-            vm.PrimerDia = vm.planSemanalActual.InicioSemana.Value;
+            vm.PrimerDia = vm.PlanSemanalActual.InicioSemana.Value;
             vm.UltimoDia = vm.PrimerDia.Value.AddDays(6);
 
             string mes = vm.PrimerDia.Value.ToString("dd-MMM-yyyy");
@@ -65,12 +68,9 @@ namespace DietNET.Controllers
                 {
                     planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
 
-                    List<TipoComida> tiposComida = tipoComidaDAL.GetAllTipoComida();
-                    List<DiaSemana> diasSemana = diaSemanaDAL.GetAllDiasSemana();
-
-                    foreach (DiaSemana dia in diasSemana)
+                    foreach (DiaSemana dia in vm.DiasDeLaSetmana)
                     {
-                        foreach (TipoComida tipo in tiposComida)
+                        foreach (TipoComida tipo in vm.TipoComidas)
                         {
                             EntradaPlane entradaPlan = new EntradaPlane();
 
