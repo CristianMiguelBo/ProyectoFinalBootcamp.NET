@@ -66,6 +66,16 @@ namespace DietNET.DAL
             _context.Usuarios.Add(usuario);
             _context.SaveChanges();
         }
+        public void EditarContra(Usuario usuario, string password)
+        {
+            PasswordHelper.CreatePasswordHash(password, out byte[] passwordHash, out byte[] passwordSalt);
+
+            usuario.PasswordHash = passwordHash;
+            usuario.PasswordSalt = passwordSalt;
+
+            _context.Usuarios.Update(usuario);
+            _context.SaveChanges();
+        }
 
         public void ActualizarUsuario(Usuario usuario)
         {

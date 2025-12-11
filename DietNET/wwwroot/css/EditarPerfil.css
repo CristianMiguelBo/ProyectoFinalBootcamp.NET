@@ -1,9 +1,27 @@
-﻿/* Avatar circular grande para la edición de perfil */
+﻿/* Card principal */
+.card {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    border-radius: 18px;
+}
+
+/* Botones */
+.btn-explorar-recetas {
+    border-radius: 18px;
+    border: 1px solid #000;
+}
+
+#formEditarPerfil > div > div.col-12.col-md-4.text-center > div.mb-2 > label:hover {
+    background-color:gray;
+    color:white;
+    transition: .2s;
+}
+
+
+/* Avatar circular grande para la edición de perfil */
 .profile-avatar-edit {
-    width: 120px;
-    height: 120px;
+    width: 10rem;
+    height: 10rem;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ffaf3f, #ff7a1a);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -13,6 +31,4 @@
     /* Si pones una imagen dentro, que se adapte */
     .profile-avatar-edit img {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
     }

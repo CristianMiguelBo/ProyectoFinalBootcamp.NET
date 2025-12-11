@@ -65,7 +65,7 @@ namespace DietNET.DAL
 
             public List<Receta> GetFavoritasByUsuario(int idUsuario)
             {
-                return _context.UsuarioRecetaFavoritas
+                var recetas= _context.UsuarioRecetaFavoritas
                     .Where(f => f.FkidUsuario == idUsuario)
                     .Include(f => f.FkidRecetaNavigation)
                         .ThenInclude(r => r.RecetaTipoComida)
@@ -74,7 +74,14 @@ namespace DietNET.DAL
                         .ThenInclude(r => r.FkidUsuarioNavigation)
                     .Select(f => f.FkidRecetaNavigation)
                     .ToList();
+
+            foreach (var receta in recetas)
+            {
+                receta.MeGusta = _context.UsuarioRecetaFavoritas
+                    .Count(f => f.FkidReceta == receta.IdReceta);
             }
+            return recetas;
+        }
 
         public int GetTotalMeGustaRecibidos(int idUsuario)
         {
