@@ -23,5 +23,8 @@
 
         public List<float> Cantidades { get; set; }
 
+        public List<string> Pasos { get; set; }
+
+
     }
 }

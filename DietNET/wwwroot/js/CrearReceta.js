@@ -33,6 +33,7 @@
     <div class="ms-2 me-auto">
         <div class="fw-semibold">Paso ${index + 1}</div>
         <p class="mb-0 step-text">${step.texto}</p>
+         <input type="hidden" name="Pasos" value="${step.texto}">
     </div>
     <div class="btn-group btn-group-sm" role="group" aria-label="Acciones para el paso ${index + 1}">
         <button type="button" class="btn btn-outline-secondary btn-edit">Editar</button>
