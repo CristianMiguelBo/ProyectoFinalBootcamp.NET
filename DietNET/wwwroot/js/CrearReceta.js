@@ -109,22 +109,6 @@
     // Inicializar pasos
     renderSteps();
 
-    /* =======================
-    // INGREDIENTES + UNIDADES
-    // ======================= */
-
-    // ⚠️ Aquí ya tienes los datos del servidor en tu vista Razor:
-    // const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
-
-    //const availableUnits = [
-    //{id: 1, nombre: "g" },
-    //{id: 2, nombre: "kg" },
-    //{id: 3, nombre: "ml" },
-    //{id: 4, nombre: "l" },
-    //{id: 5, nombre: "ud" }
-//];
-
-console.log(availableUnits);
 
     let selectedIngredients = [];
 
@@ -186,32 +170,15 @@ console.log(availableUnits);
     function renderIngredientsTable() {
         if (!ingredientsListBody) return;
 
-        // Guardar valores actuales antes de borrar
         const rows = ingredientsListBody.querySelectorAll("tr");
         rows.forEach((row, index) => {
-            console.log("==row==");
-            console.log(row);
-            console.log("==index==");
-            console.log(index);
             const input = row.querySelector("input.cantidad");
             const select = row.querySelector("select");
             if (input) {
-                console.log("Input")
-
-                console.log(input)
-                console.log(input.value)
-                console.log(selectedIngredients[index].cantidad)
-
                 selectedIngredients[index].cantidad = input.value;
-
             }
 
             if (select) {
-                console.log("SELECT")
-                console.log(select)
-                console.log(select.value)
-                console.log(selectedIngredients[index].cantidad)
-
                 selectedIngredients[index].unidadId = select.value ? parseInt(select.value) : null;
             }
         });
