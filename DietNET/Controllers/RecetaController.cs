@@ -35,7 +35,13 @@ public class RecetaController : Controller
     [HttpPost]
     public IActionResult Crear(CrearRecetaViewModel model)
     {
-        return View("CrearReceta",model);
+            // view model data annotations validation
+            // crear receta
+                // img guardar en wwwroot y poner ruta en receta (docu en drive)
+            // crear pasoReceta
+            // crear RecetaIngrediente
+
+            return View("CrearReceta",model);
     }
 
         [HttpGet]

@@ -19,7 +19,7 @@
     <h2 class="mb-4">Crear nueva receta</h2>
 
     <!-- FORMULARIO -->
-    <form method="post" asp-controller="Receta" asp-action="Crear">
+    <form method="post" asp-controller="Receta" asp-action="Crear" enctype="multipart/form-data">
 
         <div class="row g-4">
 
@@ -169,6 +169,13 @@
                     <!-- C#: aquí puedes tener un input oculto donde guardes los pasos serializados -->
                     @* <input type="hidden" name="PasosJson" id="PasosJson" /> *@
                 </section>
+
+                <div class="form-group">
+                    <label for="imagen">Subir imagen:</label>
+                    <input type="file" name="ImagenReceta" id="imagen" class="form-control" accept="image/*" />
+                </div>
+
+
 
                 <!-- BOTONES FORM -->
                 <div class="mt-4 d-flex flex-wrap gap-2">

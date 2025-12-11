@@ -25,6 +25,8 @@
 
         public List<string> Pasos { get; set; }
 
+        public IFormFile ImagenReceta { get; set; }
+
 
     }
 }
