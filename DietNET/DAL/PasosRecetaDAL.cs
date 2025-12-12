@@ -67,5 +67,27 @@ namespace DietNET.DAL
 
             _context.SaveChanges();
         }
+        public bool DeletePasosRecetaByRecetaId(int recetaid)
+        {
+            // todo - Test DeletePasosReceta
+            List<PasoReceta> pasosRecetaRemoved = _context.PasoRecetas
+                .Where(pasosReceta =>
+                pasosReceta.FkidReceta
+                == recetaid)
+                .ToList();
+
+            if (pasosRecetaRemoved != null)
+            {
+                foreach(PasoReceta paso in pasosRecetaRemoved)
+                {
+                    _context.Remove(paso);
+                }
+
+                _context.SaveChanges();
+                return true;
+            }
+
+            return false;
+        }
     }
 }

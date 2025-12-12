@@ -21,7 +21,7 @@ namespace DietNET.Controllers
             int? id = HttpContext.Session.GetInt32("IDUsuario");
             UsuarioDAL dal = new UsuarioDAL(_context);
             Usuario usuario = dal.GetUsuarioById(id);
-            RecetaDAL recetaDAL = new RecetaDAL(_context);  
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
             FavoritoDAL favoritoDal = new FavoritoDAL(_context);
             PerfilViewModel viewModel = new PerfilViewModel();
             viewModel.usuarioActivo = usuario;
@@ -38,6 +38,13 @@ namespace DietNET.Controllers
             return RedirectToAction("CrearReceta", "Receta");
         }
 
+        [HttpPost]
+        public IActionResult EliminarReceta(int IdReceta)
+        {
+            
+            return RedirectToAction("EliminarReceta","Receta", new { IdReceta });
+        }
+
         [HttpGet]
         public IActionResult EditarPerfil()
         {
@@ -50,7 +57,9 @@ namespace DietNET.Controllers
             {
                 NombreUsuario = usuario.NombreUsuario,
                 EmailUsuario = usuario.EmailUsuario,
-                DescripcionUsuario = usuario.DescripcionUsuario
+                DescripcionUsuario = usuario.DescripcionUsuario,
+                usuarioActivo = usuario
+
             };
 
             return View(viewModel);
@@ -93,6 +102,7 @@ namespace DietNET.Controllers
 
             // 5. Guardar cambios en el DAL
             dal.ActualizarUsuario(usuario);
+            dal.EditarContra(usuario, model.Password);
 
             // 6. Actualizar sesión
             HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);

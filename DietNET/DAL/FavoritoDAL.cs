@@ -46,6 +46,30 @@ namespace DietNET.DAL
             }
         }
 
+        // Eliminar favorita por IdReceta
+        public bool EliminarFavoritoByIdReceta(int idReceta)
+        {
+            // todo - Test DeletePasosReceta
+            List<UsuarioRecetaFavorita> usuarioRecetaFavoritaRemoved = _context.UsuarioRecetaFavoritas
+                .Where(ri =>
+                ri.FkidReceta
+                == idReceta)
+                .ToList();
+
+            if (usuarioRecetaFavoritaRemoved != null)
+            {
+                foreach (UsuarioRecetaFavorita urf in usuarioRecetaFavoritaRemoved)
+                {
+                    _context.Remove(urf);
+                }
+
+                _context.SaveChanges();
+                return true;
+            }
+
+            return false;
+        }
+
         public bool Favorito(int idUsuario, int idReceta)
         {
             var existente = _context.UsuarioRecetaFavoritas
@@ -63,13 +87,24 @@ namespace DietNET.DAL
             }
         }
 
-        public List<Receta> GetFavoritasByUsuario(int? idUsuario)
+        public List<Receta> GetFavoritasByUsuario(int idUsuario)
         {
-            return _context.UsuarioRecetaFavoritas
+            var recetas = _context.UsuarioRecetaFavoritas
                 .Where(f => f.FkidUsuario == idUsuario)
                 .Include(f => f.FkidRecetaNavigation)
+                    .ThenInclude(r => r.RecetaTipoComida)
+                        .ThenInclude(rc => rc.FkidTipoComidaNavigation)
+                .Include(f => f.FkidRecetaNavigation)
+                    .ThenInclude(r => r.FkidUsuarioNavigation)
                 .Select(f => f.FkidRecetaNavigation)
                 .ToList();
+
+            foreach (var receta in recetas)
+            {
+                receta.MeGusta = _context.UsuarioRecetaFavoritas
+                    .Count(f => f.FkidReceta == receta.IdReceta);
+            }
+            return recetas;
         }
 
         public int GetTotalMeGustaRecibidos(int idUsuario)
