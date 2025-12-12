@@ -39,10 +39,6 @@ namespace DietNET.DAL
 
         public PlanSemanal GetPlanSemanalByDate(DateOnly date, int? userID)
         {
-            //PlanSemanal? planSemanal = _context.PlanSemanals
-            //    .Include(p => p.FkidUsuarioNavigation)
-            //    .FirstOrDefault(p => p.InicioSemana == date && p.FkidUsuario == userID);
-
             List<PlanSemanal> allPlanesByUser = GetAllPlanesSemanalesByUserID(userID);
 
             if (!allPlanesByUser.IsNullOrEmpty())

@@ -2,6 +2,7 @@
 @model CalendarioViewModel;
 @{
     ViewData["Title"] = "Calendario";
+    //  !!! Poner variables para pasar entre modals?
 }
 
 <link rel="stylesheet" href="~/css/Calendario.css" asp-append-version="true" />
@@ -12,58 +13,99 @@
     <p>Organiza tus comidas de la semana y mantén una alimentación balanceada</p>
 </div>
 
-<!-- Elección calendario -->
-<div class="week-nav mb-4">
-    <button class="week-nav__btn" type="button">
-        <i class="bi bi-arrow-left-short"></i>
-    </button>
+<!-- Modal Biblioteca de Recetas-->
 
-    @if (Model.PrimerDia != null && Model.UltimoDia != null)
-    {
-        <span class="week-nav__label">
-            Semana del @(Model.PrimerDia.Value.Day)–@(Model.UltimoDia.Value.Day) de @(Model.PrimerDia.Value.Month) del @(Model.PrimerDia.Value.Year)
-        </span>
-    }
-    else
-    {
-        <span class="week-nav__label">
-            Semana del 0–0 nov 2025
-        </span>
-    }
-
-    <button class="week-nav__btn" type="button">
-        <i class="bi bi-arrow-right-short"></i>
-    </button>
-</div>
-
-<!-- Calendario -->
-<div class="planner-grid" id="plannerGrid"></div>
-
-<!-- MODAL FAVORITAS -->
-<div id="favoritesModal" class="calendar-modal d-none">
-    <div class="calendar-modal__backdrop"></div>
-
-    <div class="calendar-modal__dialog">
-        <div class="calendar-modal__header">
-            <h5 class="mb-0">
-                Agregar receta para
-                <span id="modalMeal"></span> – <span id="modalDay"></span>
-            </h5>
-            <button type="button"
-                    class="calendar-modal__close"
-                    aria-label="Cerrar">
-                &times;
-            </button>
-        </div>
-
-        <div class="calendar-modal__body">
-            <div id="favoritesGrid" class="favorites-grid">
-                @* C# (futuro):
-                   Aquí podrías renderizar las recetas favoritas del usuario y
-                   leerlas desde JS, por ahora lo llenamos desde Calendario.js *@
+<div class="modal fade" id="gridSystemModal" tabindex="-1" aria-labelledby="gridModalLabel" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="gridModalLabel">
+                    @* !!! SLOT *@
+                    
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+            <div class="calendar-modal-body">
+                <div id="favoritesGrid" class="favorites-grid container-fluid">
+                    <div class="row">
+                        @foreach (Receta receta in Model.bibliotecaRecetas)
+                        {
+                            @* !!! TENGO QUE PASAR EL SLOT PARA AÑADIRLO *@
+                            <button type="button" class="modal-recipe-card col-md-4 col-sm-6"
+                                    id="receta: @receta.IdReceta" onclick="AddReceta(@receta.IdReceta, @receta.ImgRecetaRuta, @receta.Titulo), @receta.Descripcion">
+
+                                <div class="modal-recipe-card__thumb">
+                                    <img src="@Url.Content(receta.ImgRecetaRuta)" alt="@receta.Titulo" class="img-fluid h-100 border" />
+                                </div>
+                                <div class="modal-recipe-card__title">@receta.Titulo</div>
+                                <div class="modal-recipe-card__desc">@receta.Descripcion</div>
+
+                            </button>
+
+                        }
+                    </div>
+                </div>
+            </div>
+            @*             <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div> *@
         </div>
     </div>
 </div>
 
-<script src="~/js/Calendario.js" asp-append-version="true"></script>
+
+<!-- Elección calendario -->
+<div class="week-nav mb-4">
+
+    <button class="week-nav__btn" type="button">
+        <i class="bi bi-arrow-left-short"></i>
+    </button>
+
+    <span class="week-nav__label">
+        Semana del @(Model.PrimerDia.Value.Day)–@(Model.UltimoDia.Value.Day) de @(Model.Mes) del @(Model.PrimerDia.Value.Year)
+    </span>
+
+    <button class="week-nav__btn" type="button">
+        <i class="bi bi-arrow-right-short"></i>
+    </button>
+
+</div>
+
+<!-- Calendario -->
+<div class="planner-grid" id="plannerGrid">
+
+    @foreach (DiaSemana dia in Model.DiasDeLaSetmana)
+    {
+        <section class="day-column">
+            <header class="day-column__header">@dia.DescripcionDiaSemana</header>
+            <div class="day-column__body">
+
+                @foreach (TipoComida tipo in Model.TipoComidas)
+                {
+                    <div class="meal-slot" data-day="@dia.IdDiaSemana" data-meal="@tipo.IdTipoComida">
+                        <button class="meal-chip" type="button">@tipo.DescripcionTipoComida</button>
+
+
+                        @* 
+                            Pasar info al modal
+                        data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@fat" *@
+                        <button type="button" class="meal-add" data-bs-toggle="modal" data-bs-target="#gridSystemModal" data-bs-diatipo="@dia.DescripcionDiaSemana"
+                                id="@dia.DescripcionDiaSemana - @tipo.DescripcionTipoComida"
+                                aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana">
+                            <i class="bi bi-plus"></i>
+                        </button>
+
+                    </div>
+                    // aqui se ponen las cartas de receta
+                    @* @if(Model.EntradasPlanSemanaActual) *@
+                }
+
+            </div>
+        </section>
+    }
+
+
+</div>
+
+@* <script src="~/js/Calendario.js" asp-append-version="true"></script> *@

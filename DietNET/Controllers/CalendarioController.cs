@@ -23,24 +23,43 @@ namespace DietNET.Controllers
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
             TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
             DiaSemanaDAL diaSemanaDAL = new DiaSemanaDAL(_context);
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
 
             CalendarioViewModel vm = new CalendarioViewModel();
 
-            vm.planesSemanales = planSemanalDAL
+            vm.bibliotecaRecetas = new List<Receta>();
+            List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+            List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(HttpContext.Session.GetInt32("IDUsuario"));
+            vm.bibliotecaRecetas.AddRange(recetasUsuario);
+            vm.bibliotecaRecetas.AddRange(recetasFavoritas);
+
+            vm.TipoComidas = tipoComidaDAL.GetAllTipoComida();
+
+            vm.DiasDeLaSetmana = diaSemanaDAL.GetAllDiasSemana();
+
+            vm.PlanesSemanales = planSemanalDAL
                 .GetAllPlanesSemanalesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
 
             DateOnly lunes = LunesHelper.GetLunes(DateTime.Now);
 
-            vm.planSemanalActual = planSemanalDAL
+            vm.PlanSemanalActual = planSemanalDAL
                 .GetPlanSemanalByDate(lunes, HttpContext.Session.GetInt32("IDUsuario"));
 
-            vm.entradasPlanSemanaActual = entradaPlanDAL
+            vm.EntradasPlanSemanaActual = entradaPlanDAL
                 .GetAllEntradasPlanByDateAndUserID(lunes, HttpContext.Session.GetInt32("IDUsuario"));
 
-            vm.PrimerDia = vm.planSemanalActual.InicioSemana.Value;
+            vm.PrimerDia = vm.PlanSemanalActual.InicioSemana.Value;
             vm.UltimoDia = vm.PrimerDia.Value.AddDays(6);
 
+            string mes = vm.PrimerDia.Value.ToString("dd-MMM-yyyy");
+            vm.Mes = mes.Substring(3, 3) + ".";
 
+            if (vm.PrimerDia.Value.Month != vm.UltimoDia.Value.Month)
+            {
+                mes = vm.UltimoDia.Value.ToString("dd-MMM-yyyy");
+                vm.Mes += " y " + mes.Substring(3, 3) + ".";
+            }
 
             int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
 
@@ -58,12 +77,9 @@ namespace DietNET.Controllers
                 {
                     planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
 
-                    List<TipoComida> tiposComida = tipoComidaDAL.GetAllTipoComida();
-                    List<DiaSemana> diasSemana = diaSemanaDAL.GetAllDiasSemana();
-
-                    foreach (DiaSemana dia in diasSemana)
+                    foreach (DiaSemana dia in vm.DiasDeLaSetmana)
                     {
-                        foreach (TipoComida tipo in tiposComida)
+                        foreach (TipoComida tipo in vm.TipoComidas)
                         {
                             EntradaPlane entradaPlan = new EntradaPlane();
 

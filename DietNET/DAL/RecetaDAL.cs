@@ -114,7 +114,7 @@ namespace DietNET.DAL
             return recetas;
         }
 
-        public List<Receta> RecetasByUserID(int userId)
+        public List<Receta> RecetasByUserID(int? userId)
         {
             var recetas = _context.Recetas
             .Where(r => r.FkidUsuario == userId)
