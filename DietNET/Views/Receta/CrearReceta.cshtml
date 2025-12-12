@@ -25,14 +25,17 @@
 
             <!-- Nombre -->
             <div class="col-12">
-                <label class="form-label">Nombre de la receta</label>
-                <input type="text" name="Titulo" class="form-control" required aria-required="true">
+                <label asp-for="Titulo" class="form-label">Nombre de la receta</label>
+                <input asp-for="Titulo" type="text" name="Titulo" class="form-control">
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+
             </div>
 
             <!-- Descripción -->
             <div class="col-12">
-                <label class="form-label">Descripción</label>
-                <textarea name="Descripcion" class="form-control" rows="3" required></textarea>
+                <label asp-for="Descripcion" class="form-label">Descripción</label>
+                <textarea asp-for="Descripcion" name="Descripcion" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
 
             <!-- Ingredientes -->
@@ -79,14 +82,16 @@
 
             <!-- Para cuántas personas -->
             <div class="col-12 col-md-6">
-                <label class="form-label">Personas</label>
-                <select name="Comensales" class="form-select" required>
+                <label asp-for="Comensales" class="form-label">Personas</label>
+                <select asp-for="Comensales" name="Comensales" class="form-select" @* required *@>
                     <option value="">Selecciona...</option>
                     <option value="1">1 persona</option>
                     <option value="2">2 personas</option>
                     <option value="3">3 personas</option>
                     <option value="4">4 personas</option>
                 </select>
+                <span asp-validation-for="Comensales" class="text-danger"></span>
+
 
                 <!-- Etiquetas -->
                 <div class="mb-3">
@@ -101,7 +106,6 @@
                                            name="TiposComida"
                                            value="@tipo.IdTipoComida" />
                                     <label class="form-check-label">@tipo.DescripcionTipoComida</label>
-
                                 </div>
                             </div>
                         }
@@ -171,8 +175,9 @@
                 </section>
 
                 <div class="form-group">
-                    <label for="imagen">Subir imagen:</label>
-                    <input type="file" name="ImagenReceta" id="imagen" class="form-control" accept="image/*" />
+                    <label asp-for="ImagenReceta" class="form-label">Imagen</label>
+                    <input asp-for="ImagenReceta" type="file" class="form-control" />
+                    <span asp-validation-for="ImagenReceta" class="text-danger"></span>
                 </div>
 
 

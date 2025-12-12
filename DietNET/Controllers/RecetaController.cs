@@ -2,47 +2,107 @@
 using DietNET.Models;
 using DietNET.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace DietNET.Controllers
 {
-    
-public class RecetaController : Controller
-{
-    private readonly ILogger<RecetaController> _logger;
-    private readonly DietNetContext _context;
 
-
-    public RecetaController(ILogger<RecetaController> logger, DietNetContext context)
+    public class RecetaController : Controller
     {
-        _logger = logger;
-        _context = context;
-    }
-    [HttpGet]
-    public IActionResult CrearReceta()
-    {
-        TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
-        IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
-        UnidadDAL unidadDAL = new UnidadDAL(_context);
+        private readonly ILogger<RecetaController> _logger;
+        private readonly DietNetContext _context;
 
-        CrearRecetaViewModel view = new CrearRecetaViewModel();
-        view.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
-        view.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
-        view.ListaUnidades = unidadDAL.GetAllUnidad();
 
-        return View(view);
-    }
+        public RecetaController(ILogger<RecetaController> logger, DietNetContext context)
+        {
+            _logger = logger;
+            _context = context;
+        }
+        [HttpGet]
+        public IActionResult CrearReceta()
+        {
+            TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+            IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+            UnidadDAL unidadDAL = new UnidadDAL(_context);
 
-    [HttpPost]
-    public IActionResult Crear(CrearRecetaViewModel model)
-    {
-            // view model data annotations validation
+            CrearRecetaViewModel view = new CrearRecetaViewModel();
+            view.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
+            view.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+            view.ListaUnidades = unidadDAL.GetAllUnidad();
+
+            return View(view);
+        }
+
+        [HttpPost]
+        public IActionResult Crear(CrearRecetaViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View("CrearReceta", model);
+
+            }
+            // img guardar en wwwroot y poner ruta en receta (docu en drive)
+            string imgPath = UploadImage(model.ImagenReceta).Result;
+
+            if (imgPath.IsNullOrEmpty())
+            {
+                ModelState.AddModelError("ImagenReceta", "Error al subir la imagen.");
+                return View("CrearReceta", model);
+            }
+
             // crear receta
-                // img guardar en wwwroot y poner ruta en receta (docu en drive)
+
+            Receta newReceta = new Receta
+            {
+                Titulo = model.Titulo,
+                Descripcion = model.Descripcion,
+                TiempoPreparacionMin = model.TiempoPreparacionMin,
+                Comensales = model.Comensales,
+                ImgRecetaRuta = imgPath
+            };
+
             // crear pasoReceta
             // crear RecetaIngrediente
 
-            return View("CrearReceta",model);
-    }
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpPost]
+        public async Task<string> UploadImage(IFormFile imagen)
+        {
+            if (imagen != null && imagen.Length > 0)
+            {
+                // Carpeta donde se guardarán las imágenes
+                var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/recursos/uploads");
+
+                // Crear carpeta si no existe
+                if (!Directory.Exists(rutaCarpeta))
+                {
+                    Directory.CreateDirectory(rutaCarpeta);
+                }
+
+                // Nombre único para evitar colisiones
+                var nombreArchivo = Path.GetFileName(imagen.FileName);
+                var rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+
+                // Guardar archivo
+                using (var stream = new FileStream(rutaCompleta, FileMode.Create))
+                {
+                    await imagen.CopyToAsync(stream);
+                }
+
+                return "~/recursos/uploads/" + nombreArchivo;
+
+            }
+            else
+            {
+                return "";
+            }
+
+        }
+    
+
+
 
         [HttpGet]
     public ActionResult DetallesReceta(int id)
