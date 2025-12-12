@@ -223,8 +223,7 @@
                                             <!-- Aceptar / Eliminar -->
                                             <form method="post"
                                                   asp-controller="Perfil"
-                                                  asp-action="EliminarReceta"
-                                                  @* asp-route-id="@receta.IdReceta" *@>
+                                                  asp-action="EliminarReceta" >
                                                 <input type="hidden" name="IdReceta" value="@receta.IdReceta" />
                                                 <button type="submit"
                                                         class="btn btn-danger">
