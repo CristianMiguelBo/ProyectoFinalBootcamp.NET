@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Calendario";
     //  !!! Poner variables para pasar entre modals?
+
 }
 
 <link rel="stylesheet" href="~/css/Calendario.css" asp-append-version="true" />
@@ -14,33 +15,34 @@
 </div>
 
 <!-- Modal Biblioteca de Recetas-->
-
 <div class="modal fade" id="gridSystemModal" tabindex="-1" aria-labelledby="gridModalLabel" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="gridModalLabel">
                     @* !!! SLOT *@
-                    
+
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="calendar-modal-body">
-                <div id="favoritesGrid" class="favorites-grid container-fluid">
+            <div class="modal-body">
+                <div id="favoritesGrid" class="container-fluid">
                     <div class="row">
                         @foreach (Receta receta in Model.bibliotecaRecetas)
                         {
                             @* !!! TENGO QUE PASAR EL SLOT PARA AÑADIRLO *@
-                            <button type="button" class="modal-recipe-card col-md-4 col-sm-6"
-                                    id="receta: @receta.IdReceta" onclick="AddReceta(@receta.IdReceta, @receta.ImgRecetaRuta, @receta.Titulo), @receta.Descripcion">
+                            <form>
+                                <button type="button" class="col-md-4 col-sm-6 modal-recipe-card"
+                                        id="receta: @receta.IdReceta" onclick="AddReceta(@receta.IdReceta, @receta.ImgRecetaRuta, @receta.Titulo), @receta.Descripcion">
 
-                                <div class="modal-recipe-card__thumb">
-                                    <img src="@Url.Content(receta.ImgRecetaRuta)" alt="@receta.Titulo" class="img-fluid h-100 border" />
-                                </div>
-                                <div class="modal-recipe-card__title">@receta.Titulo</div>
-                                <div class="modal-recipe-card__desc">@receta.Descripcion</div>
+                                    <div class="modal-recipe-card__thumb">
+                                        <img src="@Url.Content(receta.ImgRecetaRuta)" alt="@receta.Titulo" class="img-fluid h-100 border" />
+                                    </div>
+                                    <div class="modal-recipe-card__title">@receta.Titulo</div>
+                                    <div class="modal-recipe-card__desc">@receta.Descripcion</div>
 
-                            </button>
+                                </button>
+                            </form>
 
                         }
                     </div>
@@ -89,9 +91,13 @@
 
                         @* 
                             Pasar info al modal
+
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">Open modal for @mdo</button>
+
                         data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@fat" *@
-                        <button type="button" class="meal-add" data-bs-toggle="modal" data-bs-target="#gridSystemModal" data-bs-diatipo="@dia.DescripcionDiaSemana"
-                                id="@dia.DescripcionDiaSemana - @tipo.DescripcionTipoComida"
+                        <button type="button" class="meal-add" data-bs-toggle="modal" data-bs-target="#gridSystemModal"
+                                data-bs-dia="@dia.IdDiaSemana" data-bs-tipo="@tipo.IdTipoComida"
+                                id="dia-@dia.DescripcionDiaSemana tipo-@tipo.DescripcionTipoComida"
                                 aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana">
                             <i class="bi bi-plus"></i>
                         </button>
@@ -108,4 +114,4 @@
 
 </div>
 
-@* <script src="~/js/Calendario.js" asp-append-version="true"></script> *@
+<script src="~/js/Calendario.js" asp-append-version="true"></script>

@@ -191,3 +191,25 @@
 //    // C#: aquí podrías guardar en un array JS y enviarlo al servidor
 //    //     via fetch/AJAX o formularios ocultos.
 //}
+
+
+var Modal = document.getElementById('gridSystemModal')
+Modal.addEventListener('show.bs.modal', function (event) {
+
+    // Button that triggered the modal
+    var button = event.relatedTarget
+
+    // Extract info from data-bs-* attributes
+    var dia = button.getAttribute('data-bs-dia')
+    var tipo = button.getAttribute('data-bs-tipo')
+
+    // If necessary, you could initiate an AJAX request here
+    // and then do the updating in a callback.
+
+    // Update the modal's content.
+    var modalTitle = Modal.querySelector('.modal-title')
+    //var modalBodyInput = Modal.querySelector('.modal-body input')
+
+    modalTitle.textContent = 'Dia: ' + dia + ' tipo: ' + tipo
+    //modalBodyInput.value = recipient
+})
