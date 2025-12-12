@@ -33,6 +33,7 @@
     <div class="ms-2 me-auto">
         <div class="fw-semibold">Paso ${index + 1}</div>
         <p class="mb-0 step-text">${step.texto}</p>
+         <input type="hidden" name="Pasos" value="${step.texto}">
     </div>
     <div class="btn-group btn-group-sm" role="group" aria-label="Acciones para el paso ${index + 1}">
         <button type="button" class="btn btn-outline-secondary btn-edit">Editar</button>
@@ -109,20 +110,6 @@
     // Inicializar pasos
     renderSteps();
 
-    /* =======================
-    // INGREDIENTES + UNIDADES
-    // ======================= */
-
-    // ⚠️ Aquí ya tienes los datos del servidor en tu vista Razor:
-    // const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
-
-    const availableUnits = [
-    {id: 1, nombre: "g" },
-    {id: 2, nombre: "kg" },
-    {id: 3, nombre: "ml" },
-    {id: 4, nombre: "l" },
-    {id: 5, nombre: "ud" }
-    ];
 
     let selectedIngredients = [];
 
@@ -182,7 +169,20 @@
 }
 
     function renderIngredientsTable() {
-    if (!ingredientsListBody) return;
+        if (!ingredientsListBody) return;
+
+        const rows = ingredientsListBody.querySelectorAll("tr");
+        rows.forEach((row, index) => {
+            const input = row.querySelector("input.cantidad");
+            const select = row.querySelector("select");
+            if (input) {
+                selectedIngredients[index].cantidad = input.value;
+            }
+
+            if (select) {
+                selectedIngredients[index].unidadId = select.value ? parseInt(select.value) : null;
+            }
+        });
 
     ingredientsListBody.innerHTML = "";
 
@@ -190,24 +190,28 @@
         const tr = document.createElement("tr");
 
         const options = availableUnits.map(u =>
-    `<option value="${u.id}" ${ing.unidadId === u.id ? "selected" : ""}>${u.nombre}</option>`
-    ).join("");
+            `<option value="${u.IdUnidad}" ${ing.unidadId === u.IdUnidad ? "selected" : ""}>
+      ${u.DiminutivoUnidad}
+   </option>`
+        ).join("");
+
+
 
     tr.innerHTML = `
     <td>
         ${ing.nombre}
-        <input type="hidden" name="Ingredientes[${index}].IdIngrediente" value="${ing.id}">
+        <input type="hidden" name="Ingredietes" value="${ing.id}">
     </td>
     <td>
         <div class="input-group input-group-sm">
             <input type="text"
-                class="form-control"
-                name="Ingredientes[${index}].Cantidad"
+                class="form-control cantidad"
+                name="Cantidades"
                 value="${ing.cantidad}"
                 placeholder="Cantidad">
                 <select class="form-select"
-                    name="Ingredientes[${index}].IdUnidad">
-                    <option value="">Unidad</option>
+                    name="Unidades">
+                    <option value="" disabled selected>Elige</option>
                     ${options}
                 </select>
         </div>
