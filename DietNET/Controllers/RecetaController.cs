@@ -49,19 +49,40 @@ namespace DietNET.Controllers
                 ModelState.AddModelError("ImagenReceta", "Error al subir la imagen.");
                 return View("CrearReceta", model);
             }
+            // comprobar si existe receta con mismo titulo para el mismo usuario
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            Receta recetaExistente = recetaDAL.GetRecetaByIdUsuarioTitulo(
+                HttpContext.Session.GetInt32("IDUsuario").Value, 
+                model.Titulo );
 
+            if (recetaExistente != null)
+            {
+                return View("CrearReceta", model);
+            }
             // crear receta
 
             Receta newReceta = new Receta
             {
+                FkidUsuario = HttpContext.Session.GetInt32("IDUsuario").Value,
                 Titulo = model.Titulo,
                 Descripcion = model.Descripcion,
                 TiempoPreparacionMin = model.TiempoPreparacionMin,
                 Comensales = model.Comensales,
-                ImgRecetaRuta = imgPath
+                MeGusta = 0,
+                ImgRecetaRuta = imgPath,
+                FkidDificultad = null,
+                EsPublica = true
             };
 
+            recetaDAL.CreateReceta(newReceta);
+            Receta recetaCreada = recetaDAL.GetRecetaByIdUsuarioTitulo(
+                newReceta.FkidUsuario,
+                newReceta.Titulo);
+
+            var test = recetaCreada.IdReceta;
+
             // crear pasoReceta
+
             // crear RecetaIngrediente
 
             return RedirectToAction("Index", "Home");
