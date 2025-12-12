@@ -23,10 +23,19 @@ namespace DietNET.Controllers
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
             TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
             DiaSemanaDAL diaSemanaDAL = new DiaSemanaDAL(_context);
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
 
             CalendarioViewModel vm = new CalendarioViewModel();
 
+            vm.bibliotecaRecetas = new List<Receta>();
+            List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+            List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(HttpContext.Session.GetInt32("IDUsuario"));
+            vm.bibliotecaRecetas.AddRange(recetasUsuario);
+            vm.bibliotecaRecetas.AddRange(recetasFavoritas);
+
             vm.TipoComidas = tipoComidaDAL.GetAllTipoComida();
+
             vm.DiasDeLaSetmana = diaSemanaDAL.GetAllDiasSemana();
 
             vm.PlanesSemanales = planSemanalDAL

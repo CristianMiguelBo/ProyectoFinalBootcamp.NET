@@ -14,5 +14,8 @@
         public List<DiaSemana> DiasDeLaSetmana { get; set; }
         public List<TipoComida> TipoComidas { get; set; }
 
+        // recetas del usuario y favoritas
+        public List<Receta> bibliotecaRecetas { get; set; }
+
     }
 }

@@ -1,16 +1,6 @@
-﻿//const days = [
-//    "Lunes",
-//    "Martes",
-//    "Miércoles",
-//    "Jueves",
-//    "Viernes",
-//    "Sábado",
-//    "Domingo"
-//];
+﻿//const days = [    "Lunes",    "Martes",    "Miércoles",    "Jueves",    "Viernes",    "Sábado",    "Domingo"];
 
 //const meals = ["Desayuno", "Almuerzo", "Cena", "Snack"];
-
-//const plannerGrid = document.getElementById("plannerGrid");
 
 // =======================
 // Ejemplo de datos de favoritas (FRONT DEMO)
@@ -41,6 +31,8 @@
 //    }
 //    // C#: aquí se rellenaría con las favoritas reales del usuario
 //];
+
+//const plannerGrid = document.getElementById("plannerGrid");
 
 
 // =======================
@@ -85,10 +77,18 @@
 //    plannerGrid.appendChild(dayCol);
 //});
 
+//const addBtn = document.getElementsByClassName("meal-add");
+//addBtn.addEventListener("click", () => {
+//    openFavoritesModal();
+//});
 
-// =======================
-// Modal: abrir / cerrar / pintar favoritas
-// =======================
+//function openFavoritesModal() {
+//    console.log("helooo");
+//}
+
+//// =======================
+//// Modal: abrir / cerrar / pintar favoritas
+//// =======================
 
 //const favoritesModal = document.getElementById("favoritesModal");
 //const favoritesGrid = document.getElementById("favoritesGrid");
@@ -115,13 +115,13 @@
 //    document.body.style.overflow = "";
 //}
 
-// cerrar con X
+//// cerrar con X
 //modalCloseBtn.addEventListener("click", closeFavoritesModal);
 
-// cerrar al pulsar en el fondo oscuro
+//// cerrar al pulsar en el fondo oscuro
 //modalBackdrop.addEventListener("click", closeFavoritesModal);
 
-// Rellenar el grid del modal con las favoritas
+//// Rellenar el grid del modal con las favoritas
 //function renderFavoriteRecipes() {
 //    favoritesGrid.innerHTML = "";
 
@@ -148,9 +148,9 @@
 //}
 
 
-// =======================
-// Añadir receta debajo del slot seleccionado
-// =======================
+//// =======================
+//// Añadir receta debajo del slot seleccionado
+//// =======================
 
 //function addRecipeToSlot(slot, receta) {
 //    const dayBody = slot.parentElement; // .day-column__body
@@ -160,12 +160,18 @@
 
 //    recipeCard.innerHTML = `
 //        <button class="recipe-card__main" type="button">
+
 //            <div class="recipe-thumb"></div>
+
 //            <div class="recipe-info">
+
 //                <div class="recipe-title">${receta.titulo}</div>
 //                <div class="recipe-meta">${receta.descripcion}</div>
+
 //            </div>
+
 //        </button>
+
 //        <button class="recipe-remove" type="button" aria-label="Eliminar receta"><i class="bi bi-x"></i></button>
 //    `;
 
@@ -182,6 +188,6 @@
 //        // C#: aquí también podrías avisar al servidor para borrar del plan semanal
 //    });
 
-    // C#: aquí podrías guardar en un array JS y enviarlo al servidor
-    //     via fetch/AJAX o formularios ocultos.
+//    // C#: aquí podrías guardar en un array JS y enviarlo al servidor
+//    //     via fetch/AJAX o formularios ocultos.
 }

@@ -12,6 +12,35 @@
     <p>Organiza tus comidas de la semana y mantén una alimentación balanceada</p>
 </div>
 
+<!-- Modal Biblioteca de Recetas-->
+
+<div class="modal fade" id="gridSystemModal" tabindex="-1" aria-labelledby="gridModalLabel" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="gridModalLabel">Grids in modals</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid bd-example-row">
+                    @foreach (Receta receta in Model.bibliotecaRecetas)
+                    {
+                        <div class="row">
+                            <div class="col-md-4 col-sm-12"> aaa </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- Elección calendario -->
 <div class="week-nav mb-4">
 
@@ -40,12 +69,30 @@
 
                 @foreach (TipoComida tipo in Model.TipoComidas)
                 {
-                    <div class="meal-slot" data-day="@dia.IdDiaSemana" data-meal="@tipo.IdTipoComida">
+                    @*------------------------------------------------------------------
+                        <div class="meal-slot" data-day="@dia.IdDiaSemana" data-meal="@tipo.IdTipoComida">
                         <button class="meal-chip" type="button">@tipo.DescripcionTipoComida</button>
-                        <button class="meal-add" type="button" aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana">
+                        <button class="meal-add" type="button" onclick="openFavoritesModal()"
+                                id="@dia.DescripcionDiaSemana - @tipo.DescripcionTipoComida"
+                                aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana">
+
                             <i class="bi bi-plus"></i>
+
                         </button>
                     </div>
+                    ------------------------------------------------------------------*@
+
+                    <div class="meal-slot" data-day="@dia.IdDiaSemana" data-meal="@tipo.IdTipoComida">
+                        <button class="meal-chip" type="button">@tipo.DescripcionTipoComida</button>
+
+                        <button type="button" class="meal-add" data-bs-toggle="modal" data-bs-target="#gridSystemModal"
+                                id="@dia.DescripcionDiaSemana - @tipo.DescripcionTipoComida"
+                                aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana">
+                            <i class="bi bi-plus"></i>
+                        </button>
+
+                    </div>
+
                 }
 
             </div>
@@ -56,7 +103,7 @@
 </div>
 
 <!-- MODAL FAVORITAS -->
-<div id="favoritesModal" class="calendar-modal d-none">
+@* <div id="favoritesModal" class="calendar-modal d-none">
     <div class="calendar-modal__backdrop"></div>
 
     <div class="calendar-modal__dialog">
@@ -74,12 +121,10 @@
 
         <div class="calendar-modal__body">
             <div id="favoritesGrid" class="favorites-grid">
-                @* C# (futuro):
-                   Aquí podrías renderizar las recetas favoritas del usuario y
-                   leerlas desde JS, por ahora lo llenamos desde Calendario.js *@
+                @* RENDERIZAR BIBLIOTECA 
             </div>
         </div>
     </div>
-</div>
+</div> *@
 
-<script src="~/js/Calendario.js" asp-append-version="true"></script>
+@* <script src="~/js/Calendario.js" asp-append-version="true"></script> *@

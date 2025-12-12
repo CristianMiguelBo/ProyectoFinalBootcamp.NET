@@ -1,0 +1,121 @@
+﻿@model IEnumerable<DietNET.Models.Receta>
+
+@* <p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Descripcion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TiempoPreparacionMin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Comensales)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MeGusta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ImgRecetaRuta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EsPublica)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FkidDificultadNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FkidUsuarioNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TiempoPreparacionMin)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Comensales)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MeGusta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ImgRecetaRuta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EsPublica)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FkidDificultadNavigation.IdDificultad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FkidUsuarioNavigation.EmailUsuario)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdReceta">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdReceta">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdReceta">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+--------------------------------------------------------------------------------------------- 
+*@
+
+<div id="favoritesModal" class="calendar-modal">
+    <div class="calendar-modal__backdrop"></div>
+
+    <div class="calendar-modal__dialog">
+        <div class="calendar-modal__header">
+            <h5 class="mb-0">
+                Agregar receta para
+                <span id="modalMeal">
+                    @* @Html.DisplayNameFor(model => model.tipoComida) *@
+                    </span> – <span id="modalDay">
+                        Lunes
+                        </span>
+            </h5>
+            <button type="button" class="calendar-modal__close" aria-label="Cerrar">
+                ×
+            </button>
+        </div>
+
+        <div class="calendar-modal__body">
+            <div id="favoritesGrid" class="favorites-grid">
+                <button type="button" class="modal-recipe-card">
+                    <div class="modal-recipe-card__thumb"><!-- imagen en el futuro --></div>
+                    <div class="modal-recipe-card__title">Postre 1</div>
+                    <div class="modal-recipe-card__desc">Postre 1 riquísimo blablabla</div>
+                </button><button type="button" class="modal-recipe-card">
+                    <div class="modal-recipe-card__thumb"><!-- imagen en el futuro --></div>
+                    <div class="modal-recipe-card__title">Plato 1</div>
+                    <div class="modal-recipe-card__desc">Plato 1 riquísimo blablabla</div>
+                </button><button type="button" class="modal-recipe-card">
+                    <div class="modal-recipe-card__thumb"><!-- imagen en el futuro --></div>
+                    <div class="modal-recipe-card__title">Ensalada fresca</div>
+                    <div class="modal-recipe-card__desc">Ensalada ligera con verduras</div>
+                </button><button type="button" class="modal-recipe-card">
+                    <div class="modal-recipe-card__thumb"><!-- imagen en el futuro --></div>
+                    <div class="modal-recipe-card__title">Tortilla</div>
+                    <div class="modal-recipe-card__desc">Clásica tortilla de patatas</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
