@@ -190,4 +190,4 @@
 
 //    // C#: aquí podrías guardar en un array JS y enviarlo al servidor
 //    //     via fetch/AJAX o formularios ocultos.
-}
+//}
