@@ -56,6 +56,17 @@ namespace DietNET.DAL
 
             return receta;
         }
+
+        public Receta GetRecetaByIdUsuarioTitulo(int? IdUsuario, string titulo)
+        {
+            var recetaEncontrada = _context.Recetas
+                .Where(r => r.FkidUsuario == IdUsuario &&
+                            r.Titulo == titulo)
+                .FirstOrDefault();
+
+            return recetaEncontrada;
+        }
+
         public List<Receta> GetRecetaByName(string nombre)
         {
             var recetasQuery = _context.Recetas
