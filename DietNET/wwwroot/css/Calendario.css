@@ -157,11 +157,12 @@
     flex: 1;
 }
 
-.recipe-thumb {
+.recipe-thumb img {
     width: 52px;
     height: 40px;
     border-radius: 10px;
     background: #e2d8f6;
+    object-fit: cover;
 }
 
 .recipe-info {
@@ -286,14 +287,20 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    /*width: 100%; no hace grid*/
 }
 
 .modal-recipe-card__thumb {
-    height: 90px;
     border-radius: 14px;
     background: #e2d8f6;
     margin-bottom: 6px;
 }
+
+    /*.modal-recipe-card__thumb img {
+        width: 150px;*/ /* You can set the dimensions to whatever you want */
+        /*height: 100px;
+        object-fit: cover;
+    }*/
 
 .modal-recipe-card__title {
     font-size: 14px;
