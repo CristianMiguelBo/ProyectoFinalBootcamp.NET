@@ -87,7 +87,7 @@ namespace DietNET.DAL
             }
         }
 
-        public List<Receta> GetFavoritasByUsuario(int idUsuario)
+        public List<Receta> GetFavoritasByUsuario(int? idUsuario)
         {
             var recetas = _context.UsuarioRecetaFavoritas
                 .Where(f => f.FkidUsuario == idUsuario)
