@@ -1,249 +1,332 @@
 ﻿@using DietNET.Models.ViewModels
 @model PerfilViewModel
 @{
-	ViewData["Title"] = "Mi Perfil";
+    ViewData["Title"] = "Mi Perfil";
 }
 
 <link rel="stylesheet" href="~/css/Perfil.css" asp-append-version="true" />
 
 <div class="profile-page container py-4">
 
-	<!-- CARD PERFIL -->
-	<section class="profile-card d-flex justify-content-between align-items-center">
-		<div class="d-flex align-items-center gap-3">
-			<div class="profile-avatar">
+    <!-- CARD PERFIL -->
+    <section class="profile-card d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+            <div class="profile-avatar">
 
-				<img src="@Url.Content(Model.usuarioActivo.FotoPerfil)" alt="Perfil" />
-			</div>
-			<div>
-				<h4 class="mb-1">@Model.usuarioActivo.NombreUsuario</h4>
-				<p class="mb-1 text-muted small">@Model.usuarioActivo.EmailUsuario</p>
-				<p class="mb-0">@Model.usuarioActivo.DescripcionUsuario</p>
-			</div>
-		</div>
+                <img src="@Url.Content(Model.usuarioActivo.FotoPerfil)" alt="Perfil" />
+            </div>
+            <div>
+                <h4 class="mb-1">@Model.usuarioActivo.NombreUsuario</h4>
+                <p class="mb-1 text-muted small">@Model.usuarioActivo.EmailUsuario</p>
+                <p class="mb-0">@Model.usuarioActivo.DescripcionUsuario</p>
+            </div>
+        </div>
 
-		<div class="d-flex align-items-center gap-2">
-			<!-- Editar perfil: navegación -->
-			<a asp-controller="Perfil"
-			   asp-action="EditarPerfil"
-			   class="btn shadow-none btn-sm d-flex align-items-center gap-1 scale-hover me-4 btn-edit-profile">
-				<i class="bi bi-pencil-square"></i> Editar Perfil
-			</a>
+        <div class="d-flex align-items-center gap-2">
+            <!-- Editar perfil: navegación -->
+            <a asp-controller="Perfil"
+               asp-action="EditarPerfil"
+               class="btn shadow-none btn-sm d-flex align-items-center gap-1 scale-hover me-4 btn-edit-profile">
+                <i class="bi bi-pencil-square"></i> Editar Perfil
+            </a>
 
-			<!-- Ajustes: navegación -->
-			@* <a asp-controller="perfil"
+            <!-- Ajustes: navegación -->
+            @* <a asp-controller="perfil"
                asp-action="ajustes"
                class="btn btn-sm scale-hover me-4 btn-settings">
                 <i class="bi bi-gear-fill"></i>
             </a> *@
-		</div>
-	</section>
+        </div>
+    </section>
 
-	<!-- STATS -->
-	<section class="row g-3 mt-3 profile-stats">
-		<div class="col-md-4">
-			<div class="stat-card">
-				<span class="stat-label">Total Recetas</span>
-				<span class="stat-value">@Model.TotalRecetas</span>
-			</div>
-		</div>
+    <!-- STATS -->
+    <section class="row g-3 mt-3 profile-stats">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span class="stat-label">Total Recetas</span>
+                <span class="stat-value">@Model.TotalRecetas</span>
+            </div>
+        </div>
 
-		<div class="col-md-4">
-			<div class="stat-card">
-				<span class="stat-label">Favoritas</span>
-				<span class="stat-value">@Model.TotalFavoritas</span>
-			</div>
-		</div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span class="stat-label">Favoritas</span>
+                <span class="stat-value">@Model.TotalFavoritas</span>
+            </div>
+        </div>
 
-		<div class="col-md-4">
-			<div class="stat-card">
-				<span class="stat-label">Me Gusta Recibidos</span>
-				<span class="stat-value stat-value--blue">@Model.TotalMeGusta</span>
-			</div>
-		</div>
-	</section>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span class="stat-label">Me Gusta Recibidos</span>
+                <span class="stat-value stat-value--blue">@Model.TotalMeGusta</span>
+            </div>
+        </div>
+    </section>
 
 
-	<!-- TABS -->
-	<section class="mt-4">
-		<div class="recipes-tabs">
-			<button class="recipes-tab active" type="button" data-target="#panel-mis-recetas">
-				<i class="bi bi-journal-text me-1"></i> Mis Recetas
-			</button>
-			<button class="recipes-tab" type="button" data-target="#panel-favoritas">
-				<i class="bi bi-heart me-1"></i> Favoritas
-			</button>
-		</div>
-	</section>
+    <!-- TABS -->
+    <section class="mt-4">
+        <div class="recipes-tabs">
+            <button class="recipes-tab active" type="button" data-target="#panel-mis-recetas">
+                <i class="bi bi-journal-text me-1"></i> Mis Recetas
+            </button>
+            <button class="recipes-tab" type="button" data-target="#panel-favoritas">
+                <i class="bi bi-heart me-1"></i> Favoritas
+            </button>
+        </div>
+    </section>
 
-	<!-- PANEL: MIS RECETAS (estado vacío) -->
-	<section id="panel-mis-recetas" class="recipes-panel mt-3">
+    <!-- PANEL: MIS RECETAS (estado vacío) -->
+    <section id="panel-mis-recetas" class="recipes-panel mt-3">
 
-		@if (Model.RecetasUsuario == null || !Model.RecetasUsuario.Any())
-		{
-			<!-- SI NO HAY RECETAS -->
-			<div class="recipes-empty__content recipes-empty text-center">
-				<div class="recipes-empty__icon">
-					<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
-						 fill="currentColor" viewBox="0 0 16 16">
-						<path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z" />
-					</svg>
-				</div>
-				<p class="recipes-empty__text-muted mb-2">
-					Aún no has creado ninguna receta
-				</p>
-				<a asp-controller="Receta"
-				   asp-action="CrearReceta"
-				   class="btn shadow-none btn-dark scale-hover btn-create-receta">
-					Crear mi primera receta
-				</a>
-			</div>
-		}
-		else
-		{
-			<!-- SI HAY RECETAS -->
-			<div class="row g-3">
+        @if (Model.RecetasUsuario == null || !Model.RecetasUsuario.Any())
+        {
+            <!-- SI NO HAY RECETAS -->
+            <div class="recipes-empty__content recipes-empty text-center">
+                <div class="recipes-empty__icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                         fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z" />
+                    </svg>
+                </div>
+                <p class="recipes-empty__text-muted mb-2">
+                    Aún no has creado ninguna receta
+                </p>
+                <a asp-controller="Receta"
+                   asp-action="CrearReceta"
+                   class="btn shadow-none btn-dark scale-hover btn-create-receta">
+                    Crear mi primera receta
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- SI HAY RECETAS -->
+            <div class="row g-3">
 
-				@foreach (var receta in Model.RecetasUsuario)
-				{
-					<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                @foreach (var receta in Model.RecetasUsuario)
+                {
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                        <div class="recipe-card-wrapper">
 
-						<a class="recipe-card-link"
-						   asp-area=""
-						   asp-controller="Receta"
-						   asp-action="DetallesReceta"
-						   asp-route-id="@receta.IdReceta">
+                            <a class="recipe-card-link"
+                               asp-controller="Receta"
+                               asp-action="DetallesReceta"
+                               asp-route-id="@receta.IdReceta">
+                                <!-- ETIQUETA -->
+                                <div class="recipe-card">
 
-							<div class="recipe-card">
+                                    <div class="recipe-thumb">
+                                        <img src="@Url.Content(receta.ImgRecetaRuta)"
+                                             alt="Imagen receta" />
 
-								<div class="recipe-thumb">
-									<img src="@Url.Content(receta.ImgRecetaRuta)"
-										 alt="Imagen receta" />
+                                        <span class="recipe-tag">
+                                            @string.Join(" | ",
+                                            receta.RecetaTipoComida
+                                            .Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida))
+                                        </span>
+                                    </div>
 
-									<span class="recipe-tag">
-										@string.Join(" | ",
-											receta.RecetaTipoComida
-											.Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida))
-									</span>
-								</div>
+                                    <div class="recipe-body">
+                                        <h2 class="recipe-title mb-1">@receta.Titulo</h2>
 
-								<div class="recipe-body">
-									<h2 class="recipe-title mb-1">@receta.Titulo</h2>
+                                        <p class="mb-4 recipe-desc mb-2">
+                                            @receta.Descripcion
+                                        </p>
 
-									<p class="mb-4 recipe-desc mb-2">
-										@receta.Descripcion
-									</p>
+                                        <div class="d-flex justify-content-between recipe-meta mb-1">
+                                            <span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
+                                            <span><i class="bi bi-people"></i> @receta.Comensales pers</span>
+                                        </div>
 
-									<div class="d-flex justify-content-between recipe-meta mb-1">
-										<span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
-										<span><i class="bi bi-people"></i> @receta.Comensales pers</span>
-									</div>
+                                        <hr class="my-2" />
 
-									<hr class="my-2" />
+                                        <div class="d-flex justify-content-between recipe-meta">
+                                            <span>
+                                                <i class="bi bi-person"></i> @receta.FkidUsuarioNavigation.NombreUsuario
+                                            </span>
+                                            <span>
+                                                <i class="bi bi-heart-fill"></i> @receta.MeGusta
+                                            </span>
+                                        </div>
+                                    </div>
 
-									<div class="d-flex justify-content-between recipe-meta">
-										<span>
-											<i class="bi bi-person"></i> @receta.FkidUsuarioNavigation.NombreUsuario
-										</span>
-										<span>
-											<i class="bi bi-heart-fill"></i> @receta.MeGusta
-										</span>
-									</div>
-								</div>
+                                </div>
+                            </a>
 
-							</div>
-						</a>
+                            <!-- Dropdown -->
+                            <div class="dropdown recipe-options">
+                                <button class="recipe-options__btn"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        data-bs-display="static"
+                                        aria-expanded="false"
+                                        aria-label="Opciones">
+                                    ⋮
+                                </button>
 
-					</div>
-				}
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Receta"
+                                           asp-action="Editar"
+                                           asp-route-id="@receta.IdReceta">
+                                            <i class="bi bi-pencil me-2"></i> Editar
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <button type="button"
+                                                class="dropdown-item text-danger"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#deleteRecipeModal-@receta.IdReceta">
+                                            <i class="bi bi-trash me-2"></i> Eliminar
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
 
-			</div>
+                            <!-- Popup -->
+                            <div class="modal fade"
+                                 id="deleteRecipeModal-@receta.IdReceta"
+                                 tabindex="-1"
+                                 aria-hidden="true">
 
-		}
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
 
-	</section>
+                                        <!-- Header -->
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Eliminar receta</h5>
+                                            <button type="button"
+                                                    class="btn-close"
+                                                    data-bs-dismiss="modal"
+                                                    aria-label="Cerrar"></button>
+                                        </div>
 
-	<!-- PANEL: FAVORITAS -->
-	<section id="panel-favoritas" class="recipes-panel mt-3 d-none">
+                                        <!-- Body -->
+                                        <div class="modal-body">
+                                            ¿Está seguro que quiere eliminar la receta
+                                            <strong>"@receta.Titulo"</strong>?
+                                            <br />
+                                            Esta acción no se puede deshacer.
+                                        </div>
 
-		@if (Model.RecetasFavoritas != null && Model.RecetasFavoritas.Any())
-		{
-			<!-- SI HAY FAVORITAS -->
-			<div class="row g-3">
-				@foreach (var receta in Model.RecetasFavoritas)
-				{
-					<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                                        <!-- Footer -->
+                                        <div class="modal-footer">
+                                            <!-- Cancelar -->
+                                            <button type="button"
+                                                    class="btn btn-outline-secondary"
+                                                    data-bs-dismiss="modal">
+                                                Cancelar
+                                            </button>
 
-						<a class="recipe-card-link"
-						   asp-area=""
-						   asp-controller="Receta"
-						   asp-action="DetallesReceta"
-						   asp-route-id="@receta.IdReceta">
+                                            <!-- Aceptar / Eliminar -->
+                                            <form method="post"
+                                                  asp-controller="Perfil"
+                                                  asp-action="EliminarReceta"
+                                                  @* asp-route-id="@receta.IdReceta" *@>
+                                                <input type="hidden" name="IdReceta" value="@receta.IdReceta" />
+                                                <button type="submit"
+                                                        class="btn btn-danger">
+                                                    Eliminar
+                                                </button>
+                                            </form>
+                                        </div>
 
-							<div class="recipe-card">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
 
-								<div class="recipe-thumb">
-									<img src="@Url.Content(receta.ImgRecetaRuta)"
-										 alt="Imagen receta" />
+            </div>
 
-									<span class="recipe-tag">
-										@string.Join(" | ",
-											receta.RecetaTipoComida
-											.Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida))
-									</span> 
-								</div>
+        }
 
-								<div class="recipe-body">
-									<h2 class="recipe-title mb-1">@receta.Titulo</h2>
+    </section>
 
-									<p class="mb-4 recipe-desc mb-2">
-										@receta.Descripcion
-									</p>
+    <!-- PANEL: FAVORITAS -->
+    <section id="panel-favoritas" class="recipes-panel mt-3 d-none">
 
-									<div class="d-flex justify-content-between recipe-meta mb-1">
-										<span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
-										<span><i class="bi bi-people"></i> @receta.Comensales pers</span>
-									</div>
+        @if (Model.RecetasFavoritas != null && Model.RecetasFavoritas.Any())
+        {
+            <!-- SI HAY FAVORITAS -->
+            <div class="row g-3">
+                @foreach (var receta in Model.RecetasFavoritas)
+                {
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
 
-									<hr class="my-2" />
+                        <a class="recipe-card-link"
+                           asp-area=""
+                           asp-controller="Receta"
+                           asp-action="DetallesReceta"
+                           asp-route-id="@receta.IdReceta">
 
-									<div class="d-flex justify-content-between recipe-meta">
-										<span>
-											<i class="bi bi-person"></i> @receta.FkidUsuarioNavigation.NombreUsuario
-										</span>
-										<span>
-											<i class="bi bi-heart-fill"></i> @receta.MeGusta
-										</span>
-									</div>
-								</div>
+                            <div class="recipe-card">
 
-							</div>
-						</a>
+                                <div class="recipe-thumb">
+                                    <img src="@Url.Content(receta.ImgRecetaRuta)"
+                                         alt="Imagen receta" />
 
-					</div>
-				}
-			</div>
-		}
-		else
-		{
-			<!-- SI NO HAY FAVORITAS (estado vacío original) -->
-			<div class="recipes-empty__content recipes-empty text-center">
-				<div class="recipes-empty__icon">
-					<i class="bi bi-heart"></i>
-				</div>
-				<p class="recipes-empty__text-muted mb-2">
-					Aún no tienes recetas favoritas
-				</p>
-				<a asp-controller="Home"
-				   asp-action="Index"
-				   class="btn shadow-none btn-dark scale-hover btn-explorar-recetas">
-					Explorar recetas
-				</a>
-				
-			</div>
-		}
+                                    <span class="recipe-tag">
+                                        @string.Join(" | ",
+                                        receta.RecetaTipoComida
+                                        .Select(tc => tc.FkidTipoComidaNavigation.DescripcionTipoComida))
+                            </span>
+                        </div>
 
-	</section>
+                        <div class="recipe-body">
+                            <h2 class="recipe-title mb-1">@receta.Titulo</h2>
+
+                            <p class="mb-4 recipe-desc mb-2">
+                                @receta.Descripcion
+                            </p>
+
+                            <div class="d-flex justify-content-between recipe-meta mb-1">
+                                <span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
+                                <span><i class="bi bi-people"></i> @receta.Comensales pers</span>
+                            </div>
+
+                            <hr class="my-2" />
+
+                            <div class="d-flex justify-content-between recipe-meta">
+                                <span>
+                                    <i class="bi bi-person"></i> @receta.FkidUsuarioNavigation.NombreUsuario
+                                </span>
+                                <span>
+                                    <i class="bi bi-heart-fill"></i> @receta.MeGusta
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </a>
+
+            </div>
+                        }
+            </div>
+        }
+        else
+        {
+            <!-- SI NO HAY FAVORITAS (estado vacío original) -->
+            <div class="recipes-empty__content recipes-empty text-center">
+                <div class="recipes-empty__icon">
+                    <i class="bi bi-heart"></i>
+                </div>
+                <p class="recipes-empty__text-muted mb-2">
+                    Aún no tienes recetas favoritas
+                </p>
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn shadow-none btn-dark scale-hover btn-explorar-recetas">
+                    Explorar recetas
+                </a>
+
+            </div>
+        }
+
+    </section>
 
 
 

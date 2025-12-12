@@ -38,6 +38,13 @@ namespace DietNET.Controllers
             return RedirectToAction("CrearReceta", "Receta");
         }
 
+        [HttpPost]
+        public IActionResult EliminarReceta(int IdReceta)
+        {
+            
+            return RedirectToAction("EliminarReceta","Receta", new { IdReceta });
+        }
+
         [HttpGet]
         public IActionResult EditarPerfil()
         {

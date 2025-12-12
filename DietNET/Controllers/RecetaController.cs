@@ -83,6 +83,24 @@ public class RecetaController : Controller
         return Json(new { success = true, favorita = nuevoEstado });
     }
 
+        [HttpGet]
+    public IActionResult EliminarReceta(int IdReceta)
+    {    
+         RecetaDAL recetaDAL = new RecetaDAL(_context);
+         PasosRecetaDAL pasosRecetaDAL = new PasosRecetaDAL(_context);
+         RecetasIngredientesDAL recetasIngredientesDAL = new RecetasIngredientesDAL(_context);
+         RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
+         FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
+
+        bool esBorradaPasoReceta = pasosRecetaDAL.DeletePasosRecetaByRecetaId(IdReceta);
+        bool esBorradaRecetaIngrediente = recetasIngredientesDAL.DeleteRecetaIngredienteByRecetaId(IdReceta);
+        bool esBorradaRecetaTipoComida = recetaTipoComidasDAL.DeleteRecetaTipoComidasByRecetaId(IdReceta);
+        bool esBorradaRecetaFav = favoritoDAL.EliminarFavoritoByIdReceta(IdReceta);
+        bool esBorradaReceta = recetaDAL.DeleteRecetaById(IdReceta);
+
+        return RedirectToAction("Cuenta", "Perfil");
+    }
+
     public class FavoritaRequest
     {
         public int idReceta { get; set; }

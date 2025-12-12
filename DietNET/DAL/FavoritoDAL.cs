@@ -4,76 +4,100 @@ using Microsoft.EntityFrameworkCore;
 namespace DietNET.DAL
 {
     public class FavoritoDAL
+    {
+        private readonly DietNetContext _context;
+
+        public FavoritoDAL(DietNetContext context)
         {
-            private readonly DietNetContext _context;
+            _context = context;
+        }
 
-            public FavoritoDAL(DietNetContext context)
+        // Obtener si una receta es favorita
+        public bool EsFavorita(int idUsuario, int idReceta)
+        {
+            return _context.UsuarioRecetaFavoritas
+                .Any(f => f.FkidUsuario == idUsuario && f.FkidReceta == idReceta);
+        }
+
+        // Añadir a favoritas
+        public void AgregarFavorito(int idUsuario, int idReceta)
+        {
+            var fav = new UsuarioRecetaFavorita
             {
-                _context = context;
-            }
+                FkidUsuario = idUsuario,
+                FkidReceta = idReceta,
+                FechaAgregado = DateOnly.FromDateTime(DateTime.Now)
+            };
 
-            // Obtener si una receta es favorita
-            public bool EsFavorita(int idUsuario, int idReceta)
+            _context.UsuarioRecetaFavoritas.Add(fav);
+            _context.SaveChanges();
+        }
+
+        // Eliminar favorita
+        public void EliminarFavorito(int idUsuario, int idReceta)
+        {
+            var existente = _context.UsuarioRecetaFavoritas
+                .FirstOrDefault(f => f.FkidUsuario == idUsuario && f.FkidReceta == idReceta);
+
+            if (existente != null)
             {
-                return _context.UsuarioRecetaFavoritas
-                    .Any(f => f.FkidUsuario == idUsuario && f.FkidReceta == idReceta);
-            }
-
-            // Añadir a favoritas
-            public void AgregarFavorito(int idUsuario, int idReceta)
-            {
-                var fav = new UsuarioRecetaFavorita
-                {
-                    FkidUsuario = idUsuario,
-                    FkidReceta = idReceta,
-                    FechaAgregado = DateOnly.FromDateTime(DateTime.Now)
-                };
-
-                _context.UsuarioRecetaFavoritas.Add(fav);
+                _context.UsuarioRecetaFavoritas.Remove(existente);
                 _context.SaveChanges();
             }
+        }
 
-            // Eliminar favorita
-            public void EliminarFavorito(int idUsuario, int idReceta)
+        // Eliminar favorita por IdReceta
+        public bool EliminarFavoritoByIdReceta(int idReceta)
+        {
+            // todo - Test DeletePasosReceta
+            List<UsuarioRecetaFavorita> usuarioRecetaFavoritaRemoved = _context.UsuarioRecetaFavoritas
+                .Where(ri =>
+                ri.FkidReceta
+                == idReceta)
+                .ToList();
+
+            if (usuarioRecetaFavoritaRemoved != null)
             {
-                var existente = _context.UsuarioRecetaFavoritas
-                    .FirstOrDefault(f => f.FkidUsuario == idUsuario && f.FkidReceta == idReceta);
-
-                if (existente != null)
+                foreach (UsuarioRecetaFavorita urf in usuarioRecetaFavoritaRemoved)
                 {
-                    _context.UsuarioRecetaFavoritas.Remove(existente);
-                    _context.SaveChanges();
+                    _context.Remove(urf);
                 }
+
+                _context.SaveChanges();
+                return true;
             }
 
-            public bool Favorito(int idUsuario, int idReceta)
-            {
-                var existente = _context.UsuarioRecetaFavoritas
-                    .FirstOrDefault(f => f.FkidUsuario == idUsuario && f.FkidReceta == idReceta);
+            return false;
+        }
 
-                if (existente == null)
-                {
-                    AgregarFavorito(idUsuario, idReceta);
-                    return true;
-                }
-                else
-                {
-                    EliminarFavorito(idUsuario, idReceta);
-                    return false;
-                }
+        public bool Favorito(int idUsuario, int idReceta)
+        {
+            var existente = _context.UsuarioRecetaFavoritas
+                .FirstOrDefault(f => f.FkidUsuario == idUsuario && f.FkidReceta == idReceta);
+
+            if (existente == null)
+            {
+                AgregarFavorito(idUsuario, idReceta);
+                return true;
             }
-
-            public List<Receta> GetFavoritasByUsuario(int idUsuario)
+            else
             {
-                var recetas= _context.UsuarioRecetaFavoritas
-                    .Where(f => f.FkidUsuario == idUsuario)
-                    .Include(f => f.FkidRecetaNavigation)
-                        .ThenInclude(r => r.RecetaTipoComida)
-                            .ThenInclude(rc => rc.FkidTipoComidaNavigation)
-                    .Include(f => f.FkidRecetaNavigation)
-                        .ThenInclude(r => r.FkidUsuarioNavigation)
-                    .Select(f => f.FkidRecetaNavigation)
-                    .ToList();
+                EliminarFavorito(idUsuario, idReceta);
+                return false;
+            }
+        }
+
+        public List<Receta> GetFavoritasByUsuario(int idUsuario)
+        {
+            var recetas = _context.UsuarioRecetaFavoritas
+                .Where(f => f.FkidUsuario == idUsuario)
+                .Include(f => f.FkidRecetaNavigation)
+                    .ThenInclude(r => r.RecetaTipoComida)
+                        .ThenInclude(rc => rc.FkidTipoComidaNavigation)
+                .Include(f => f.FkidRecetaNavigation)
+                    .ThenInclude(r => r.FkidUsuarioNavigation)
+                .Select(f => f.FkidRecetaNavigation)
+                .ToList();
 
             foreach (var receta in recetas)
             {

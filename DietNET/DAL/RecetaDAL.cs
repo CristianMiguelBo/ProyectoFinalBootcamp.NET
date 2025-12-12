@@ -170,5 +170,25 @@ namespace DietNET.DAL
             _context.SaveChanges();
         }
 
+        public bool DeleteRecetaById(int idReceta)
+        {
+            // todo - Test DeleteReceta
+            Receta? recetaToRemove = _context.Recetas
+                .Where(r =>
+                r.IdReceta == idReceta)
+                .FirstOrDefault();
+
+            if (recetaToRemove != null)
+            {
+                _context.Remove(recetaToRemove);
+                _context.SaveChanges();
+
+                return true;
+
+            }
+
+            return false;
+        }
+
     }
 }
