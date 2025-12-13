@@ -12,12 +12,20 @@ namespace DietNET.DAL
             _context = context;
         }
 
-        public void CreateRecetaTipoComida(RecetaTipoComida recetaTipoComida)
+        public void CreateRecetaTipoComida(RecetaTipoComida rtc, bool save = true)
         {
-            // todo - Test CreateRecetasIngredientes
-            _context.RecetaTipoComidas.Add(recetaTipoComida);
-            _context.SaveChanges();
+            _context.RecetaTipoComidas.Add(rtc);
+            if (save) _context.SaveChanges();
         }
+
+        public async Task CreateRecetaTipoComidaAsync(RecetaTipoComida rtc, bool save = true)
+        {
+            await _context.RecetaTipoComidas.AddAsync(rtc);
+            if (save) await _context.SaveChangesAsync();
+        }
+
+        public Task SaveChangesAsync() => _context.SaveChangesAsync();
+
 
         public bool DeleteRecetaTipoComidasByRecetaId(int recetaid)
         {

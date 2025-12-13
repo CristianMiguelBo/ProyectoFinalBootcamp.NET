@@ -148,12 +148,24 @@ namespace DietNET.DAL
 
             return recetas;
         }
-        public void CreateReceta(Receta receta)
+
+        public void CreateReceta(Receta receta, bool save = true)
         {
-            // todo - Test CreateReceta
             _context.Recetas.Add(receta);
-            _context.SaveChanges();
+            if (save) // no guarda cambios si save == false
+                _context.SaveChanges();
         }
+
+        public async Task CreateRecetaAsync(Receta receta, bool save = true)
+        {
+            await _context.Recetas.AddAsync(receta);
+            if (save)
+                await _context.SaveChangesAsync();
+        }
+
+        public Task SaveChangesAsync() => _context.SaveChangesAsync();
+
+
         public void UpdateReceta(Receta recetaMod)
         {
             // todo - Test UpdateReceta
