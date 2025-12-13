@@ -30,12 +30,20 @@ namespace DietNET.DAL
             return pasosReceta;
         }
 
-        public void CreatePasosReceta(PasoReceta pasosReceta)
+        public void CreatePasosReceta(PasoReceta paso, bool save = true)
         {
-            // todo - Test CreatePasosReceta
-            _context.PasoRecetas.Add(pasosReceta);
-            _context.SaveChanges();
+            _context.PasoRecetas.Add(paso);
+            if (save) _context.SaveChanges();
         }
+
+        public async Task CreatePasosRecetaAsync(PasoReceta paso, bool save = true)
+        {
+            await _context.PasoRecetas.AddAsync(paso);
+            if (save) await _context.SaveChangesAsync();
+        }
+
+        public Task SaveChangesAsync() => _context.SaveChangesAsync();
+
 
         public void UpdatePasosReceta(PasoReceta PasosRecetaMod)
         {

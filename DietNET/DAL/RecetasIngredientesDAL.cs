@@ -11,6 +11,20 @@ namespace DietNET.DAL
         {
             _context = context;
         }
+
+        public void CreateRecetasIngredientes(RecetaIngrediente ri, bool save = true)
+        {
+            _context.RecetaIngredientes.Add(ri);
+            if (save) _context.SaveChanges();
+        }
+
+        public async Task CreateRecetasIngredientesAsync(RecetaIngrediente ri, bool save = true)
+        {
+            await _context.RecetaIngredientes.AddAsync(ri);
+            if (save) await _context.SaveChangesAsync();
+        }
+        public Task SaveChangesAsync() => _context.SaveChangesAsync();
+
         public bool DeleteRecetaIngredienteByRecetaId(int recetaid)
         {
             // todo - Test DeletePasosReceta

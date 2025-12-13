@@ -36,7 +36,7 @@ namespace DietNET.Models.ViewModels
         public List<int>? Unidades { get; set; }
 
         //[Required(ErrorMessage = "Las cantidades son obligatorias")]
-        public List<float>? Cantidades { get; set; }
+        public List<decimal>? Cantidades { get; set; }
 
         //[Required(ErrorMessage = "Crea al menos un paso")]
         public List<string>? Pasos { get; set; }
