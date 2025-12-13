@@ -1,111 +1,227 @@
 ﻿@using DietNET.Models.ViewModels
+@using DietNET.Tools
 @model CalendarioViewModel;
 @{
     ViewData["Title"] = "Calendario";
-    //  !!! Poner variables para pasar entre modals?
+
+    @*  =========================================================
+        NAVEGACIÓN ENTRE SEMANAS
+        ========================================================= *@
+    var lunesActual = Model.PlanSemanalActual.InicioSemana.Value;
+    var lunesSemanaHoy = LunesHelper.GetLunes(DateTime.Now);
+    var lunesAnterior = lunesActual.AddDays(-7);
+    var lunesSiguiente = lunesActual.AddDays(7);
+    bool puedeIrAtras = lunesAnterior >= lunesSemanaHoy;
 }
 
 <link rel="stylesheet" href="~/css/Calendario.css" asp-append-version="true" />
 
-<!-- Titulo -->
+@* =========================================================
+   MENSAJE DE FEEDBACK (Se puede añadir una receta?)
+   ========================================================= *@
+@if (TempData["MensajeCalendario"] != null)
+{
+    <div class="alert alert-secondary text-center mt-3">
+        @TempData["MensajeCalendario"]
+    </div>
+}
+
+@* =========================================================
+   TÍTULO / DESCRIPCIÓN
+   ========================================================= *@
 <div class="text-center mt-4 mb-3">
     <h1>Planificador Semanal</h1>
     <p>Organiza tus comidas de la semana y mantén una alimentación balanceada</p>
 </div>
 
-<!-- Modal Biblioteca de Recetas-->
+@* =========================================================
+   NAVEGACIÓN DE SEMANA
+   ========================================================= *@
+<div id="weekNav">
+    <div class="week-nav mb-4">
 
-<div class="modal fade" id="gridSystemModal" tabindex="-1" aria-labelledby="gridModalLabel" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="gridModalLabel">
-                    @* !!! SLOT *@
-                    
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="calendar-modal-body">
-                <div id="favoritesGrid" class="favorites-grid container-fluid">
-                    <div class="row">
-                        @foreach (Receta receta in Model.bibliotecaRecetas)
-                        {
-                            @* !!! TENGO QUE PASAR EL SLOT PARA AÑADIRLO *@
-                            <button type="button" class="modal-recipe-card col-md-4 col-sm-6"
-                                    id="receta: @receta.IdReceta" onclick="AddReceta(@receta.IdReceta, @receta.ImgRecetaRuta, @receta.Titulo), @receta.Descripcion">
+        @if (puedeIrAtras)
+        {
+            <a class="week-nav__btn recipe-card-link"
+               asp-controller="Calendario"
+               asp-action="PlanSemanal"
+               asp-route-inicioSemana="@lunesAnterior.ToString("yyyy-MM-dd")">
+                <i class="bi bi-arrow-left-short"></i>
+            </a>
+        }
+        else
+        {
+            <span class="week-nav__btn disabled" style="opacity:0.4; cursor:not-allowed;">
+                <i class="bi bi-arrow-left-short"></i>
+            </span>
+        }
+        <span class="week-nav__label">
+            Semana del @(Model.PrimerDia.Value.Day)–@(Model.UltimoDia.Value.Day) de @(Model.Mes) del @(Model.PrimerDia.Value.Year)
+        </span>
 
-                                <div class="modal-recipe-card__thumb">
-                                    <img src="@Url.Content(receta.ImgRecetaRuta)" alt="@receta.Titulo" class="img-fluid h-100 border" />
-                                </div>
-                                <div class="modal-recipe-card__title">@receta.Titulo</div>
-                                <div class="modal-recipe-card__desc">@receta.Descripcion</div>
+        <a class="week-nav__btn recipe-card-link"
+           asp-controller="Calendario"
+           asp-action="PlanSemanal"
+           asp-route-inicioSemana="@lunesSiguiente.ToString("yyyy-MM-dd")">
+            <i class="bi bi-arrow-right-short"></i>
+        </a>
 
-                            </button>
-
-                        }
-                    </div>
-                </div>
-            </div>
-            @*             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
-            </div> *@
-        </div>
     </div>
 </div>
 
-
-<!-- Elección calendario -->
-<div class="week-nav mb-4">
-
-    <button class="week-nav__btn" type="button">
-        <i class="bi bi-arrow-left-short"></i>
-    </button>
-
-    <span class="week-nav__label">
-        Semana del @(Model.PrimerDia.Value.Day)–@(Model.UltimoDia.Value.Day) de @(Model.Mes) del @(Model.PrimerDia.Value.Year)
-    </span>
-
-    <button class="week-nav__btn" type="button">
-        <i class="bi bi-arrow-right-short"></i>
-    </button>
-
-</div>
-
-<!-- Calendario -->
+@* =========================================================
+   CALENDARIO SEMANAL
+   ========================================================= *@
 <div class="planner-grid" id="plannerGrid">
-
     @foreach (DiaSemana dia in Model.DiasDeLaSetmana)
     {
         <section class="day-column">
+
+            @* Cabecera del día *@
             <header class="day-column__header">@dia.DescripcionDiaSemana</header>
+
             <div class="day-column__body">
 
                 @foreach (TipoComida tipo in Model.TipoComidas)
                 {
-                    <div class="meal-slot" data-day="@dia.IdDiaSemana" data-meal="@tipo.IdTipoComida">
-                        <button class="meal-chip" type="button">@tipo.DescripcionTipoComida</button>
+                    @* =========================================================
+                       Día + TipoComida
+                       ========================================================= *@
+                    var entradasSlot = Model.EntradasPlanSemanaActual?
+                    .Where(e =>
+                    e.FkdiaSemana == dia.IdDiaSemana &&
+                    e.FktipoComida == tipo.IdTipoComida &&
+                    e.Fkreceta != null)
+                    .ToList() ?? new List<EntradaPlane>();
 
+                    var modalId = $"gridSystemModal_{dia.IdDiaSemana}_{tipo.IdTipoComida}";
 
-                        @* 
-                            Pasar info al modal
-                        data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@fat" *@
-                        <button type="button" class="meal-add" data-bs-toggle="modal" data-bs-target="#gridSystemModal" data-bs-diatipo="@dia.DescripcionDiaSemana"
+                    <div class="meal-slot row" style="padding:0 10px;" data-day="@dia.IdDiaSemana" data-meal="@tipo.IdTipoComida">
+
+                        @* Botónes abre modal *@
+                        <button class="meal-chip" style="text-align:center;" data-bs-toggle="modal" data-bs-target="#@modalId" data-bs-diatipo="@dia.DescripcionDiaSemana"
+                                id="@dia.DescripcionDiaSemana - @tipo.DescripcionTipoComida"
+                                aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana" type="button">
+                            @tipo.DescripcionTipoComida
+                        </button>
+
+                        <button type="button" class="meal-add" data-bs-toggle="modal" data-bs-target="#@modalId" data-bs-diatipo="@dia.DescripcionDiaSemana"
                                 id="@dia.DescripcionDiaSemana - @tipo.DescripcionTipoComida"
                                 aria-label="Añadir receta a @tipo.DescripcionTipoComida @dia.DescripcionDiaSemana">
                             <i class="bi bi-plus"></i>
                         </button>
 
-                    </div>
-                    // aqui se ponen las cartas de receta
-                    @* @if(Model.EntradasPlanSemanaActual) *@
-                }
+                        @* =========================================
+                           RECETAS YA ASIGNADAS AL SLOT
+                           ========================================= *@
+                        @foreach (var entrada in entradasSlot)
+                        {
+                            <div style="position:relative;">
+                                <a class="recipe-card-link"
+                                   asp-area=""
+                                   asp-controller="Receta"
+                                   asp-action="DetallesReceta"
+                                   asp-route-id="@entrada.FkrecetaNavigation.IdReceta">
 
+                                    <div class="recipe-card">
+
+                                        <div class="recipe-thumb">
+                                            <img src="@Url.Content(entrada.FkrecetaNavigation.ImgRecetaRuta)" alt="ImgReceta" />
+                                        </div>
+
+                                        <div class="recipe-body">
+                                            <h2 class="recipe-title mb-1">@entrada.FkrecetaNavigation.Titulo</h2>
+                                        </div>
+
+                                    </div>
+                                </a>
+
+                                @* X para eliminar ESTA receta *@
+                                <form method="post"
+                                      asp-controller="Calendario"
+                                      asp-action="QuitarRecetaDeEntrada"
+                                      class="remove-receta-form">
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden" name="idEntradaPlan" value="@entrada.IdEntradaPlan" />
+
+                                    <button type="submit" class="remove-receta-btn" aria-label="Quitar receta del calendario">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </form>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    @* =========================================
+                       MODAL DE BIBLIOTECA
+                       ========================================= *@
+                    <div class="modal fade" id="@modalId" aria-labelledby="gridModalLabel" style="display: none;" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+                                    <h5 class="modal-title">
+                                        Agregar receta a @tipo.DescripcionTipoComida - @dia.DescripcionDiaSemana
+                                    </h5>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+                                <div class="calendar-modal-body">
+                                    <div class="row g-3">
+                                        @foreach (Receta receta in Model.bibliotecaRecetas)
+                                        {
+                                            <div class="col-md-6 col-sm-12">
+
+                                                <form method="post"
+													  asp-controller="Calendario"
+													  asp-action="AsignarRecetaASlot">
+                                                      @Html.AntiForgeryToken()
+
+                                                    @* Identificadores del slot + receta *@
+                                                    <input type="hidden" name="idPlanSemanal" value="@Model.PlanSemanalActual.IdPlanSemanal" />
+                                                    <input type="hidden" name="idDiaSemana" value="@dia.IdDiaSemana" />
+                                                    <input type="hidden" name="idTipoComida" value="@tipo.IdTipoComida" />
+                                                    <input type="hidden" name="idReceta" value="@receta.IdReceta" />
+
+                                                    @* Tarjeta clicable *@
+                                                    <button type="submit" class="recipe-card-link" style="border:0;background:transparent;padding:0;width:100%;">
+                                                        <div class="recipe-card">
+
+                                                            <div class="recipe-thumb">
+                                                                <img src="@Url.Content(receta.ImgRecetaRuta)"
+                                                                     alt="Imagen receta" />
+                                                            </div>
+
+                                                            <div class="recipe-body">
+                                                                <h2 class="recipe-title mb-1">@receta.Titulo</h2>
+
+                                                                <p class="mb-4 recipe-desc mb-2">
+                                                                    @receta.Descripcion
+                                                                </p>
+
+                                                                <div class="d-flex justify-content-between recipe-meta mb-1">
+                                                                    <span><i class="bi bi-clock"></i> @receta.TiempoPreparacionMin min</span>
+                                                                    <span><i class="bi bi-people"></i> @receta.Comensales pers</span>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </button>
+                                                </form>
+
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    }
             </div>
         </section>
     }
-
-
 </div>
-
-@* <script src="~/js/Calendario.js" asp-append-version="true"></script> *@
