@@ -1,6 +1,7 @@
 ﻿using DietNET.DAL;
 using DietNET.Models;
 using DietNET.Models.ViewModels;
+using DietNET.Tools;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
@@ -39,8 +40,8 @@ namespace DietNET.Controllers
             if (!ModelState.IsValid)
                 return View("CrearReceta", model);
             
-            // img guardar en wwwroot y poner ruta en receta (docu en drive)
-            string imgPath = UploadImage(model.ImagenReceta).Result;
+            // img guardar en wwwroot y poner ruta en receta
+            string imgPath = FilesHelper.UploadImage(model.ImagenReceta, ImageFolder.Receta).Result;
 
             if (imgPath.IsNullOrEmpty())
             {
@@ -125,44 +126,7 @@ namespace DietNET.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        [HttpPost]
-        public async Task<string> UploadImage(IFormFile imagen)
-        {
-            if (imagen != null && imagen.Length > 0)
-            {
-                // Carpeta donde se guardarán las imágenes
-                var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/recursos/uploads");
-
-                // Crear carpeta si no existe
-                if (!Directory.Exists(rutaCarpeta))
-                {
-                    Directory.CreateDirectory(rutaCarpeta);
-                }
-
-                // Nombre único para evitar colisiones
-                var nombreArchivo = Path.GetFileName(imagen.FileName);
-                var rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
-
-                // Guardar archivo
-                using (var stream = new FileStream(rutaCompleta, FileMode.Create))
-                {
-                    await imagen.CopyToAsync(stream);
-                }
-
-                return "~/recursos/uploads/" + nombreArchivo;
-
-            }
-            else
-            {
-                return "";
-            }
-
-        }
-    
-
-
-
-        [HttpGet]
+    [HttpGet]
     public ActionResult DetallesReceta(int id)
         {
             var recetaDAL = new RecetaDAL(_context);
