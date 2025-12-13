@@ -20,7 +20,6 @@
 
 .logo-container {
     text-align: center;
-    margin-bottom: 16px;
 }
 
 .logo {
@@ -61,4 +60,5 @@
 .btniniciar-sesion:hover {
     background-color: #23272b;
     border-color: #23272b;
+    color: white;
 }

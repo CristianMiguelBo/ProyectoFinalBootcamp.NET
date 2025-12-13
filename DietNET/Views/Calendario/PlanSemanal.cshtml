@@ -45,6 +45,7 @@
             <a class="week-nav__btn recipe-card-link"
                asp-controller="Calendario"
                asp-action="PlanSemanal"
+               aria-label="Flecha izquierda"
                asp-route-inicioSemana="@lunesAnterior.ToString("yyyy-MM-dd")">
                 <i class="bi bi-arrow-left-short"></i>
             </a>
@@ -62,6 +63,7 @@
         <a class="week-nav__btn recipe-card-link"
            asp-controller="Calendario"
            asp-action="PlanSemanal"
+           aria-label="Flecha derecha"
            asp-route-inicioSemana="@lunesSiguiente.ToString("yyyy-MM-dd")">
             <i class="bi bi-arrow-right-short"></i>
         </a>
