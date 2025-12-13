@@ -11,6 +11,14 @@ namespace DietNET.DAL
         {
             _context = context;
         }
+
+        public void CreateRecetaTipoComida(RecetaTipoComida recetaTipoComida)
+        {
+            // todo - Test CreateRecetasIngredientes
+            _context.RecetaTipoComidas.Add(recetaTipoComida);
+            _context.SaveChanges();
+        }
+
         public bool DeleteRecetaTipoComidasByRecetaId(int recetaid)
         {
             // todo - Test DeletePasosReceta

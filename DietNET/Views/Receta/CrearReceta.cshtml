@@ -10,16 +10,17 @@
 
     <!-- BOTÓN VOLVER -->
     <div class="mb-3">
-        <a asp-controller="Perfil" asp-action="Cuenta" class="text-dark d-inline-flex align-items-center">
+        <a asp-controller="Home" asp-action="Inicio" class="text-dark d-inline-flex align-items-center">
             <i class="bi bi-arrow-left me-1"></i>
             <span>Volver</span>
         </a>
     </div>
 
     <h2 class="mb-4">Crear nueva receta</h2>
+    <h6 class="mb-4 text-warning">*Todos los campos son obligatorios*</h6>
 
     <!-- FORMULARIO -->
-    <form method="post" asp-controller="Receta" asp-action="Crear" enctype="multipart/form-data">
+    <form method="post" asp-controller="Receta" asp-action="CrearReceta" enctype="multipart/form-data">
 
         <div class="row g-4">
 
@@ -125,7 +126,7 @@
                                step="5"
                                value="20"
                                id="tiempoPreparacion"
-                               name="TiempoPreparacionMin" @* asp-for="TiempoPreparacionMin" *@
+                               name="TiempoPreparacionMin"
                                aria-describedby="tiempoHelp tiempoValor" />
                         <span id="tiempoValor" class="badge bg-light text-dark border">
                             20 min

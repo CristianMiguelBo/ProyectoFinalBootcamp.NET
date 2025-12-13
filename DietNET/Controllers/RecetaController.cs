@@ -34,13 +34,11 @@ namespace DietNET.Controllers
         }
 
         [HttpPost]
-        public IActionResult Crear(CrearRecetaViewModel model)
+        public IActionResult CrearReceta(CrearRecetaViewModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View("CrearReceta", model);
-
-            }
+            
             // img guardar en wwwroot y poner ruta en receta (docu en drive)
             string imgPath = UploadImage(model.ImagenReceta).Result;
 
@@ -49,6 +47,7 @@ namespace DietNET.Controllers
                 ModelState.AddModelError("ImagenReceta", "Error al subir la imagen.");
                 return View("CrearReceta", model);
             }
+
             // comprobar si existe receta con mismo titulo para el mismo usuario
             RecetaDAL recetaDAL = new RecetaDAL(_context);
             Receta recetaExistente = recetaDAL.GetRecetaByIdUsuarioTitulo(
@@ -56,11 +55,9 @@ namespace DietNET.Controllers
                 model.Titulo );
 
             if (recetaExistente != null)
-            {
                 return View("CrearReceta", model);
-            }
+            
             // crear receta
-
             Receta newReceta = new Receta
             {
                 FkidUsuario = HttpContext.Session.GetInt32("IDUsuario").Value,
@@ -79,11 +76,51 @@ namespace DietNET.Controllers
                 newReceta.FkidUsuario,
                 newReceta.Titulo);
 
-            var test = recetaCreada.IdReceta;
-
             // crear pasoReceta
+            PasosRecetaDAL pasosRecetaDAL = new PasosRecetaDAL(_context);
+            
+            if (model.Pasos == null)
+                return View("CrearReceta", model);
+
+            for (int i = 0; i < model.Pasos.Count(); i++)
+            {
+                pasosRecetaDAL.CreatePasosReceta(new PasoReceta
+                {
+                    FkidReceta = recetaCreada.IdReceta,
+                    DescripcionPaso = model.Pasos[i],
+                    Paso = i + 1
+                });
+            }
 
             // crear RecetaIngrediente
+            RecetasIngredientesDAL recetasIngredientesDAL = new RecetasIngredientesDAL(_context);
+            if (model.Ingredietes == null || model.Unidades == null || model.Cantidades == null)
+                return View("CrearReceta", model);
+
+            for (int i = 0; i < model.Ingredietes.Count(); i++)
+            {
+                recetasIngredientesDAL.CreateRecetasIngredientes(new RecetaIngrediente
+                {
+                    FkidReceta = recetaCreada.IdReceta,
+                    FkidIngrediente = model.Ingredietes[i],
+                    Cantidad = model.Cantidades[i],
+                    FkidUnidad = model.Unidades[i]
+                });
+            }
+
+            // Crear RecetaTipocomida
+            RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
+            if (model.TiposComida == null)
+                return View("CrearReceta", model);
+
+            for (int i = 0; i < model.TiposComida.Count(); i++)
+            {
+                recetaTipoComidasDAL.CreateRecetaTipoComida(new RecetaTipoComida
+                {
+                    FkidReceta = recetaCreada.IdReceta,
+                    FkidTipoComida = model.TiposComida[i]
+                });
+            }
 
             return RedirectToAction("Index", "Home");
         }
