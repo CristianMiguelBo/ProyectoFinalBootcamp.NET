@@ -182,17 +182,21 @@ namespace DietNET.Controllers
         [HttpGet]
     public IActionResult EliminarReceta(int IdReceta)
     {    
-         RecetaDAL recetaDAL = new RecetaDAL(_context);
-         PasosRecetaDAL pasosRecetaDAL = new PasosRecetaDAL(_context);
-         RecetasIngredientesDAL recetasIngredientesDAL = new RecetasIngredientesDAL(_context);
-         RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
-         FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
+        RecetaDAL recetaDAL = new RecetaDAL(_context);
+        PasosRecetaDAL pasosRecetaDAL = new PasosRecetaDAL(_context);
+        RecetasIngredientesDAL recetasIngredientesDAL = new RecetasIngredientesDAL(_context);
+        RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
+        FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
 
-        bool esBorradaPasoReceta = pasosRecetaDAL.DeletePasosRecetaByRecetaId(IdReceta);
-        bool esBorradaRecetaIngrediente = recetasIngredientesDAL.DeleteRecetaIngredienteByRecetaId(IdReceta);
-        bool esBorradaRecetaTipoComida = recetaTipoComidasDAL.DeleteRecetaTipoComidasByRecetaId(IdReceta);
-        bool esBorradaRecetaFav = favoritoDAL.EliminarFavoritoByIdReceta(IdReceta);
-        bool esBorradaReceta = recetaDAL.DeleteRecetaById(IdReceta);
+        pasosRecetaDAL.DeletePasosRecetaByRecetaId(IdReceta);
+        recetasIngredientesDAL.DeleteRecetaIngredienteByRecetaId(IdReceta);
+        recetaTipoComidasDAL.DeleteRecetaTipoComidasByRecetaId(IdReceta);
+        favoritoDAL.EliminarFavoritoByIdReceta(IdReceta);
+
+        string imgRecetaRuta = recetaDAL.GetRecetaById(IdReceta).ImgRecetaRuta;
+        FilesHelper.DeleteImage(imgRecetaRuta, ImageFolder.Receta);
+
+        recetaDAL.DeleteRecetaById(IdReceta);
 
         return RedirectToAction("Cuenta", "Perfil");
     }
