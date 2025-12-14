@@ -106,11 +106,6 @@ const ingredientSuggestions = document.getElementById("ingredientSuggestions");
 const clearIngredientSearch = document.getElementById("clearIngredientSearch");
 const ingredientsListBody = document.getElementById("ingredientsList");
 
-// availableIngredients y availableUnits vienen inyectadas desde la vista
-// Estructura esperada:
-// availableIngredients = [{ Id:..., Nombre:...}, ...]
-// availableUnits = [{ Id:..., Nombre:...}, ...]
-
 let selectedIngredients = [];
 
 // Inicializar selectedIngredients desde recetaIngredientes (servida por la vista)
