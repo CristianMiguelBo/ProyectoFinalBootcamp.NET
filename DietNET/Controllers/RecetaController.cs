@@ -167,8 +167,11 @@ namespace DietNET.Controllers
             RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
             view.TiposComidaReceta = recetaTipoComidasDAL.GetRecetaTipoComidasByRecetaId(id);
 
+            PasosRecetaDAL pasosRecetaDAL = new PasosRecetaDAL(_context);
+            view.PasosReceta = pasosRecetaDAL.GetPasosRecetaByIdReceta(id);
 
-
+            RecetasIngredientesDAL recetasIngredientesDAL = new RecetasIngredientesDAL(_context);
+            view.RecetasIngrediente = recetasIngredientesDAL.GetRecetaIngredientesByRecetaId(id);
 
             return View(view);
         }

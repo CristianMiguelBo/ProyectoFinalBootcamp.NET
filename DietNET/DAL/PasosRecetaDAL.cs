@@ -30,6 +30,24 @@ namespace DietNET.DAL
             return pasosReceta;
         }
 
+        public List<PasoReceta> GetPasosRecetaByIdReceta(int idReceta)
+        {
+            // todo - Test 
+            List<PasoReceta> pasosReceta = _context.PasoRecetas
+                .Where(ps =>
+                    ps.FkidReceta == idReceta)
+                .Select(ps => new PasoReceta
+                {
+                    IdPasosReceta = ps.IdPasosReceta,
+                    FkidReceta = ps.FkidReceta,
+                    Paso = ps.Paso,
+                    DescripcionPaso = ps.DescripcionPaso
+                })
+                .ToList();
+
+            return pasosReceta;
+        }
+
         public void CreatePasosReceta(PasoReceta paso, bool save = true)
         {
             _context.PasoRecetas.Add(paso);

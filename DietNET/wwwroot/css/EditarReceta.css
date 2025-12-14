@@ -26,6 +26,11 @@
     width: 50%;
 }
 
-    .form-group .img img{
-        width: 100%;
-    }
+.form-group .img img{
+    width: 100%;
+}
+
+.list-group-item div.ms-2 {
+    overflow: hidden;
+    word-wrap: break-word;
+}

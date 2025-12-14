@@ -221,5 +221,6 @@
 <script>
     const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
     const availableUnits = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaUnidades));
+    const pasosReceta = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PasosReceta));
 </script>
 <script src="~/js/EditarReceta.js" asp-append-version="true"></script>

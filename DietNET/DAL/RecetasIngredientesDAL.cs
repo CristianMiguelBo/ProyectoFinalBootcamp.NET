@@ -47,5 +47,22 @@ namespace DietNET.DAL
 
             return false;
         }
+
+        public List<RecetaIngrediente> GetRecetaIngredientesByRecetaId(int recetaId)
+        {
+            var recetaIngredientes = _context.RecetaIngredientes
+                .Where(ri => ri.FkidReceta == recetaId)
+                .Select(ri => new RecetaIngrediente
+                {
+                    IdRecetasIngredientes = ri.IdRecetasIngredientes,
+                    FkidReceta = ri.FkidReceta,
+                    FkidIngrediente = ri.FkidIngrediente,
+                    Cantidad = ri.Cantidad,
+                    FkidUnidad = ri.FkidUnidad
+                })
+                .ToList();
+
+            return recetaIngredientes;
+        }
     }
 }

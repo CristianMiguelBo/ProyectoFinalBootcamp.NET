@@ -27,6 +27,9 @@ namespace DietNET.Models.ViewModels
         public List<Ingrediente> ListaIngredientes = new List<Ingrediente>();
 
         //[Required(ErrorMessage = "Elige al menos un Ingrediente")]
+
+        public List<RecetaIngrediente> RecetasIngrediente = new List<RecetaIngrediente>();
+
         public List<int>? Ingredietes { get; set; }
 
         //get
@@ -39,6 +42,8 @@ namespace DietNET.Models.ViewModels
         public List<decimal>? Cantidades { get; set; }
 
         //[Required(ErrorMessage = "Crea al menos un paso")]
+        
+        public List<PasoReceta> PasosReceta = new List<PasoReceta>();
         public List<string>? Pasos { get; set; }
 
         [Required(ErrorMessage = "La imagen es obligatoria")]
