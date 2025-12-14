@@ -218,9 +218,29 @@
     </form>
 </div>
 
-<script>
+@* <script>
     const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
     const availableUnits = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaUnidades));
     const pasosReceta = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PasosReceta));
+    const recetaIngredientes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.RecetasIngrediente));
+</script> *@
+<script>
+    const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.ListaIngredientes.Select(i => new { Id = i.IdIngredientes, Nombre = i.NombreIngredientes })
+    ));
+    const availableUnits = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.ListaUnidades.Select(u => new { Id = u.IdUnidad, Nombre = u.DescripcionUnidad })
+    ));
+    const pasosReceta = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.PasosReceta.Select(p => new { Id = p.IdPasosReceta, Texto = p.DescripcionPaso, Paso = p.Paso })
+    ));
+    const recetaIngredientes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.RecetasIngrediente.Select(ri => new {
+            Id = ri.IdRecetasIngredientes,
+            IngredienteId = ri.FkidIngrediente,
+            UnidadId = ri.FkidUnidad,
+            Cantidad = ri.Cantidad
+        })
+    ));
 </script>
 <script src="~/js/EditarReceta.js" asp-append-version="true"></script>

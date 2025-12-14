@@ -26,8 +26,9 @@
     width: 50%;
 }
 
-.form-group .img img{
-    width: 100%;
+.form-group .img img {
+    max-width: 100%;
+    max-height: 200px;
 }
 
 .list-group-item div.ms-2 {
