@@ -140,5 +140,57 @@ namespace DietNET.Controllers
         {
             public int idReceta { get; set; }
         }
+
+        [HttpGet]
+        public IActionResult EditarReceta(int id)
+        {
+            //Datos para el funcionamiento del js
+            TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+            IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+            UnidadDAL unidadDAL = new UnidadDAL(_context);
+            EditarRecetaViewModel view = new EditarRecetaViewModel();
+            
+            view.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
+            view.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+            view.ListaUnidades = unidadDAL.GetAllUnidad();
+
+            // recuperar datos de la receta a editar
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            Receta receta = recetaDAL.GetRecetaByIdSmall(id);
+
+            view.Titulo = receta.Titulo;
+            view.Descripcion = receta.Descripcion;
+            view.Comensales = receta.Comensales;
+            view.TiempoPreparacionMin = receta.TiempoPreparacionMin;
+            view.ImgRecetaRuta = receta.ImgRecetaRuta;
+            
+            RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
+            view.TiposComidaReceta = recetaTipoComidasDAL.GetRecetaTipoComidasByRecetaId(id);
+
+
+
+
+            return View(view);
+        }
+
+        [HttpPost]
+        public IActionResult EditarReceta(EditarRecetaViewModel model)
+        {
+            //Datos para el funcionamiento del js
+
+            TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+            IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+            UnidadDAL unidadDAL = new UnidadDAL(_context);
+
+            model.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
+            model.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+            model.ListaUnidades = unidadDAL.GetAllUnidad();
+
+            // recuperar datos de la receta a editar
+
+
+
+            return View(model);
+        }
     }
 }

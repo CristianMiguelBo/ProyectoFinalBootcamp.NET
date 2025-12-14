@@ -41,7 +41,6 @@ namespace DietNET.Controllers
         [HttpPost]
         public IActionResult EliminarReceta(int IdReceta)
         {
-            
             return RedirectToAction("EliminarReceta","Receta", new { IdReceta });
         }
 
