@@ -7,15 +7,6 @@
 <link rel="stylesheet" href="~/css/CrearReceta.css" asp-append-version="true" />
 
 <div class="container py-4">
-
-    <!-- BOTÓN VOLVER -->
-    <div class="mb-3">
-        <a asp-controller="Home" asp-action="Inicio" class="text-dark d-inline-flex align-items-center">
-            <i class="bi bi-arrow-left me-1"></i>
-            <span>Volver</span>
-        </a>
-    </div>
-
     <h2 class="mb-4">Crear nueva receta</h2>
     <h6 class="mb-4 text-warning">*Todos los campos son obligatorios*</h6>
 
@@ -27,7 +18,7 @@
             <!-- Nombre -->
             <div class="col-12">
                 <label asp-for="Titulo" class="form-label">Nombre de la receta</label>
-                <input asp-for="Titulo" type="text" name="Titulo" class="form-control">
+                <input asp-for="Titulo" type="text" name="Titulo" class="form-control shadow-none">
                 <span asp-validation-for="Titulo" class="text-danger"></span>
 
             </div>
@@ -35,7 +26,7 @@
             <!-- Descripción -->
             <div class="col-12">
                 <label asp-for="Descripcion" class="form-label">Descripción</label>
-                <textarea asp-for="Descripcion" name="Descripcion" class="form-control" rows="3"></textarea>
+                <textarea asp-for="Descripcion" name="Descripcion" class="form-control shadow-none" rows="3"></textarea>
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
 
@@ -49,10 +40,10 @@
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
                         <input type="text"
                                id="ingredientSearch"
-                               class="form-control"
+                               class="form-control shadow-none"
                                placeholder="Buscar ingrediente..."
                                autocomplete="off">
-                        <button type="button" id="clearIngredientSearch" class="btn btn-outline-secondary">
+                        <button type="button" id="clearIngredientSearch" class="btn btn-outline-secondary shadow-none">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>
@@ -84,7 +75,7 @@
             <!-- Para cuántas personas -->
             <div class="col-12 col-md-6">
                 <label asp-for="Comensales" class="form-label">Personas</label>
-                <select asp-for="Comensales" name="Comensales" class="form-select" @* required *@>
+				<select asp-for="Comensales" name="Comensales" class="form-select shadow-none" @* required *@>
                     <option value="">Selecciona...</option>
                     <option value="1">1 persona</option>
                     <option value="2">2 personas</option>
@@ -102,7 +93,7 @@
                         {
                             <div class="col">
                                 <div class="form-check">
-                                    <input class="form-check-input"
+                                    <input class="form-check-input shadow-none"
                                            type="checkbox"
                                            name="TiposComida"
                                            value="@tipo.IdTipoComida" />
@@ -118,7 +109,7 @@
                     <label for="tiempoPreparacion" class="form-label">
                         Tiempo de preparación (minutos)
                     </label>
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2 shadow-none">
                         <input type="range"
                                class="form-range"
                                min="0"
@@ -147,7 +138,7 @@
                             Escribe el paso <span id="currentStepNumber">1</span>
                         </label>
                         <textarea id="stepText"
-                                  class="form-control"
+                                  class="form-control shadow-none"
                                   rows="3"
                                   aria-describedby="stepHelp"></textarea>
                         <div id="stepHelp" class="form-text">
@@ -156,10 +147,10 @@
                     </div>
 
                     <div class="mb-3 d-flex flex-wrap gap-2">
-                        <button type="button" id="btnAddStep" class="btn btn-dark btn-sm">
+                        <button type="button" id="btnAddStep" class="btn br-18 btn-dark btn-sm shadow-none">
                             Añadir paso
                         </button>
-                        <button type="button" id="btnClearStep" class="btn btn-outline-secondary btn-sm">
+                        <button type="button" id="btnClearStep" class="btn br-18 btn-outline-secondary btn-sm shadow-none">
                             Limpiar texto
                         </button>
                     </div>
@@ -177,18 +168,16 @@
 
                 <div class="form-group">
                     <label asp-for="ImagenReceta" class="form-label">Imagen</label>
-                    <input asp-for="ImagenReceta" type="file" class="form-control" />
+                    <input asp-for="ImagenReceta" type="file" class="form-control br-18 shadow-none" />
                     <span asp-validation-for="ImagenReceta" class="text-danger"></span>
                 </div>
 
-
-
                 <!-- BOTONES FORM -->
                 <div class="mt-4 d-flex flex-wrap gap-2">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn br-18 btn-primary shadow-none">
                         Guardar receta
                     </button>
-                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                    <a asp-controller="Home" asp-action="Index" class="btn br-18 btn-outline-secondary shadow-none">
                         Cancelar
                     </a>
                 </div>
