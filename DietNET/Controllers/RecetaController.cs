@@ -1,6 +1,7 @@
 ﻿using DietNET.DAL;
 using DietNET.Models;
 using DietNET.Models.ViewModels;
+using DietNET.Services;
 using DietNET.Tools;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
@@ -49,7 +50,7 @@ namespace DietNET.Controllers
                 return View("CrearReceta", model);
 
             int usuarioId = HttpContext.Session.GetInt32("IDUsuario") ?? 0;
-            var recetaService = new DietNET.Services.RecetaService(_context);
+            RecetaService recetaService = new RecetaService(_context);
             var (success, error) = await recetaService.CrearRecetaTransactionalAsync(model, usuarioId);
 
             if (!success)
@@ -139,6 +140,77 @@ namespace DietNET.Controllers
         public class FavoritaRequest
         {
             public int idReceta { get; set; }
+        }
+
+        [HttpGet]
+        public IActionResult EditarReceta(int id)
+        {
+            //Datos para el funcionamiento del js
+            TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+            IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+            UnidadDAL unidadDAL = new UnidadDAL(_context);
+            EditarRecetaViewModel view = new EditarRecetaViewModel();
+            
+            view.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
+            view.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+            view.ListaUnidades = unidadDAL.GetAllUnidad();
+
+            // recuperar datos de la receta a editar
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            Receta receta = recetaDAL.GetRecetaByIdSmall(id);
+
+            view.IdReceta = receta.IdReceta;
+            view.Titulo = receta.Titulo;
+            view.Descripcion = receta.Descripcion;
+            view.Comensales = receta.Comensales;
+            view.TiempoPreparacionMin = receta.TiempoPreparacionMin;
+            view.ImgRecetaRuta = receta.ImgRecetaRuta;
+            
+            RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
+            view.TiposComidaReceta = recetaTipoComidasDAL.GetRecetaTipoComidasByRecetaId(id);
+
+            PasosRecetaDAL pasosRecetaDAL = new PasosRecetaDAL(_context);
+            view.PasosReceta = pasosRecetaDAL.GetPasosRecetaByIdReceta(id);
+
+            RecetasIngredientesDAL recetasIngredientesDAL = new RecetasIngredientesDAL(_context);
+            view.RecetasIngrediente = recetasIngredientesDAL.GetRecetaIngredientesByRecetaId(id);
+
+            return View(view);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditarReceta(EditarRecetaViewModel model)
+        {
+            //Datos para el funcionamiento del js
+            TipoComidaDAL tipoComidaDAL = new TipoComidaDAL(_context);
+            IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+            UnidadDAL unidadDAL = new UnidadDAL(_context);
+            model.CheckTiposComida = tipoComidaDAL.GetAllTipoComida();
+            model.ListaIngredientes = ingredienteDAL.GetAllIngredientesIdDesc();
+            model.ListaUnidades = unidadDAL.GetAllUnidad();
+
+            if (model.ImagenReceta == null)
+            {
+                ModelState.Remove(nameof(model.ImagenReceta));
+            }
+
+            // recuperar datos de la receta a editar
+            if (!ModelState.IsValid)
+                return View(model);
+
+            int usuarioId = HttpContext.Session.GetInt32("IDUsuario") ?? 0;
+            RecetaService recetaService = new RecetaService(_context);
+
+            var (success, error) = await recetaService.EditarRecetaTransactionalAsync(model, usuarioId);
+
+            if (!success)
+            {
+                ModelState.AddModelError("", error ?? "Error al editar la receta.");
+                return View(model);
+            }
+
+            // Redirigir donde proceda (ej. página de perfil)
+            return RedirectToAction("Cuenta", "Perfil");
         }
     }
 }

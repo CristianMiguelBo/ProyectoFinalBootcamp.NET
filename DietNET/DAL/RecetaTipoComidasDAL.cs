@@ -26,6 +26,15 @@ namespace DietNET.DAL
 
         public Task SaveChangesAsync() => _context.SaveChangesAsync();
 
+        public List<RecetaTipoComida> GetRecetaTipoComidasByRecetaId(int recetaid)
+        {
+            var recetaTipoComidas = _context.RecetaTipoComidas
+                .Where(ri =>
+                ri.FkidReceta
+                == recetaid)
+                .ToList();
+            return recetaTipoComidas;
+        }
 
         public bool DeleteRecetaTipoComidasByRecetaId(int recetaid)
         {

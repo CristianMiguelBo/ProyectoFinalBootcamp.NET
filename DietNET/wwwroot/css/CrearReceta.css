@@ -15,3 +15,8 @@
         box-shadow: none;
     }
 }
+
+.list-group-item div.ms-2 {
+    overflow: hidden;
+    word-wrap: break-word;
+}

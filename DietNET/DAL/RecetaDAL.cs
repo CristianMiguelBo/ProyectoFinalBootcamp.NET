@@ -32,7 +32,12 @@ namespace DietNET.DAL
 
             return recetas;
         }
-
+        public Receta GetRecetaByIdSmall(int idReceta)
+        {
+            var receta = _context.Recetas
+                .FirstOrDefault(r => r.IdReceta == idReceta);
+            return receta;
+        }
 
         public Receta GetRecetaById(int idReceta)
         {

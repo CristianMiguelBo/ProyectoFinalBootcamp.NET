@@ -108,6 +108,8 @@
             counter-increment: step;
             padding-left: 2.2rem;
             margin-bottom: 1rem;
+            overflow: hidden;
+            word-wrap: break-word;
         }
 
             .preparation-box ol li::before {
