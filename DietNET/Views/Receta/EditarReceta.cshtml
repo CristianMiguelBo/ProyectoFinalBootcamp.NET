@@ -219,12 +219,6 @@
     </form>
 </div>
 
-@* <script>
-    const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
-    const availableUnits = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaUnidades));
-    const pasosReceta = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PasosReceta));
-    const recetaIngredientes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.RecetasIngrediente));
-</script> *@
 <script>
     const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
         Model.ListaIngredientes.Select(i => new { Id = i.IdIngredientes, Nombre = i.NombreIngredientes })
