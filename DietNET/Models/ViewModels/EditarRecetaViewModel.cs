@@ -5,6 +5,7 @@ namespace DietNET.Models.ViewModels
     public class EditarRecetaViewModel
     {
         [Required(ErrorMessage = "El Titulo es obligatorio")]
+        public int IdReceta { get; set; }
         public string Titulo { get; set; }
 
         [Required(ErrorMessage = "La Descripción es obligatorio")]
@@ -46,8 +47,8 @@ namespace DietNET.Models.ViewModels
         public List<PasoReceta> PasosReceta = new List<PasoReceta>();
         public List<string>? Pasos { get; set; }
 
-        [Required(ErrorMessage = "La imagen es obligatoria")]
         public IFormFile ImagenReceta { get; set; }
-        public string ImgRecetaRuta { get; set; }
+
+        public string? ImgRecetaRuta { get; set; }
     }
 }
