@@ -138,14 +138,29 @@ namespace DietNET.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult GeneradorSemanal(int idPlanSemanal)
         {
+            PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+
+            PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(idPlanSemanal);
 
             // 1.Coger las entradas vacias de un PlanSemanal
-            //List<EntradaPlane> entradasVacias = 
+            List<EntradaPlane> entradasVacias = entradaPlanDAL.GetEntradasPlanSinRecetaByPlanSemanalID(idPlanSemanal);
 
             // 2.Rellenar con una receta que cumpla x condiciones:
             //      2.1. Que la receta no este ya en el mimso dia
             //      2.2. Que la receta no haya estado presente en el dia anterior
             //      (Si no hay recetas disponibles que cumplan esos requisitos dejar vacio)
+            foreach (EntradaPlane entrada in entradasVacias)
+            {
+                // Coger entradasdel mismo dia, del anterior y proximo
+                //List<Receta> recetasParaRellenar = entradaPlanDAL.GetRecetasUsadasActualAnteriorProximo(idPlanSemanal);
+
+                //vm.bibliotecaRecetas = new List<Receta>();
+                //List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(userID);
+                //List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(userID);
+                //vm.bibliotecaRecetas.AddRange(recetasUsuario);
+                //vm.bibliotecaRecetas.AddRange(recetasFavoritas);
+            }
 
             return View();
         }
