@@ -73,6 +73,51 @@ namespace DietNET.DAL
                 .ToList();
         }
 
+        public List<EntradaPlane> GetEntradasPlanByPlanSemanalID(int? planSemanalID)
+        {
+            List<EntradaPlane> entradasDelPlan = new List<EntradaPlane>();
+
+            try
+            {
+                entradasDelPlan = _context.EntradaPlanes
+                    .Include(e => e.FkplanSemanalNavigation)
+                    .Include(e => e.FkdiaSemanaNavigation)
+                    .Include(e => e.FktipoComidaNavigation)
+                    .Include(e => e.FkrecetaNavigation)
+                    .Include(e => e.FkingredienteNavigation)
+                    .Where(e => e.FkplanSemanalNavigation.IdPlanSemanal == planSemanalID)
+                    .ToList();
+
+                return entradasDelPlan;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"!!! -> GetEntradasPlanByPlanSemanalID exception:\n{ex.Message}");
+                return entradasDelPlan;
+            }
+
+        }
+
+        public List<EntradaPlane> GetEntradasPlanSinRecetaByPlanSemanalID(int? planSemanalID)
+        {
+            List<EntradaPlane> entradasVaciasDelPlan = new List<EntradaPlane>();
+
+            try
+            {
+                entradasVaciasDelPlan = GetEntradasPlanByPlanSemanalID(planSemanalID)
+                    .Where(e => e.FkrecetaNavigation == null)
+                    .ToList();
+
+                return entradasVaciasDelPlan;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"!!! -> GetEntradasPlanSinRecetaByPlanSemanalID exception:\n{ex.Message}");
+                return entradasVaciasDelPlan;
+            }
+
+        }
+
         public void CreateEntradaPlan(EntradaPlane entradaPlan)
         {
             // todo - Test CreateEntradaPlan
