@@ -24,7 +24,10 @@ namespace DietNET.Controllers
             PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
 
-            model.ListaRecetaIngredientes = entradaPlanDAL.GetEntradasPlanByIdPlanSemanalPDF(IdPlanSemanal);
+            List<RecetaIngrediente> listRecetaIngrediente = recetasIngredientesDAL.GetRecetaIngredienteByIdPlanSemanal(IdPlanSemanal);
+
+            model.ListaCompraIngredientes = CrearListaCompra(listRecetaIngrediente);
+
 
             model.FechaInicioSemana = planSemanalDAL.GetPlanSemanalById(IdPlanSemanal).InicioSemana.ToString();
             model.NombreUsuario = HttpContext.Session.GetString("NombreUsuario");
@@ -37,5 +40,34 @@ namespace DietNET.Controllers
             };
         }
 
+        public List<RecetaIngredienteCompra> CrearListaCompra(List<RecetaIngrediente> listRecetaIngrediente)
+        {
+            IngredienteDAL ingredienteDAL = new IngredienteDAL(_context);
+            UnidadDAL unidadDAL = new UnidadDAL(_context);
+
+            try
+            {
+                var listaCompra = listRecetaIngrediente
+                    .GroupBy(ri => new
+                    {
+                        ri.FkidUnidad,
+                        ri.FkidIngrediente
+                    })
+                    .Select(g => new RecetaIngredienteCompra
+                    {
+                        NombreIngredientes = ingredienteDAL.GetIngredienteById(g.Key.FkidIngrediente.Value).NombreIngredientes,
+                        Cantidad = g.Sum(ri => ri.Cantidad),
+                        DescripcionUnidad = unidadDAL.GetUnidadById(g.Key.FkidUnidad.Value).DescripcionUnidad
+                    })
+                    .ToList();
+                return listaCompra;
+            }
+            catch (Exception ex)
+            {
+                // Manejar la excepción según sea necesario (por ejemplo, registrar el error)
+                Console.WriteLine($"Error al crear la lista de compra: {ex.Message}");
+                return null;
+            }
+        }
     }
 }

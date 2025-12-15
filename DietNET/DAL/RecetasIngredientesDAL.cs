@@ -64,5 +64,23 @@ namespace DietNET.DAL
 
             return recetaIngredientes;
         }
+
+        public List<RecetaIngrediente> GetRecetaIngredienteByIdPlanSemanal(int IdPlanSemanal)
+        {
+            return _context.EntradaPlanes
+            .Where(e => e.FkplanSemanal == IdPlanSemanal)
+            .Include(e => e.FkrecetaNavigation)
+                .ThenInclude(r => r.RecetaIngredientes)
+                    .ThenInclude(ri => ri.FkidUnidadNavigation)
+            .Include(e => e.FkingredienteNavigation)
+            .SelectMany(e => e.FkrecetaNavigation.RecetaIngredientes.Select(
+                ri => new RecetaIngrediente
+                {
+                    FkidIngrediente = ri.FkidIngrediente,
+                    Cantidad = ri.Cantidad,
+                    FkidUnidad = ri.FkidUnidad
+                }))
+            .ToList();
+        }
     }
 }

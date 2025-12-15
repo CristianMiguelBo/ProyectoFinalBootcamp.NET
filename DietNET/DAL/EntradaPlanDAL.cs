@@ -30,26 +30,6 @@ namespace DietNET.DAL
                 .ToList();
         }
 
-        public List<RecetaIngredienteCompra> GetEntradasPlanByIdPlanSemanalPDF(int IdPlanSemanal)
-        {
-            return _context.EntradaPlanes
-            .Where(e => e.FkplanSemanal == IdPlanSemanal)
-            .Include(e => e.FkrecetaNavigation)
-                .ThenInclude(r => r.RecetaIngredientes)
-                    .ThenInclude(ri => ri.FkidUnidadNavigation)
-            .Include(e => e.FkingredienteNavigation)
-            .SelectMany(e => e.FkrecetaNavigation.RecetaIngredientes.Select(
-                ri => new RecetaIngredienteCompra
-            {
-                NombreIngredientes = ri.FkidIngredienteNavigation.NombreIngredientes,
-                Cantidad = ri.Cantidad,
-                DescripcionUnidad = ri.FkidUnidadNavigation.DescripcionUnidad
-            }))
-            .ToList();
-        }
-
-
-
         public EntradaPlane GetEntradaPlanById(int idEntradaPlan)
         {
             // todo - Test GetEntradaPlanById

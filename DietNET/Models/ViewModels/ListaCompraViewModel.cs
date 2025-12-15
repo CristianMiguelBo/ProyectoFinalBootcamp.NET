@@ -2,7 +2,7 @@
 {
     public class ListaCompraViewModel
     {
-        public List<RecetaIngredienteCompra> ListaRecetaIngredientes = new List<RecetaIngredienteCompra>();
+        public List<RecetaIngredienteCompra> ListaCompraIngredientes = new List<RecetaIngredienteCompra>();
 
         public string NombreUsuario { get; set; }
 

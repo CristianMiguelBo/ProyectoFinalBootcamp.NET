@@ -7,10 +7,55 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Compra @Model.FechaInicioSemana</title>
+    <title>Lista de la compra @Model.FechaInicioSemana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 20px;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.1em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+
 </head>
 <body>
-    <h1>Compra: @Model.FechaInicioSemana</h1>
+    <h1>Lista de la compra para la semana de @Model.FechaInicioSemana</h1>
     <p>Usuario: @Model.NombreUsuario</p>
 
     <table border="1" cellpadding="5" cellspacing="0">
@@ -22,7 +67,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var row in Model.ListaRecetaIngredientes)
+            @foreach (var row in Model.ListaCompraIngredientes)
             {
                 <tr>
                     <td>@row.NombreIngredientes</td>
