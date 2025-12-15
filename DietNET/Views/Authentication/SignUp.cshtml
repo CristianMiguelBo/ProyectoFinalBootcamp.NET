@@ -25,24 +25,24 @@
 		<form asp-action="SignUp" method="post" asp-antiforgery="true">
 			<div class="mb-3">
 				<label asp-for="NombreUsuario" class="form-label">Nombre Completo</label>
-				<input asp-for="NombreUsuario" class="form-control" />
+				<input asp-for="NombreUsuario" class="form-control shadow-none" />
 				<span asp-validation-for="NombreUsuario" class="text-danger"></span>
 			</div>
 			<div class="mb-3">
 				<label asp-for="EmailUsuario" class="form-label">Correo electrónico</label>
-				<input asp-for="EmailUsuario" type="email" class="form-control" />
+				<input asp-for="EmailUsuario" type="email" class="form-control shadow-none" />
 				<span asp-validation-for="EmailUsuario" class="text-danger"></span>
 			</div>
 
 			<div class="mb-3">
 				<label asp-for="Password" class="form-label">Contrase&ntildea</label>
-				<input asp-for="Password" type="password" class="form-control" />
+				<input asp-for="Password" type="password" class="form-control shadow-none" />
 				<span asp-validation-for="Password" class="text-danger"></span>
 			</div>
 
 			<div class="mb-3">
 				<label asp-for="ConfirmPassword" class="form-label">Confirmar Contrase&ntildea</label>
-				<input asp-for="ConfirmPassword" type="password" class="form-control" />
+				<input asp-for="ConfirmPassword" type="password" class="form-control shadow-none" />
 				<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
 			</div>
 			@if (ViewData.ModelState["LoginError"]?.Errors.Count > 0)
@@ -51,7 +51,7 @@
 					@ViewData.ModelState["LoginError"].Errors[0].ErrorMessage
 				</div>
 			}
-			<button type="submit" class="btn btniniciar-sesion">Registrarte</button>
+			<button type="submit" class="btn btniniciar-sesion shadow-none">Registrarte</button>
 		</form>
 		<div class="registrarse mt-3">
 			<p>¿Ya tienes una cuenta? <a asp-controller="Authentication" asp-action="Login">Inicia sesion aqu&iacute;</a></p>

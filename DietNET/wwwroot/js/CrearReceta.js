@@ -33,11 +33,11 @@ function renderSteps() {
     <div class="ms-2 me-auto">
         <div class="fw-semibold">Paso ${index + 1}</div>
         <p class="mb-0 step-text">${step.texto}</p>
-         <input type="hidden" name="Pasos" value="${step.texto}">
+         <input type="hidden" class="shadow-none" name="Pasos" value="${step.texto}">
     </div>
     <div class="btn-group btn-group-sm" role="group" aria-label="Acciones para el paso ${index + 1}">
-        <button type="button" class="btn btn-outline-secondary btn-edit">Editar</button>
-        <button type="button" class="btn btn-outline-danger btn-delete">Eliminar</button>
+        <button type="button" class="btn btn-outline-secondary shadow-none btn-edit">Editar</button>
+        <button type="button" class="btn btn-outline-danger shadow-none btn-delete">Eliminar</button>
     </div>
     `;
 
@@ -206,11 +206,11 @@ function renderIngredientsTable() {
     <td>
         <div class="input-group input-group-sm">
             <input type="text"
-                class="form-control cantidad"
+                class="form-control shadow-none cantidad"
                 name="Cantidades"
                 value="${ing.cantidad}"
                 placeholder="Cantidad">
-                <select class="form-select"
+                <select class="form-select shadow-none"
                     name="Unidades">
                     <option value="" disabled ${ing.unidadId === null ? "selected" : ""}>Elige</option>
                     ${options}
@@ -218,7 +218,7 @@ function renderIngredientsTable() {
         </div>
     </td>
     <td class="text-end">
-        <button type="button" class="btn btn-outline-danger btn-sm remove-ing">
+        <button type="button" class="btn btn-outline-danger shadow-none btn-sm remove-ing">
             <i class="bi bi-trash"></i>
         </button>
     </td>
