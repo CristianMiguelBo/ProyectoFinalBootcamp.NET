@@ -153,16 +153,43 @@ namespace DietNET.Controllers
             foreach (EntradaPlane entrada in entradasVacias)
             {
                 // Coger entradasdel mismo dia, del anterior y proximo
-                //List<Receta> recetasParaRellenar = entradaPlanDAL.GetRecetasUsadasActualAnteriorProximo(idPlanSemanal);
+                List<Receta> recetasParaRellenar = GetRecetasUsadasActualAnteriorProximo(planActual, entrada);
 
-                //vm.bibliotecaRecetas = new List<Receta>();
-                //List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(userID);
-                //List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(userID);
-                //vm.bibliotecaRecetas.AddRange(recetasUsuario);
-                //vm.bibliotecaRecetas.AddRange(recetasFavoritas);
+                GetBiblioteca();
             }
 
             return View();
+        }
+
+        private List<Receta> GetRecetasUsadasActualAnteriorProximo(PlanSemanal planActual, EntradaPlane entradaActual)
+        {
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            List<Receta> recetasBetadas = new List<Receta>();
+
+            // 1. reciger el dia entero (mismo plan, mismo diaSemana)
+            recetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana);
+
+            // 2. recoger del dia anterior
+            // 3. recoger del dia siguiente
+
+            return recetasBetadas;
+        }
+
+        private List<Receta> GetBiblioteca()
+        {
+            List<Receta> biblioteca = new List<Receta>();
+            int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
+
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
+
+            List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(userID);
+            List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(userID);
+
+            biblioteca.AddRange(recetasUsuario);
+            biblioteca.AddRange(recetasFavoritas);
+
+            return biblioteca;
         }
 
     }
