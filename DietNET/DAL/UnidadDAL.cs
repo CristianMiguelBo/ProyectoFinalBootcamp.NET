@@ -15,5 +15,12 @@ namespace DietNET.DAL
         {
             return _context.Unidades.ToList();
         }
+
+        public Unidade GetUnidadById(int? idUnidad)
+        {
+            Unidade? unidad = _context.Unidades
+                .FirstOrDefault(u => u.IdUnidad == idUnidad);
+            return unidad;
+        }
     }
 }

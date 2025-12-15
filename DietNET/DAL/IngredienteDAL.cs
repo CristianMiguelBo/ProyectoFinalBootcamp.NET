@@ -36,7 +36,7 @@ namespace DietNET.DAL
                 .ToList();
         }
 
-        public Ingrediente GetIngredienteById(int idIngrediente)
+        public Ingrediente GetIngredienteById(int? idIngrediente)
         {
             // todo - Test GetIngredienteById
             Ingrediente? ingrediente = _context.Ingredientes
