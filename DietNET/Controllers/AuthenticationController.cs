@@ -14,35 +14,36 @@ namespace DietNET.Controllers
             _context = context;
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Login(LoginViewModel model)
-        {
-            if (ModelState.IsValid)
-            {
-                UsuarioDAL dal = new UsuarioDAL(_context);
-
-                Usuario usuario = dal.GetUsuarioLogin(model.Email, model.Password);
-
-                if (usuario != null)
-                {
-                    HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
-                    HttpContext.Session.SetInt32("IDUsuario", usuario.IdUsuario);
-                    HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
-                    return RedirectToAction("Index", "Home");
-                }
-
-                ModelState.AddModelError("LoginError", "Usuario o contraseña incorrectos");
-            }
-            return View(model);
-        }
-
         [HttpGet]
         public IActionResult Login()
         {
             return View();
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Login(LoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            UsuarioDAL dal = new UsuarioDAL(_context);
+            Usuario usuario = dal.GetUsuarioLogin(model.Email, model.Password);
+
+            if (usuario == null)
+            {
+                ModelState.AddModelError(string.Empty, "Usuario o contraseña incorrectos");
+                return View(model);
+            }
+
+            HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
+            HttpContext.Session.SetInt32("IDUsuario", usuario.IdUsuario);
+            HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpGet]
         public IActionResult SignUp()
         {
             return View();
@@ -52,40 +53,31 @@ namespace DietNET.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult SignUp(SignUpViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
+                return View(model);
+
+            UsuarioDAL dal = new UsuarioDAL(_context);
+
+            if (dal.ExisteEmail(model.EmailUsuario))
             {
-                UsuarioDAL dal = new UsuarioDAL(_context);
-
-                Usuario usuario = new Usuario();
-
-                usuario.NombreUsuario = model.NombreUsuario;
-                usuario.EmailUsuario = model.EmailUsuario;
-
-                Usuario usuarioExistente = dal.GetUsuarioLogin(usuario.EmailUsuario, model.Password);
-
-                if (usuarioExistente != null)
-                {
-                    ModelState.AddModelError("LoginError", "Usuario existente, debe utilizar otro correo");
-                    return View(model);
-                }
-
-                dal.CreateUsuario(usuario, model.Password);
-
-                Usuario validarCreacion = dal.GetUsuarioLogin(model.EmailUsuario, model.Password);
-
-                if (validarCreacion != null)
-                {
-                    HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
-                    HttpContext.Session.SetInt32("IDUsuario", usuario.IdUsuario);
-                    HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
-                    return RedirectToAction("Index", "Home");
-                }
-
-                ModelState.AddModelError("LoginError", "No se ha podido crear usuario");
+                ModelState.AddModelError(nameof(model.EmailUsuario),
+                    "Ya existe un usuario con este correo");
+                return View(model);
             }
 
-            return View(model);
-        }
+            Usuario usuario = new Usuario
+            {
+                NombreUsuario = model.NombreUsuario,
+                EmailUsuario = model.EmailUsuario
+            };
 
+            dal.CreateUsuario(usuario, model.Password);
+
+            HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
+            HttpContext.Session.SetInt32("IDUsuario", usuario.IdUsuario);
+            HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
+
+            return RedirectToAction("Index", "Home");
+        }
     }
 }
