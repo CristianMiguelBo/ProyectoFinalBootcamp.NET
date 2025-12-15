@@ -11,5 +11,6 @@
         public List<Receta> RecetasFavoritas { get; set; } = new();
 
 
+
     }
 }

@@ -21,23 +21,29 @@
 
 <div class="card">
     <div class="card-body">
-        <form id="formEditarPerfil"
+        <form 
+            id="formEditarPerfil"
               method="post"
+              enctype="multipart/form-data"
               asp-controller="Perfil"
               asp-action="EditarPerfil">
 
             <div class="row g-4 align-items-center">
 
+                <!-- FOTO PERFIL -->
                 <div class="col-12 col-md-4 text-center">
 
                     <div class="profile-avatar-edit my-4 mx-auto">
-                        <img src="@Url.Content(Model.usuarioActivo.FotoPerfil)" alt="Perfil" />
+                        <img id="previewFotoPerfil"
+                             src="@Url.Content(Model.usuarioActivo.FotoPerfil)"
+                             alt="Perfil" />
                     </div>
 
                     <div class="mb-2">
                         <label for="fotoPerfil" class="btn shadow-none btn-explorar-recetas">
                             Cambiar foto
                         </label>
+
                         <input type="file"
                                id="fotoPerfil"
                                name="FotoPerfil"
@@ -91,3 +97,35 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
+
+<script>
+    document.getElementById("fotoPerfil").addEventListener("change", function (event) {
+
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // Validar tipo
+        if (!file.type.startsWith("image/")) {
+            alert("El archivo seleccionado no es una imagen");
+            this.value = "";
+            return;
+        }
+
+        // Validar tamaño (2 MB)
+        const maxSize = 2 * 1024 * 1024;
+        if (file.size > maxSize) {
+            alert("La imagen no puede superar los 2 MB");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            document.getElementById("previewFotoPerfil").src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    });
+</script>
+

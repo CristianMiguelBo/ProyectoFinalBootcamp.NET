@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace DietNET.Models.ViewModels
 {
@@ -24,6 +25,10 @@ namespace DietNET.Models.ViewModels
         [StringLength(255, MinimumLength = 6, ErrorMessage = "La contraseña debe tener al menos 6 caracteres")]
         public string? Password { get; set; }
 
+        [ValidateNever]
         public Usuario usuarioActivo { get; set; } = new Usuario();
+
+        public IFormFile? FotoPerfil { get; set; }
+
     }
 }
