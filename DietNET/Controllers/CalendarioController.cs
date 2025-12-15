@@ -169,12 +169,12 @@ namespace DietNET.Controllers
             // 1. reciger el dia entero (mismo plan, mismo diaSemana)
             recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana));
 
+            // 2. recoger del dia anterior
             if (entradaActual.FkdiaSemana > 1)
             {
                 recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana - 1)));
             }
 
-            // 2. recoger del dia anterior
             // 3. recoger del dia siguiente
 
             return recetasBetadas;
