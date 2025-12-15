@@ -101,7 +101,10 @@ namespace DietNET.Controllers
 
             // 5. Guardar cambios en el DAL
             dal.ActualizarUsuario(usuario);
-            dal.EditarContra(usuario, model.Password);
+            if (!string.IsNullOrWhiteSpace(model.Password))
+            {
+                dal.EditarContra(usuario, model.Password);
+            }
 
             // 6. Actualizar sesión
             HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
