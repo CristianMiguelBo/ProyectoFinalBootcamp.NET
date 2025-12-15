@@ -1,6 +1,6 @@
-﻿/* =======================
-   Navegación de semana
-   ======================= */
+﻿/* =========================================================
+   NAVEGACIÓN DE SEMANA
+   ========================================================= */
 
 .week-nav {
     display: inline-flex;
@@ -22,6 +22,8 @@
     cursor: pointer;
     font-size: 16px;
     line-height: 1;
+    text-align: center;
+    align-content: center;
 }
 
     .week-nav__btn:hover {
@@ -33,25 +35,9 @@
     font-size: 14px;
 }
 
-/* =======================
-   Cabecera (por si la usas)
-   ======================= */
-
-.planner-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-    .planner-header h2 {
-        margin: 0;
-    }
-
-/* =======================
-   Grid de días
-   ======================= */
+/* =========================================================
+   GRID PRINCIPAL (7 días)
+   ========================================================= */
 
 .planner-grid {
     display: grid;
@@ -59,9 +45,10 @@
     gap: 16px;
 }
 
-/* =======================
-   Columna de día
-   ======================= */
+
+/* =========================================================
+   COLUMNA DE DÍA
+   ========================================================= */
 
 .day-column {
     background: white;
@@ -82,15 +69,16 @@
 }
 
 .day-column__body {
-    padding: 12px 10px 14px;
+    padding: 12px 10px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 15px;
 }
 
-/* =======================
-   Slot de comida (chip + botón +)
-   ======================= */
+
+/* =========================================================
+   SLOT DE COMIDA (chip + botón +)
+   ========================================================= */
 
 .meal-slot {
     display: flex;
@@ -131,183 +119,168 @@
         box-shadow: 0 0 0 1px #687339;
     }
 
-/* =======================
-   Tarjeta de receta (dentro de la columna)
-   ======================= */
+
+/* =========================================================
+   ELIMINAR RECETA (X flotante en hover)
+   ========================================================= */
+
+/* formulario/posicionamiento de la X */
+.remove-receta-form {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    margin: 0;
+}
+
+/* botón X (oculto por defecto) */
+.remove-receta-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid #ff4d4f;
+    background: #fff;
+    color: #ff4d4f;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* aparece solo cuando haces hover a la tarjeta/zona */
+#plannerGrid > section > div > div > div:hover .remove-receta-btn {
+    display: flex;
+}
+
+.remove-receta-btn:hover {
+    background: #ff4d4f;
+    color: #fff;
+}
+
+
+/* =========================================================
+   MODAL (contenido / padding)
+   ========================================================= */
+
+.calendar-modal-body {
+    padding: 20px;
+}
+
+
+/* =========================================================
+   RECETAS - ENLACE (quitar estilos de link)
+   ========================================================= */
+
+.recipe-card-link {
+    display: block;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+    /* evitar color azul/subrayado en TODOS los estados del enlace */
+    .recipe-card-link:hover,
+    .recipe-card-link:focus,
+    .recipe-card-link:active {
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+
+
+/* =========================================================
+   RECETAS - TARJETA
+   ========================================================= */
 
 .recipe-card {
     position: relative;
-    background: #f2ecff;
-    border-radius: 18px;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.recipe-card__main {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    background: transparent;
-    padding: 0;
-    text-align: left;
-    cursor: pointer;
-    flex: 1;
-}
-
-.recipe-thumb img {
-    width: 52px;
-    height: 40px;
-    border-radius: 10px;
-    background: #e2d8f6;
-    object-fit: cover;
-}
-
-.recipe-info {
+    border-radius: 20px;
+    padding: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    background-color: transparent;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+/* hover en la tarjeta */
+.recipe-card-link:hover .recipe-card {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-body {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
 }
 
 .recipe-title {
-    font-size: 13px;
     font-weight: 600;
+    font-weight: 600;
+    font-size: 0.813rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ajuste específico para imagen en planner (selector concreto) */
+#plannerGrid > section > div > div > div > a > div > div.recipe-thumb > img {
+    height: 5rem !important;
+}
+
+.recipe-desc {
+    font-size: 0.688rem;
+    color: #7a7a85;
+    color: #4b4b57;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 2rem;
 }
 
 .recipe-meta {
-    font-size: 11px;
-    color: #666;
+    font-size: 0.688rem;
+    color: #50505a;
 }
 
-/* Botón eliminar receta */
-
-.recipe-remove {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: none;
-    background: #ffffff;
-    box-shadow: 0 0 0 1px #e57373;
-    color: #e53935;
-    font-size: 12px;
-    cursor: pointer;
-    line-height: 1;
-}
-
-    .recipe-remove:hover {
-        background: #ffe5e5;
+    .recipe-meta i {
+        margin-right: 4px;
     }
 
-/* =======================
-   Responsive básico
-   ======================= */
+
+/* =========================================================
+   RECETAS - THUMB (imagen)
+   ========================================================= */
+
+.recipe-thumb {
+    position: relative;
+}
+
+    .recipe-thumb img {
+        height: 120px;
+        width: 100%;
+        border-radius: 16px 16px 12px 12px;
+        background: #e9e5f8;
+        margin-bottom: 6px;
+        object-fit: cover;
+    }
+
+
+/* =========================================================
+   RESPONSIVE BÁSICO
+   ========================================================= */
 
 @media (max-width: 1024px) {
     .planner-grid {
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     }
-}
 
-/* =======================
-   MODAL FAVORITAS
-   ======================= */
-
-.calendar-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1050;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-    .calendar-modal.d-none {
-        display: none;
+    #weekNav {
+        text-align: center;
     }
-
-.calendar-modal__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.35);
-}
-
-.calendar-modal__dialog {
-    position: relative;
-    z-index: 1;
-    background: #ffffff;
-    border-radius: 24px;
-    width: min(900px, 95vw);
-    max-height: 90vh;
-    padding: 20px 24px;
-    display: flex;
-    flex-direction: column;
-}
-
-.calendar-modal__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-}
-
-.calendar-modal__close {
-    border: none;
-    background: transparent;
-    font-size: 26px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.calendar-modal__body {
-    flex: 1;
-    overflow-y: auto;
-}
-
-/* Grid de recetas favoritas en el modal */
-
-.favorites-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 16px;
-}
-
-/* Tarjeta dentro del modal */
-
-.modal-recipe-card {
-    background: #f2ecff;
-    border-radius: 18px;
-    padding: 12px;
-    border: 1px solid #e0d9f7;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-}
-
-.modal-recipe-card__thumb {
-    border-radius: 14px;
-    background: #e2d8f6;
-    margin-bottom: 6px;
-}
-
-    /*.modal-recipe-card__thumb img {
-        width: 150px;*/ /* You can set the dimensions to whatever you want */
-        /*height: 100px;
-        object-fit: cover;
-    }*/
-
-.modal-recipe-card__title {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.modal-recipe-card__desc {
-    font-size: 12px;
-    color: #666;
 }

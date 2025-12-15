@@ -10,29 +10,33 @@
 
     <!-- BOTÓN VOLVER -->
     <div class="mb-3">
-        <a asp-controller="Perfil" asp-action="Cuenta" class="text-dark d-inline-flex align-items-center">
+        <a asp-controller="Home" asp-action="Index" class="text-dark d-inline-flex align-items-center">
             <i class="bi bi-arrow-left me-1"></i>
             <span>Volver</span>
         </a>
     </div>
 
     <h2 class="mb-4">Crear nueva receta</h2>
+    <h6 class="mb-4 text-warning">*Todos los campos son obligatorios*</h6>
 
     <!-- FORMULARIO -->
-    <form method="post" asp-controller="Receta" asp-action="Crear" enctype="multipart/form-data" novalidate>
+    <form method="post" asp-controller="Receta" asp-action="CrearReceta" enctype="multipart/form-data">
 
         <div class="row g-4">
 
             <!-- Nombre -->
             <div class="col-12">
-                <label class="form-label">Nombre de la receta</label>
-                <input type="text" name="Titulo" class="form-control" required aria-required="true">
+                <label asp-for="Titulo" class="form-label">Nombre de la receta</label>
+                <input asp-for="Titulo" type="text" name="Titulo" class="form-control">
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+
             </div>
 
             <!-- Descripción -->
             <div class="col-12">
-                <label class="form-label">Descripción</label>
-                <textarea name="Descripcion" class="form-control" rows="3" required></textarea>
+                <label asp-for="Descripcion" class="form-label">Descripción</label>
+                <textarea asp-for="Descripcion" name="Descripcion" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
 
             <!-- Ingredientes -->
@@ -79,14 +83,16 @@
 
             <!-- Para cuántas personas -->
             <div class="col-12 col-md-6">
-                <label class="form-label">Personas</label>
-                <select name="Comensales" class="form-select" required>
+                <label asp-for="Comensales" class="form-label">Personas</label>
+                <select asp-for="Comensales" name="Comensales" class="form-select" @* required *@>
                     <option value="">Selecciona...</option>
                     <option value="1">1 persona</option>
                     <option value="2">2 personas</option>
                     <option value="3">3 personas</option>
                     <option value="4">4 personas</option>
                 </select>
+                <span asp-validation-for="Comensales" class="text-danger"></span>
+
 
                 <!-- Etiquetas -->
                 <div class="mb-3">
@@ -101,7 +107,6 @@
                                            name="TiposComida"
                                            value="@tipo.IdTipoComida" />
                                     <label class="form-check-label">@tipo.DescripcionTipoComida</label>
-
                                 </div>
                             </div>
                         }
@@ -121,7 +126,7 @@
                                step="5"
                                value="20"
                                id="tiempoPreparacion"
-                               name="TiempoPreparacionMin" @* asp-for="TiempoPreparacionMin" *@
+                               name="TiempoPreparacionMin"
                                aria-describedby="tiempoHelp tiempoValor" />
                         <span id="tiempoValor" class="badge bg-light text-dark border">
                             20 min
@@ -170,12 +175,20 @@
                     @* <input type="hidden" name="PasosJson" id="PasosJson" /> *@
                 </section>
 
+                <div class="form-group">
+                    <label asp-for="ImagenReceta" class="form-label">Imagen</label>
+                    <input asp-for="ImagenReceta" type="file" class="form-control" />
+                    <span asp-validation-for="ImagenReceta" class="text-danger"></span>
+                </div>
+
+
+
                 <!-- BOTONES FORM -->
                 <div class="mt-4 d-flex flex-wrap gap-2">
                     <button type="submit" class="btn btn-primary">
                         Guardar receta
                     </button>
-                    <a asp-controller="Perfil" asp-action="Cuenta" class="btn btn-outline-secondary">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
                         Cancelar
                     </a>
                 </div>
@@ -186,5 +199,6 @@
 
 <script>
     const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaIngredientes));
+    const availableUnits = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ListaUnidades));
 </script>
 <script src="~/js/CrearReceta.js" asp-append-version="true"></script>

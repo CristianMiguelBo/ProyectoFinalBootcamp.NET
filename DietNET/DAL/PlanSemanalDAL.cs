@@ -37,42 +37,33 @@ namespace DietNET.DAL
             return planSemanal;
         }
 
-        public PlanSemanal GetPlanSemanalByDate(DateOnly date, int? userID)
+        public PlanSemanal? GetPlanSemanalByDate(DateOnly date, int? userID)
         {
-            List<PlanSemanal> allPlanesByUser = GetAllPlanesSemanalesByUserID(userID);
+            if (userID == null) return null;
 
-            if (!allPlanesByUser.IsNullOrEmpty())
-            {
-                PlanSemanal allPlanesByUserAndDate = allPlanesByUser.Where(p => p.InicioSemana == date).FirstOrDefault();
-                return allPlanesByUserAndDate;
-            }
-
-            throw new NotImplementedException();
+            return _context.PlanSemanals
+                .Include(p => p.FkidUsuarioNavigation)
+                .FirstOrDefault(p => p.FkidUsuario == userID && p.InicioSemana == date);
         }
 
         public List<PlanSemanal> GetAllPlanesSemanalesByUserID(int? userID)
         {
-            List<PlanSemanal> allPlanes = GetAllPlanSemanl();
+            if (userID == null) return new List<PlanSemanal>();
 
-            if (!allPlanes.IsNullOrEmpty())
-            {
-                List<PlanSemanal> allPlanesByUser = allPlanes.Where(p => p.FkidUsuario == userID).ToList();
-                return allPlanesByUser;
-            }
-
-            throw new NotImplementedException();
+            return _context.PlanSemanals
+                .Include(p => p.FkidUsuarioNavigation)
+                .Where(p => p.FkidUsuario == userID)
+                .ToList();
         }
 
         public int CreatePlanSemanal(PlanSemanal planSemanal)
         {
-            // todo - Test CreatePlanSemanal
             _context.PlanSemanals.Add(planSemanal);
             return _context.SaveChanges();
         }
 
         public void UpdatePlanSemanal(PlanSemanal planSemanalMod)
         {
-            // todo - Test UpdatePlanSemanal
             PlanSemanal? planSemanalUpdated = _context.PlanSemanals
                 .Where(planSemanal =>
                 planSemanal.IdPlanSemanal == planSemanalMod.IdPlanSemanal)
@@ -87,7 +78,6 @@ namespace DietNET.DAL
 
         public void DeletePlanSemanal(PlanSemanal planSemanalToRemove)
         {
-            // todo - Test DeletePlanSemanal
             PlanSemanal? planSemanalRemoved = _context.PlanSemanals
                 .Where(planSemanal =>
                 planSemanal.IdPlanSemanal == planSemanalToRemove.IdPlanSemanal)

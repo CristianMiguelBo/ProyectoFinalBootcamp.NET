@@ -16,8 +16,18 @@ namespace DietNET.Controllers
             _context = context;
         }
 
-        public IActionResult PlanSemanal()
+        public IActionResult PlanSemanal(DateOnly? inicioSemana)
         {
+            int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
+            DateOnly lunesHoy = LunesHelper.GetLunes(DateTime.Now);
+            DateOnly lunes = inicioSemana ?? lunesHoy;
+
+            // No permitir semanas anteriores a la actual
+            if (lunes < lunesHoy)
+            {
+                lunes = lunesHoy;
+            }
+
             UsuarioDAL usuarioDAL = new UsuarioDAL(_context);
             PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
@@ -28,26 +38,58 @@ namespace DietNET.Controllers
 
             CalendarioViewModel vm = new CalendarioViewModel();
 
+            // Cargar listas base
+            vm.TipoComidas = tipoComidaDAL.GetAllTipoComida();
+            vm.DiasDeLaSetmana = diaSemanaDAL.GetAllDiasSemana();
+
+            // Biblioteca recetas
             vm.bibliotecaRecetas = new List<Receta>();
-            List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(HttpContext.Session.GetInt32("IDUsuario"));
-            List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(HttpContext.Session.GetInt32("IDUsuario"));
+            List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(userID);
+            List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(userID);
             vm.bibliotecaRecetas.AddRange(recetasUsuario);
             vm.bibliotecaRecetas.AddRange(recetasFavoritas);
 
-            vm.TipoComidas = tipoComidaDAL.GetAllTipoComida();
+            // Garantizar que existe el plan semanal (y si no, crearlo)
+            PlanSemanal planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
 
-            vm.DiasDeLaSetmana = diaSemanaDAL.GetAllDiasSemana();
+            if (planSemanal == null)
+            {
+                PlanSemanal p = new PlanSemanal();
+                p.FkidUsuario = userID;
+                p.FkidUsuarioNavigation = usuarioDAL.GetUsuarioById(userID);
+                p.InicioSemana = lunes;
 
-            vm.PlanesSemanales = planSemanalDAL
-                .GetAllPlanesSemanalesByUserID(HttpContext.Session.GetInt32("IDUsuario"));
+                planSemanalDAL.CreatePlanSemanal(p);
 
-            DateOnly lunes = LunesHelper.GetLunes(DateTime.Now);
+                planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
 
-            vm.PlanSemanalActual = planSemanalDAL
-                .GetPlanSemanalByDate(lunes, HttpContext.Session.GetInt32("IDUsuario"));
+                // Crear entradas vacías (día x tipo)
+                foreach (DiaSemana dia in vm.DiasDeLaSetmana)
+                {
+                    foreach (TipoComida tipo in vm.TipoComidas)
+                    {
+                        EntradaPlane entradaPlan = new EntradaPlane();
+
+                        entradaPlan.FkplanSemanal = planSemanal.IdPlanSemanal;
+                        entradaPlan.FkplanSemanalNavigation = planSemanal;
+                        entradaPlan.FkdiaSemana = dia.IdDiaSemana;
+                        entradaPlan.FkdiaSemanaNavigation = dia;
+                        entradaPlan.FktipoComida = tipo.IdTipoComida;
+                        entradaPlan.FktipoComidaNavigation = tipo;
+
+                        entradaPlanDAL.CreateEntradaPlan(entradaPlan);
+                    }
+                }
+            }
+
+            // Rellena el VM sin nulls
+            vm.PlanSemanalActual = planSemanal;
 
             vm.EntradasPlanSemanaActual = entradaPlanDAL
-                .GetAllEntradasPlanByDateAndUserID(lunes, HttpContext.Session.GetInt32("IDUsuario"));
+                .GetAllEntradasPlanByDateAndUserID(lunes, userID);
+
+            vm.PlanesSemanales = planSemanalDAL
+                .GetAllPlanesSemanalesByUserID(userID);
 
             vm.PrimerDia = vm.PlanSemanalActual.InicioSemana.Value;
             vm.UltimoDia = vm.PrimerDia.Value.AddDays(6);
@@ -61,45 +103,36 @@ namespace DietNET.Controllers
                 vm.Mes += " y " + mes.Substring(3, 3) + ".";
             }
 
-            int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
-
-            // el plan no existe
-            PlanSemanal planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
-            if (planSemanal == null)
-            {
-                // crear Plan semanal
-                PlanSemanal p = new PlanSemanal();
-                p.FkidUsuario = userID;
-                p.FkidUsuarioNavigation = usuarioDAL.GetUsuarioById(userID);
-                p.InicioSemana = lunes;
-
-                if (planSemanalDAL.CreatePlanSemanal(p) != 0)
-                {
-                    planSemanal = planSemanalDAL.GetPlanSemanalByDate(lunes, userID);
-
-                    foreach (DiaSemana dia in vm.DiasDeLaSetmana)
-                    {
-                        foreach (TipoComida tipo in vm.TipoComidas)
-                        {
-                            EntradaPlane entradaPlan = new EntradaPlane();
-
-                            entradaPlan.FkplanSemanal = planSemanal.IdPlanSemanal;
-                            entradaPlan.FkplanSemanalNavigation = planSemanal;
-                            entradaPlan.FkdiaSemana = dia.IdDiaSemana;
-                            entradaPlan.FkdiaSemanaNavigation = dia;
-                            entradaPlan.FktipoComida = tipo.IdTipoComida;
-                            entradaPlan.FktipoComidaNavigation = tipo;
-
-                            entradaPlanDAL.CreateEntradaPlan(entradaPlan);
-                        }
-                    }
-
-                }
-            }
-
             return View(vm);
         }
 
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult AsignarRecetaASlot(int idPlanSemanal, int idDiaSemana, int idTipoComida, int idReceta)
+        {
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+
+            bool añadida = entradaPlanDAL.AsignarRecetaASlot(idPlanSemanal, idDiaSemana, idTipoComida, idReceta);
+
+            if (!añadida)
+            {
+                TempData["MensajeCalendario"] = "⚠️ Esta receta ya estaba añadida en este día y comida.";
+            }
+
+            return RedirectToAction(nameof(PlanSemanal));
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult QuitarRecetaDeEntrada(int idEntradaPlan)
+        {
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            entradaPlanDAL.QuitarRecetaDeEntrada(idEntradaPlan);
+
+            return RedirectToAction(nameof(PlanSemanal));
+        }
 
     }
 }

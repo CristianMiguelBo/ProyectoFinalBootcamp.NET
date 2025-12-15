@@ -32,7 +32,12 @@ namespace DietNET.DAL
 
             return recetas;
         }
-
+        public Receta GetRecetaByIdSmall(int idReceta)
+        {
+            var receta = _context.Recetas
+                .FirstOrDefault(r => r.IdReceta == idReceta);
+            return receta;
+        }
 
         public Receta GetRecetaById(int idReceta)
         {
@@ -56,6 +61,17 @@ namespace DietNET.DAL
 
             return receta;
         }
+
+        public Receta GetRecetaByIdUsuarioTitulo(int? IdUsuario, string titulo)
+        {
+            var recetaEncontrada = _context.Recetas
+                .Where(r => r.FkidUsuario == IdUsuario &&
+                            r.Titulo == titulo)
+                .FirstOrDefault();
+
+            return recetaEncontrada;
+        }
+
         public List<Receta> GetRecetaByName(string nombre)
         {
             var recetasQuery = _context.Recetas
@@ -137,12 +153,24 @@ namespace DietNET.DAL
 
             return recetas;
         }
-        public void CreateReceta(Receta receta)
+
+        public void CreateReceta(Receta receta, bool save = true)
         {
-            // todo - Test CreateReceta
             _context.Recetas.Add(receta);
-            _context.SaveChanges();
+            if (save) // no guarda cambios si save == false
+                _context.SaveChanges();
         }
+
+        public async Task CreateRecetaAsync(Receta receta, bool save = true)
+        {
+            await _context.Recetas.AddAsync(receta);
+            if (save)
+                await _context.SaveChangesAsync();
+        }
+
+        public Task SaveChangesAsync() => _context.SaveChangesAsync();
+
+
         public void UpdateReceta(Receta recetaMod)
         {
             // todo - Test UpdateReceta
@@ -168,6 +196,26 @@ namespace DietNET.DAL
                 _context.Remove(recetaToRemove);
 
             _context.SaveChanges();
+        }
+
+        public bool DeleteRecetaById(int idReceta)
+        {
+            // todo - Test DeleteReceta
+            Receta? recetaToRemove = _context.Recetas
+                .Where(r =>
+                r.IdReceta == idReceta)
+                .FirstOrDefault();
+
+            if (recetaToRemove != null)
+            {
+                _context.Remove(recetaToRemove);
+                _context.SaveChanges();
+
+                return true;
+
+            }
+
+            return false;
         }
 
     }

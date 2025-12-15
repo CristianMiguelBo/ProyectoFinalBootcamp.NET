@@ -1,22 +1,49 @@
-﻿namespace DietNET.Models.ViewModels
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace DietNET.Models.ViewModels
 {
     public class CrearRecetaViewModel
     {
-        public int? FkidUsuario { get; set; }
 
+        [Required(ErrorMessage = "El Titulo es obligatorio")]
         public string Titulo { get; set; }
 
+        [Required(ErrorMessage = "La Descripción es obligatorio")]
         public string Descripcion { get; set; }
 
+        //[Required(ErrorMessage = "El tiempo de preparación en minutos es obligatorio")]
         public int? TiempoPreparacionMin { get; set; }
 
+        [Required(ErrorMessage = "El número de comensales es obligatorio")]
         public int? Comensales { get; set; }
 
+        //get
         public List<TipoComida> CheckTiposComida = new List<TipoComida>(); // get  tipos de comida para mostrar en checkbox
+        
+        //[Required(ErrorMessage = "Elige al menos un tipo de comida")]
+        public List<int>? TiposComida { get; set; } // para guardar los tipos de comida seleccionados
 
-        public List<int> TiposComida { get; set; } // para guardar los tipos de comida seleccionados
-
+        //Get
         public List<Ingrediente> ListaIngredientes = new List<Ingrediente>();
+        
+        //[Required(ErrorMessage = "Elige al menos un Ingrediente")]
+        public List<int>? Ingredietes { get; set; }
+
+        //get
+        public List<Unidade> ListaUnidades = new List<Unidade>();
+
+        //[Required(ErrorMessage = "Elige al menos una Unidad")]
+        public List<int>? Unidades { get; set; }
+
+        //[Required(ErrorMessage = "Las cantidades son obligatorias")]
+        public List<decimal>? Cantidades { get; set; }
+
+        //[Required(ErrorMessage = "Crea al menos un paso")]
+        public List<string>? Pasos { get; set; }
+       
+        [Required(ErrorMessage = "La imagen es obligatoria")]
+        public IFormFile ImagenReceta { get; set; }
+
 
     }
 }

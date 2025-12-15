@@ -60,6 +60,21 @@ html {
     outline-offset: 4px;
 }
 
+/* Foto de perfil */
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+    .profile-avatar img {
+        width: 100%;
+    }
+
 /* Móvil: layout limpio y más espaciado */
 @media (max-width: 768px) {
     html {

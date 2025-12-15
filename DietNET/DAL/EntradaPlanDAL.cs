@@ -46,30 +46,31 @@ namespace DietNET.DAL
 
         public List<EntradaPlane> GetAllEntradasPlanByUserID(int? userID)
         {
-            List<EntradaPlane> allEntradas = GetAllEntradaPlanes();
+            if (userID == null) return new List<EntradaPlane>();
 
-            if (!allEntradas.IsNullOrEmpty())
-            {
-                return allEntradas.Where(e =>
-                    e.FkplanSemanalNavigation.FkidUsuario == userID)
-                    .ToList();
-            }
-
-            throw new NotImplementedException();
+            return _context.EntradaPlanes
+                .Include(e => e.FkplanSemanalNavigation)
+                .Include(e => e.FkdiaSemanaNavigation)
+                .Include(e => e.FktipoComidaNavigation)
+                .Include(e => e.FkrecetaNavigation)
+                .Include(e => e.FkingredienteNavigation)
+                .Where(e => e.FkplanSemanalNavigation.FkidUsuario == userID)
+                .ToList();
         }
 
         public List<EntradaPlane> GetAllEntradasPlanByDateAndUserID(DateOnly date, int? userID)
         {
-            List<EntradaPlane> allUserEntradas = GetAllEntradasPlanByUserID(userID);
+            if (userID == null) return new List<EntradaPlane>();
 
-            if (!allUserEntradas.IsNullOrEmpty())
-            {
-                return allUserEntradas.Where(e =>
-                    e.FkplanSemanalNavigation.InicioSemana == date)
-                    .ToList();
-            }
-
-            throw new NotImplementedException();
+            return _context.EntradaPlanes
+                .Include(e => e.FkplanSemanalNavigation)
+                .Include(e => e.FkdiaSemanaNavigation)
+                .Include(e => e.FktipoComidaNavigation)
+                .Include(e => e.FkrecetaNavigation)
+                .Include(e => e.FkingredienteNavigation)
+                .Where(e => e.FkplanSemanalNavigation.FkidUsuario == userID
+                         && e.FkplanSemanalNavigation.InicioSemana == date)
+                .ToList();
         }
 
         public void CreateEntradaPlan(EntradaPlane entradaPlan)
@@ -108,6 +109,58 @@ namespace DietNET.DAL
             _context.SaveChanges();
         }
 
+        public bool AsignarRecetaASlot(int idPlanSemanal, int idDiaSemana, int idTipoComida, int idReceta)
+        {
+            // ¿YA EXISTE ESA RECETA EN ESE SLOT?
+            bool recetaYaAsignada = _context.EntradaPlanes.Any(e =>
+                e.FkplanSemanal == idPlanSemanal &&
+                e.FkdiaSemana == idDiaSemana &&
+                e.FktipoComida == idTipoComida &&
+                e.Fkreceta == idReceta);
+
+            if (recetaYaAsignada)
+            {
+                return false; // ❌ NO se ha añadido
+            }
+
+            // REUTILIZAR HUECO VACÍO
+            var entradaVacia = _context.EntradaPlanes.FirstOrDefault(e =>
+                e.FkplanSemanal == idPlanSemanal &&
+                e.FkdiaSemana == idDiaSemana &&
+                e.FktipoComida == idTipoComida &&
+                e.Fkreceta == null);
+
+            if (entradaVacia != null)
+            {
+                entradaVacia.Fkreceta = idReceta;
+                _context.SaveChanges();
+                return true; // ✅ añadida
+            }
+
+            // CREAR NUEVA ENTRADA
+            var nueva = new EntradaPlane
+            {
+                FkplanSemanal = idPlanSemanal,
+                FkdiaSemana = idDiaSemana,
+                FktipoComida = idTipoComida,
+                Fkreceta = idReceta
+            };
+
+            _context.EntradaPlanes.Add(nueva);
+            _context.SaveChanges();
+            return true;
+        }
+
+
+        public void QuitarRecetaDeEntrada(int idEntradaPlan)
+        {
+            var entrada = _context.EntradaPlanes.FirstOrDefault(e => e.IdEntradaPlan == idEntradaPlan);
+            if (entrada == null) return;
+
+            // opción segura: dejar la entrada “vacía” para reutilizarla luego
+            entrada.Fkreceta = null;
+            _context.SaveChanges();
+        }
 
     }
 }
