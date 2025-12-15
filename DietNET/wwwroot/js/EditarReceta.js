@@ -49,8 +49,8 @@ function renderSteps() {
                 <input type="hidden" name="Pasos" value="${htmlAttributeEncode(step.texto)}">
             </div>
             <div class="btn-group btn-group-sm" role="group" aria-label="Acciones para el paso ${index + 1}">
-                <button type="button" class="btn btn-outline-secondary btn-edit">Editar</button>
-                <button type="button" class="btn btn-outline-danger btn-delete">Eliminar</button>
+                <button type="button" class="btn btn-outline-secondary btn-edit shadow-none">Editar</button>
+                <button type="button" class="btn btn-outline-danger btn-delete shadow-none">Eliminar</button>
             </div>
         `;
         li.querySelector('.btn-edit').addEventListener('click', () => startEditStep(index));
@@ -182,15 +182,15 @@ function renderIngredientsTable() {
             </td>
             <td>
                 <div class="input-group input-group-sm">
-                    <input type="text" class="form-control cantidad" name="Cantidades" value="${htmlAttributeEncode(ing.cantidad)}" placeholder="Cantidad">
-                    <select class="form-select" name="Unidades">
+                    <input type="text" class="form-control cantidad shadow-none" name="Cantidades" value="${htmlAttributeEncode(ing.cantidad)}" placeholder="Cantidad">
+                    <select class="form-select shadow-none" name="Unidades">
                         <option value="" disabled ${ing.unidadId === null ? "selected" : ""}>Elige</option>
                         ${options}
                     </select>
                 </div>
             </td>
             <td class="text-end">
-                <button type="button" class="btn btn-outline-danger btn-sm remove-ing">
+                <button type="button" class="btn btn-outline-danger btn-sm remove-ing shadow-none">
                     <i class="bi bi-trash"></i>
                 </button>
             </td>
