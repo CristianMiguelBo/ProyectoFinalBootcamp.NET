@@ -35,9 +35,9 @@
 </div>
 
 @* =========================================================
-   NAVEGACIÓN DE SEMANA
+   NAVEGACIÓN DE SEMANA Y BOTON AUTOGENERAR
    ========================================================= *@
-<div id="weekNav">
+<section class="d-flex justify-content-between" id="weekNav">
     <div class="week-nav mb-4">
 
         @if (puedeIrAtras)
@@ -69,7 +69,26 @@
         </a>
 
     </div>
-</div>
+        
+    <div class="d-flex">
+        <div class="input-group scale-hover">
+            <button id="btnAuto" aria-label="Generador automático" class="btn br-18 shadow-none btn-sm align-items-center gap-1">
+                Generador automatico
+            </button>
+
+            <!-- Botón Descargar PDF -->
+            <a asp-controller=""
+               asp-action=""
+               class="pdf-btn recipe-card-link"
+               id="btnPDF"
+               aria-label="Descargar PDF del plan semanal">
+                <i class="bi bi-file-earmark-pdf"></i>
+            </a>
+        </div>
+        </div>
+        
+
+</section>
 
 @* =========================================================
    CALENDARIO SEMANAL

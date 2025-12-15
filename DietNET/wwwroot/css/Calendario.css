@@ -9,7 +9,6 @@
     padding: 6px 12px;
     border-radius: 999px;
     background-color: #e9f0ce;
-    margin-bottom: 16px;
 }
 
 .week-nav__btn {
@@ -34,6 +33,21 @@
     font-weight: 600;
     font-size: 14px;
 }
+
+#btnAuto, #btnPDF {
+    border: 1px solid black;
+    height: 2.375rem;
+    background-color: #e9f0ce;
+}
+
+#btnPDF {
+    border-radius: 0 18px 18px 0;
+    padding: 6px 12px;
+}
+
+    #btnPDF:hover, #btnAuto:hover {
+        background-color: #cfdd56;
+    }
 
 /* =========================================================
    GRID PRINCIPAL (7 días)
