@@ -134,5 +134,68 @@ namespace DietNET.Controllers
             return RedirectToAction(nameof(PlanSemanal));
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult GeneradorSemanal(int idPlanSemanal)
+        {
+            PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+
+            PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(idPlanSemanal);
+
+            // 1.Coger las entradas vacias de un PlanSemanal
+            List<EntradaPlane> entradasVacias = entradaPlanDAL.GetEntradasPlanSinRecetaByPlanSemanalID(idPlanSemanal);
+
+            // 2.Rellenar con una receta que cumpla x condiciones:
+            //      2.1. Que la receta no este ya en el mimso dia
+            //      2.2. Que la receta no haya estado presente en el dia anterior
+            //      (Si no hay recetas disponibles que cumplan esos requisitos dejar vacio)
+            foreach (EntradaPlane entrada in entradasVacias)
+            {
+                // Coger entradasdel mismo dia, del anterior y proximo
+                List<Receta> recetasParaRellenar = GetRecetasUsadasActualAnteriorProximo(planActual, entrada);
+
+                GetBiblioteca();
+            }
+
+            return View();
+        }
+
+        private List<Receta> GetRecetasUsadasActualAnteriorProximo(PlanSemanal planActual, EntradaPlane entradaActual)
+        {
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            List<Receta> recetasBetadas = new List<Receta>();
+
+            // 1. reciger el dia entero (mismo plan, mismo diaSemana)
+            recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana));
+
+            // 2. recoger del dia anterior
+            if (entradaActual.FkdiaSemana > 1)
+            {
+                recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana - 1)));
+            }
+
+            // 3. recoger del dia siguiente
+
+            return recetasBetadas;
+        }
+
+        private List<Receta> GetBiblioteca()
+        {
+            List<Receta> biblioteca = new List<Receta>();
+            int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
+
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
+
+            List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(userID);
+            List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(userID);
+
+            biblioteca.AddRange(recetasUsuario);
+            biblioteca.AddRange(recetasFavoritas);
+
+            return biblioteca;
+        }
+
     }
 }
