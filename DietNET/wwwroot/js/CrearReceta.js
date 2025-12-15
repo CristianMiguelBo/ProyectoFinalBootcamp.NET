@@ -209,17 +209,19 @@ function renderIngredientsTable() {
                 class="form-control shadow-none cantidad"
                 name="Cantidades"
                 value="${ing.cantidad}"
-                placeholder="Cantidad">
+                placeholder="Cantidad"
+                aria-label="Cantidad para ${escapeHtml(ing.nombre)}">
                 <select class="form-select shadow-none"
-                    name="Unidades">
+                    name="Unidades"
+                    aria-label="Unidad para ${escapeHtml(ing.nombre)}">
                     <option value="" disabled ${ing.unidadId === null ? "selected" : ""}>Elige</option>
                     ${options}
                 </select>
         </div>
     </td>
     <td class="text-end">
-        <button type="button" class="btn btn-outline-danger shadow-none btn-sm remove-ing">
-            <i class="bi bi-trash"></i>
+        <button type="button" aria-label="Eliminar ingrediente" class="btn btn-outline-danger shadow-none btn-sm remove-ing">
+            <i class="bi bi-trash" aria-hidden="true"></i>
         </button>
     </td>
     `;
