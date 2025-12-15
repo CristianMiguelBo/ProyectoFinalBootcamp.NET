@@ -77,8 +77,9 @@
             </button>
 
             <!-- Botón Descargar PDF -->
-            <a asp-controller=""
-               asp-action=""
+            <a asp-controller="Informe"
+               asp-action="CrearListaCompraPDF"
+               asp-route-IdPlanSemanal="@Model.PlanSemanalActual.IdPlanSemanal"
                class="pdf-btn recipe-card-link"
                id="btnPDF"
                aria-label="Descargar PDF del plan semanal">

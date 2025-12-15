@@ -41,7 +41,7 @@ namespace DietNET.DAL
             .SelectMany(e => e.FkrecetaNavigation.RecetaIngredientes.Select(
                 ri => new RecetaIngredienteCompra
             {
-                NombreIngredientes = e.FkingredienteNavigation.NombreIngredientes,
+                NombreIngredientes = ri.FkidIngredienteNavigation.NombreIngredientes,
                 Cantidad = ri.Cantidad,
                 DescripcionUnidad = ri.FkidUnidadNavigation.DescripcionUnidad
             }))

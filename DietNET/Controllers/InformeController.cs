@@ -29,7 +29,7 @@ namespace DietNET.Controllers
             model.FechaInicioSemana = planSemanalDAL.GetPlanSemanalById(IdPlanSemanal).InicioSemana.ToString();
             model.NombreUsuario = HttpContext.Session.GetString("NombreUsuario");
 
-            return new ViewAsPdf("Invoice", model)
+            return new ViewAsPdf("ListaCompra", model)
             {
                 FileName = $"Compra_{model.NombreUsuario}_{model.FechaInicioSemana}.pdf",
                 PageSize = Rotativa.AspNetCore.Options.Size.A4,
