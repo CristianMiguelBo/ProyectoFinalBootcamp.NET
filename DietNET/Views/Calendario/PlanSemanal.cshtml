@@ -38,39 +38,42 @@
    NAVEGACIÓN DE SEMANA Y BOTON AUTOGENERAR
    ========================================================= *@
 <section class="d-flex justify-content-between" id="weekNav">
-    <div class="week-nav mb-4">
+    <div class="mb-4">
+        <div class="week-nav">
+            @if (puedeIrAtras)
+            {
+                <a class="week-nav__btn recipe-card-link"
+                   asp-controller="Calendario"
+                   asp-action="PlanSemanal"
+                   aria-label="Flecha izquierda"
+                   asp-route-inicioSemana="@lunesAnterior.ToString("yyyy-MM-dd")">
+                    <i class="bi bi-arrow-left-short"></i>
+                </a>
+            }
+            else
+            {
+                <span class="week-nav__btn disabled" style="opacity:0.4; cursor:not-allowed;">
+                    <i class="bi bi-arrow-left-short"></i>
+                </span>
+            }
+            <span class="week-nav__label">
+                Semana del @(Model.PrimerDia.Value.Day)–@(Model.UltimoDia.Value.Day) de @(Model.Mes) del @(Model.PrimerDia.Value.Year)
+            </span>
 
-        @if (puedeIrAtras)
-        {
             <a class="week-nav__btn recipe-card-link"
                asp-controller="Calendario"
                asp-action="PlanSemanal"
-               aria-label="Flecha izquierda"
-               asp-route-inicioSemana="@lunesAnterior.ToString("yyyy-MM-dd")">
-                <i class="bi bi-arrow-left-short"></i>
+               aria-label="Flecha derecha"
+               asp-route-inicioSemana="@lunesSiguiente.ToString("yyyy-MM-dd")">
+                <i class="bi bi-arrow-right-short"></i>
             </a>
-        }
-        else
-        {
-            <span class="week-nav__btn disabled" style="opacity:0.4; cursor:not-allowed;">
-                <i class="bi bi-arrow-left-short"></i>
-            </span>
-        }
-        <span class="week-nav__label">
-            Semana del @(Model.PrimerDia.Value.Day)–@(Model.UltimoDia.Value.Day) de @(Model.Mes) del @(Model.PrimerDia.Value.Year)
-        </span>
+        </div>
 
-        <a class="week-nav__btn recipe-card-link"
-           asp-controller="Calendario"
-           asp-action="PlanSemanal"
-           aria-label="Flecha derecha"
-           asp-route-inicioSemana="@lunesSiguiente.ToString("yyyy-MM-dd")">
-            <i class="bi bi-arrow-right-short"></i>
-        </a>
+        
 
     </div>
 
-    <div class="d-flex">
+    <div class="d-flex mb-4">
         <div class="input-group scale-hover">
             <button id="btnAuto" aria-label="Generador automático" class="btn br-18 shadow-none btn-sm align-items-center gap-1">
                 Generador automatico
