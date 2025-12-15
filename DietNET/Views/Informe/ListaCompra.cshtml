@@ -1,0 +1,36 @@
+﻿@using DietNET.Models.ViewModels
+@model ListaCompraViewModel
+
+@{
+    ViewData["Title"] = "Lista de Compra";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compra @Model.FechaInicioSemana</title>
+</head>
+<body>
+    <h1>Compra: @Model.FechaInicioSemana</h1>
+    <p>Usuario: @Model.NombreUsuario</p>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Ingrediente</th>
+                <th>Cantidad</th>
+                <th>Unidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.ListaRecetaIngredientes)
+            {
+                <tr>
+                    <td>@row.NombreIngredientes</td>
+                    <td>@row.Cantidad</td>
+                    <td>@row.DescripcionUnidad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>
