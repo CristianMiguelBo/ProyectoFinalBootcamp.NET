@@ -118,7 +118,7 @@ namespace DietNET.DAL
 
         }
 
-        public List<EntradaPlane> GetRecetasUsadas(int planSemanalID, int? diaSemanaID)
+        public List<EntradaPlane> GetRecetasUsadas(int? planSemanalID, int? diaSemanaID)
         {
             List<EntradaPlane> entradasDia = new List<EntradaPlane>();
 

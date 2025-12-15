@@ -136,15 +136,50 @@ namespace DietNET.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult GeneradorSemanal(int idPlanSemanal)
+        public IActionResult GeneradorSemanal(int? planSemanalID)
         {
             PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
 
-            PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(idPlanSemanal);
+            List<Receta> BibliotecaRecetas = GetBiblioteca();
+            List<Receta> recetasBetadas = new List<Receta>();
+
+            PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(planSemanalID);
 
             // 1.Coger las entradas vacias de un PlanSemanal
-            List<EntradaPlane> entradasVacias = entradaPlanDAL.GetEntradasPlanSinRecetaByPlanSemanalID(idPlanSemanal);
+            List<EntradaPlane> entradasVacias = entradaPlanDAL.GetEntradasPlanSinRecetaByPlanSemanalID(planSemanalID);
+
+            foreach (EntradaPlane entrada in entradasVacias)
+            {
+                // recetas ya puestas en el dia de la entrada
+                recetasBetadas.AddRange(GetRecetasEntrada(planSemanalID, entrada.FkdiaSemana));
+
+                // entrada que no sea domingo (mira pasado)
+                if (entrada.FkdiaSemana < 7)
+                {
+                    // entrada que no sea lunes (mira futuro)
+                    if (entrada.FkdiaSemana > 1)
+                    {
+                    }
+                    else
+                    {
+
+                    }
+                }
+
+
+
+            }
+
+
+
+
+
+
+
+            //  ---------------------------------------------------------------
+
 
             // 2.Rellenar con una receta que cumpla x condiciones:
             //      2.1. Que la receta no este ya en el mimso dia
@@ -188,7 +223,7 @@ namespace DietNET.Controllers
 
 
 
-                
+
             }
             return View();
         }
@@ -233,6 +268,27 @@ namespace DietNET.Controllers
             }
 
             return (recetasDiaPasado, recetasDiaActual, recetasDiaFuturo);
+        }
+
+        private List<Receta> GetRecetasEntrada(int? planSemanalID, int? diaSemana)
+        {
+            PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+
+            List<EntradaPlane> entradasRecetasBetadas = new List<EntradaPlane>();
+            List<Receta> recetasBetadas = new List<Receta>();
+
+            // reciger el dia entero (mismo plan, mismo diaSemana)
+            entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planSemanalID, diaSemana);
+            foreach (EntradaPlane e in entradasRecetasBetadas)
+            {
+                Receta r = recetaDAL.GetRecetaById(e.Fkreceta);
+                if (r != null)
+                    recetasBetadas.Add(r);
+            }
+
+            return recetasBetadas;
         }
 
         private List<Receta> GetBiblioteca()

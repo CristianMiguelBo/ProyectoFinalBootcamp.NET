@@ -25,7 +25,7 @@ namespace DietNET.DAL
             return plansSemanal;
         }
 
-        public PlanSemanal GetPlanSemanalById(int idPlanSemanal)
+        public PlanSemanal GetPlanSemanalById(int? idPlanSemanal)
         {
             // todo - Test GetPlanSemanalById
             //PlanSemanal? planSemanal = _context.PlanSemanals.Find(idPlanSemanal);
