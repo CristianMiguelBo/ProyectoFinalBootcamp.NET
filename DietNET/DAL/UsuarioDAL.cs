@@ -1,5 +1,4 @@
 ﻿using DietNET.Models;
-using DietNET.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace DietNET.DAL
@@ -76,28 +75,11 @@ namespace DietNET.DAL
             _context.Usuarios.Update(usuario);
             _context.SaveChanges();
         }
-
         public void ActualizarUsuario(Usuario usuario)
         {
             _context.Usuarios.Update(usuario);
             _context.SaveChanges();
         }
-
-        public void UpdateUsuario(Usuario usuarioMod)
-        {
-            // todo - Test UpdateUsuario
-            Usuario? usuarioUpdated = _context.Usuarios
-                .Where(user =>
-                user.IdUsuario == usuarioMod.IdUsuario)
-                .FirstOrDefault();
-
-            if (usuarioUpdated != null)
-                _context.Entry(usuarioUpdated)
-                    .CurrentValues.SetValues(usuarioMod);
-
-            _context.SaveChanges();
-        }
-
         public void DeleteUsuario(Usuario usuario)
         {
             // todo - Test DeleteUsuario
@@ -111,21 +93,6 @@ namespace DietNET.DAL
 
             _context.SaveChanges();
         }
-
-        /*public Usuario ObtenerUsuarioPorEmail(string email)
-        {
-            return _context.Usuarios
-                .Include(u => u.PlanSemanals)
-                .Include(u => u.Receta)
-                .Include(u => u.UsuarioAlergenos)
-                    .ThenInclude(ua => ua.FkidAlergenoNavigation)
-                .Include(u => u.UsuarioRestricciones)
-                    .ThenInclude(ur => ur.FkidRestriccionNavigation)
-                .Include(u => u.UsuarioRecetaFavorita)
-                    .ThenInclude(uf => uf.FkidRecetaNavigation)
-                .FirstOrDefault(u => u.EmailUsuario == email);
-        }*/
-
         public bool ExisteEmail(string email)
         {
             return _context.Usuarios.Any(u => u.EmailUsuario == email);

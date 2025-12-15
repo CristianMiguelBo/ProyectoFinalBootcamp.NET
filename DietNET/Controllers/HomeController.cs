@@ -11,7 +11,6 @@ namespace DietNET.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly DietNetContext _context;
 
-
         public HomeController(ILogger<HomeController> logger, DietNetContext context)
         {
             _logger = logger;
@@ -20,72 +19,65 @@ namespace DietNET.Controllers
 
         public IActionResult Index()
         {
-            int? id = HttpContext.Session.GetInt32("IDUsuario");
-            
-            if (id == null)
-            {
-
+            if (HttpContext.Session.GetInt32("IDUsuario") == null)
                 return RedirectToAction("Login", "Authentication");
 
-            }
             RecetaDAL recetaDAL = new RecetaDAL(_context);
-            HomeViewModel view = new HomeViewModel();
-            view.listaRecetas = recetaDAL.GetAllReceta();
 
+            HomeViewModel view = new HomeViewModel
+            {
+                listaRecetas = recetaDAL.GetAllReceta()
+            };
 
             return View(view);
         }
-        
 
         [HttpGet]
         public IActionResult Buscar(string busqueda)
         {
+            if (HttpContext.Session.GetInt32("IDUsuario") == null)
+                return RedirectToAction("Login", "Authentication");
+
             RecetaDAL recetaDAL = new RecetaDAL(_context);
-            HomeViewModel view = new HomeViewModel();
-            ViewBag.Busqueda = busqueda; // <-- AQUÍ GUARDAMOS EL TEXTO BUSCADO
 
-
-            if (!string.IsNullOrEmpty(busqueda))
+            HomeViewModel view = new HomeViewModel
             {
-            view.listaRecetas = recetaDAL.GetRecetaByName(busqueda);
+                listaRecetas = string.IsNullOrWhiteSpace(busqueda)
+                    ? recetaDAL.GetAllReceta()
+                    : recetaDAL.GetRecetaByName(busqueda)
+            };
 
-            return View("Index",view);
+            ViewBag.Busqueda = busqueda;
 
-            }
-            else
-            {
-                view.listaRecetas = recetaDAL.GetAllReceta();
-
-                return View("Index", view);
-            }
+            return View("Index", view);
         }
 
         [HttpGet]
-        public ActionResult Recetas(string busqueda, int[] categorias)
+        public IActionResult Recetas(string busqueda, int[] categorias)
         {
+            if (HttpContext.Session.GetInt32("IDUsuario") == null)
+                return RedirectToAction("Login", "Authentication");
+
             RecetaDAL recetaDAL = new RecetaDAL(_context);
-            HomeViewModel view = new HomeViewModel();
-            view.listaRecetas = recetaDAL.GetRecetasFiltradas(busqueda, categorias);
 
+            HomeViewModel view = new HomeViewModel
+            {
+                listaRecetas = recetaDAL.GetRecetasFiltradas(busqueda, categorias)
+            };
 
-            ViewBag.CategoriasSeleccionadas = categorias ?? Array.Empty<int>();
             ViewBag.Busqueda = busqueda;
+            ViewBag.CategoriasSeleccionadas = categorias ?? Array.Empty<int>();
 
-            return View("Index",view);
-        }
-       
-
-        
-
-        public IActionResult Privacy()
-        {
-            return View();
+            return View("Index", view);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
     }
 }
