@@ -167,7 +167,12 @@ namespace DietNET.Controllers
             List<Receta> recetasBetadas = new List<Receta>();
 
             // 1. reciger el dia entero (mismo plan, mismo diaSemana)
-            recetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana);
+            recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana));
+
+            if (entradaActual.FkdiaSemana > 1)
+            {
+                recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana - 1)));
+            }
 
             // 2. recoger del dia anterior
             // 3. recoger del dia siguiente
