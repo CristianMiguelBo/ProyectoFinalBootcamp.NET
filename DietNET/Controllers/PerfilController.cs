@@ -1,6 +1,7 @@
 ﻿using DietNET.DAL;
 using DietNET.Models;
 using DietNET.Models.ViewModels;
+using DietNET.Tools;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DietNET.Controllers
@@ -66,7 +67,71 @@ namespace DietNET.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult EditarPerfil(EditarPerfilViewModel model)
+        public async Task<IActionResult> EditarPerfil(EditarPerfilViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View("EditarPerfil", model);
+
+            int? id = HttpContext.Session.GetInt32("IDUsuario");
+            UsuarioDAL dal = new UsuarioDAL(_context);
+            Usuario usuario = dal.GetUsuarioById(id);
+
+            // Comprobar email
+            if (usuario.EmailUsuario != model.EmailUsuario)
+            {
+                if (dal.ExisteEmail(model.EmailUsuario))
+                {
+                    ModelState.AddModelError("EmailUsuario", "Ya existe un usuario con este correo.");
+                    model.usuarioActivo = usuario; // 👈 NECESARIO
+                    return View("EditarPerfil", model);
+                }
+            }
+
+            // Actualizar datos
+            usuario.NombreUsuario = model.NombreUsuario;
+            usuario.EmailUsuario = model.EmailUsuario;
+            usuario.DescripcionUsuario = model.DescripcionUsuario;
+
+            // 📸 SUBIDA DE FOTO (LÓGICA CORRECTA)
+            if (model.FotoPerfil != null && model.FotoPerfil.Length > 0)
+            {
+                // 1️⃣ Borrar foto anterior SOLO si hay nueva
+                if (!string.IsNullOrEmpty(usuario.FotoPerfil))
+                {
+                    string rutaFisica = Path.Combine(
+                        Directory.GetCurrentDirectory(),
+                        "wwwroot",
+                        usuario.FotoPerfil.Replace("~/", "")
+                    );
+
+                    if (System.IO.File.Exists(rutaFisica))
+                        System.IO.File.Delete(rutaFisica);
+                }
+
+                // 2️⃣ Subir nueva foto
+                string rutaImagen = await FilesHelper.UploadImage(
+                    model.FotoPerfil,
+                    ImageFolder.Usuario
+                );
+
+                // 3️⃣ Guardar ruta
+                usuario.FotoPerfil = rutaImagen;
+            }
+
+
+
+            dal.ActualizarUsuario(usuario);
+            if (!string.IsNullOrEmpty(model.Password))
+            {
+                dal.EditarContra(usuario, model.Password);
+            }
+            HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
+            HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
+
+            return RedirectToAction("Cuenta", "Perfil");
+        }
+
+        /*public IActionResult EditarPerfil(EditarPerfilViewModel model)
         {
             if (!ModelState.IsValid)
                 return View("Index", model);
@@ -101,14 +166,18 @@ namespace DietNET.Controllers
 
             // 5. Guardar cambios en el DAL
             dal.ActualizarUsuario(usuario);
-            dal.EditarContra(usuario, model.Password);
+            if(!string.IsNullOrEmpty(model.Password))
+            {
+                dal.EditarContra(usuario, model.Password);
+            }
+            
 
             // 6. Actualizar sesión
             HttpContext.Session.SetString("NombreUsuario", usuario.NombreUsuario);
             HttpContext.Session.SetString("EmailUsuario", usuario.EmailUsuario);
 
             return RedirectToAction("Cuenta", "Perfil");
-        }
+        }*/
 
 
     }
