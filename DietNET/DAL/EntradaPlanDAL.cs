@@ -118,25 +118,24 @@ namespace DietNET.DAL
 
         }
 
-        public List<Receta> GetRecetasUsadas(int planSemanalID, int? diaSemanaID)
+        public List<EntradaPlane> GetRecetasUsadas(int planSemanalID, int? diaSemanaID)
         {
-            List<Receta> recetasUsadas = new List<Receta>();
-            List<EntradaPlane> entradaDia = new List<EntradaPlane>();
+            List<EntradaPlane> entradasDia = new List<EntradaPlane>();
 
             try
             {
-                entradaDia = GetEntradasPlanByPlanSemanalID(planSemanalID)
+                entradasDia = GetEntradasPlanByPlanSemanalID(planSemanalID)
                     .Where(e => e.FkdiaSemana == diaSemanaID)
                     .Where(e => e.Fkreceta != null)
                     .ToList();
 
                 // devuelve entradas con recetas null?
-                return recetasUsadas;
+                return entradasDia;
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"!!! -> GetRecetasUsadas exception:\n{ex.Message}");
-                return recetasUsadas;
+                return entradasDia;
             }
 
         }

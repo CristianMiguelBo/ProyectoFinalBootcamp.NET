@@ -148,36 +148,91 @@ namespace DietNET.Controllers
 
             // 2.Rellenar con una receta que cumpla x condiciones:
             //      2.1. Que la receta no este ya en el mimso dia
-            //      2.2. Que la receta no haya estado presente en el dia anterior
+            //      2.2. Que la receta no haya estado presente en el dia anterior ni en el dia futuro
+            //          (Si la receta estuvo ayer puede estar mañana)
             //      (Si no hay recetas disponibles que cumplan esos requisitos dejar vacio)
             foreach (EntradaPlane entrada in entradasVacias)
             {
                 // Coger entradasdel mismo dia, del anterior y proximo
-                List<Receta> recetasParaRellenar = GetRecetasUsadasActualAnteriorProximo(planActual, entrada);
+                (List<Receta>, List<Receta>, List<Receta>) recetasBetadas = GetRecetasUsadasActualAnteriorProximo(planActual, entrada);
+                List<Receta> betadasPasado = recetasBetadas.Item1;
+                List<Receta> betadasActual = recetasBetadas.Item2;
+                List<Receta> betadasFuturo = recetasBetadas.Item3;
 
-                GetBiblioteca();
+                // mirar que la receta no este en el presente
+                List<Receta> todasRecetas = GetBiblioteca();
+
+                if (betadasActual.Count > 0)
+                {
+                    foreach (Receta receta in betadasActual)
+                    {
+                        todasRecetas.Remove(receta);
+                    }
+                }
+
+                if (betadasPasado.Count > 0)
+                {
+                    foreach (Receta receta in betadasPasado)
+                    {
+                        todasRecetas.Remove(receta);
+                    }
+                }
+
+                if (betadasFuturo.Count > 0)
+                {
+                    foreach (Receta receta in betadasFuturo)
+                    {
+                        todasRecetas.Remove(receta);
+                    }
+                }
+
+
+
+                
             }
-
             return View();
         }
 
-        private List<Receta> GetRecetasUsadasActualAnteriorProximo(PlanSemanal planActual, EntradaPlane entradaActual)
+        private (List<Receta>, List<Receta>, List<Receta>) GetRecetasUsadasActualAnteriorProximo(PlanSemanal planActual, EntradaPlane entradaActual)
         {
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
-            List<Receta> recetasBetadas = new List<Receta>();
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+
+            List<Receta> recetasDiaActual = new List<Receta>();
+            List<Receta> recetasDiaPasado = new List<Receta>();
+            List<Receta> recetasDiaFuturo = new List<Receta>();
+            List<EntradaPlane> entradasRecetasBetadas = new List<EntradaPlane>();
 
             // 1. reciger el dia entero (mismo plan, mismo diaSemana)
-            recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana));
+            entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana);
+            foreach (EntradaPlane entrada in entradasRecetasBetadas)
+            {
+                recetasDiaActual.Add(recetaDAL.GetRecetaById(entrada.Fkreceta));
+            }
 
             // 2. recoger del dia anterior
             if (entradaActual.FkdiaSemana > 1)
             {
-                recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana - 1)));
+                entradasRecetasBetadas.Clear();
+                entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana - 1));
+                foreach (EntradaPlane entrada in entradasRecetasBetadas)
+                {
+                    recetasDiaPasado.Add(recetaDAL.GetRecetaById(entrada.Fkreceta));
+                }
             }
 
             // 3. recoger del dia siguiente
+            if (entradaActual.FkdiaSemana < 7)
+            {
+                entradasRecetasBetadas.Clear();
+                entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana + 1));
+                foreach (EntradaPlane entrada in entradasRecetasBetadas)
+                {
+                    recetasDiaFuturo.Add(recetaDAL.GetRecetaById(entrada.Fkreceta));
+                }
+            }
 
-            return recetasBetadas;
+            return (recetasDiaPasado, recetasDiaActual, recetasDiaFuturo);
         }
 
         private List<Receta> GetBiblioteca()

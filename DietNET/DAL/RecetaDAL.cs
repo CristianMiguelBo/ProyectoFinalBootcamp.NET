@@ -39,7 +39,7 @@ namespace DietNET.DAL
             return receta;
         }
 
-        public Receta GetRecetaById(int idReceta)
+        public Receta GetRecetaById(int? idReceta)
         {
             var receta = _context.Recetas
                 .Include(r => r.RecetaTipoComida)
