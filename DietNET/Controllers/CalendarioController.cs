@@ -134,5 +134,21 @@ namespace DietNET.Controllers
             return RedirectToAction(nameof(PlanSemanal));
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult GeneradorSemanal(int idPlanSemanal)
+        {
+
+            // 1.Coger las entradas vacias de un PlanSemanal
+            //List<EntradaPlane> entradasVacias = 
+
+            // 2.Rellenar con una receta que cumpla x condiciones:
+            //      2.1. Que la receta no este ya en el mimso dia
+            //      2.2. Que la receta no haya estado presente en el dia anterior
+            //      (Si no hay recetas disponibles que cumplan esos requisitos dejar vacio)
+
+            return View();
+        }
+
     }
 }
