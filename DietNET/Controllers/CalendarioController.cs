@@ -158,7 +158,7 @@ namespace DietNET.Controllers
 
         public IActionResult GeneradorSemanal(int? planSemanalID)
         {
-            //Validaciones basicas e inicializacion
+            // Validaciones basicas e inicializacion
             if (planSemanalID == null) return RedirectToAction(nameof(PlanSemanal));
 
             PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
@@ -183,14 +183,28 @@ namespace DietNET.Controllers
             // Traemos TODAS las entradas del plan
             List<EntradaPlane> todasLasEntradas = entradaPlanDAL.GetEntradasPlanByPlanSemanalIDSmall(planSemanalID);
 
+            DateOnly lunesHoy = LunesHelper.GetLunes(DateTime.Now);
+            DateOnly hoy = DateOnly.FromDateTime(DateTime.Today);
+
+            int diaSemanaActual = (int)hoy.DayOfWeek;
+
+            if (diaSemanaActual == 0) // Si es Domingo
+                diaSemanaActual = 7;
+            
+            int diaSemanaAComenzar = 1; // empezamos en Lunes (día 1)
+
+            if (planActual.InicioSemana == lunesHoy)
+                diaSemanaAComenzar = diaSemanaActual + 1;
+            
             // Separamos en memoria las que vamos a rellenar
             List<EntradaPlane> entradasVacias = todasLasEntradas
-                                                .Where(e => e.Fkreceta == null)
-                                                .ToList();
+                                                    .Where(e => e.Fkreceta == null)
+                                                    .Where(e => e.FkdiaSemana >= diaSemanaAComenzar)
+                                                    .ToList();
 
             if (entradasVacias.Count == 0)
             {
-                TempData["MensajeCalendario"] = "⚠️ El plan ya está completo.";
+                TempData["MensajeCalendario"] = "⚠️ El plan ya está completo o solo quedan días pasados para rellenar.";
                 return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
             }
 
@@ -222,7 +236,7 @@ namespace DietNET.Controllers
                 if (diaManana <= 7) idsProhibidos.UnionWith(mapaUsoSemanal[diaManana]);
 
                 List<Receta> candidatos = bibliotecaRecetas
-                    // 1. Filtramos por el TipoComida usando la colección de navegación
+                    // 1. Filtramos por el TipoComida (N:M)
                     .Where(r => r.RecetaTipoComida.Any(tc => tc.FkidTipoComida == tipoComidaId))
                     // 2. Filtramos por las recetas que no se hayan usado recientemente
                     .Where(r => !idsProhibidos.Contains(r.IdReceta))
