@@ -158,7 +158,7 @@ namespace DietNET.Controllers
 
         public IActionResult GeneradorSemanal(int? planSemanalID)
         {
-            // 1. Validaciones básicas e inicialización (SIN CAMBIOS)
+            //Validaciones basicas e inicializacion
             if (planSemanalID == null) return RedirectToAction(nameof(PlanSemanal));
 
             PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
@@ -166,10 +166,10 @@ namespace DietNET.Controllers
             RecetaDAL recetaDAL = new RecetaDAL(_context);
             Random random = new Random();
 
-            // Carga Masiva (Eager Loading)
+            // Carga Masiva
             List<Receta> bibliotecaRecetas = recetaDAL.GetAllReceta();
 
-            // Obtener info del plan (para el return final)
+            // Obtener info del plan
             PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(planSemanalID);
 
             if (planActual == null) return RedirectToAction(nameof(PlanSemanal));
@@ -180,7 +180,7 @@ namespace DietNET.Controllers
                 return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
             }
 
-            // Traemos TODAS las entradas del plan (llenas y vacías)
+            // Traemos TODAS las entradas del plan
             List<EntradaPlane> todasLasEntradas = entradaPlanDAL.GetEntradasPlanByPlanSemanalIDSmall(planSemanalID);
 
             // Separamos en memoria las que vamos a rellenar
@@ -194,7 +194,7 @@ namespace DietNET.Controllers
                 return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
             }
 
-            // Mapa de Uso en Memoria (SIN CAMBIOS)
+            // Mapa de Uso en Memoria
             Dictionary<int, HashSet<int>> mapaUsoSemanal = new Dictionary<int, HashSet<int>>();
             for (int i = 1; i <= 7; i++) mapaUsoSemanal[i] = new HashSet<int>();
 
@@ -206,59 +206,39 @@ namespace DietNET.Controllers
                 }
             }
 
-
-            // -----------------------------------------------------------------------
-            // 3. El Bucle Rápido (Corregido para relación N:M)
-            // -----------------------------------------------------------------------
             foreach (EntradaPlane entrada in entradasVacias)
             {
                 int diaActual = entrada.FkdiaSemana.Value;
-                int tipoComidaId = entrada.FktipoComida.Value; // <-- ID del TipoComida que buscamos
+                int tipoComidaId = entrada.FktipoComida.Value;
                 int diaAyer = diaActual - 1;
                 int diaManana = diaActual + 1;
 
-                // ... [Restricciones temporales (idsProhibidos)] ...
-
-                // Construimos la lista de IDs prohibidos (sin cambios)
+                // Construimos la lista de IDs prohibidos
                 HashSet<int> idsProhibidos = new HashSet<int>();
 
-                // Restricciones temporales (Hoy, Ayer, Mañana)
+                // Restricciones temporales
                 idsProhibidos.UnionWith(mapaUsoSemanal[diaActual]);
                 if (diaAyer >= 1) idsProhibidos.UnionWith(mapaUsoSemanal[diaAyer]);
                 if (diaManana <= 7) idsProhibidos.UnionWith(mapaUsoSemanal[diaManana]);
 
-
-                // ** CAMBIO CLAVE AQUÍ: Filtrado N:M **
                 List<Receta> candidatos = bibliotecaRecetas
-                                            // 1. Filtramos por el TipoComida usando la colección de navegación
-                                            // (Asumiendo que la propiedad se llama 'FktipoComidas' o similar)
-                                            // Usamos Any() para verificar si la colección contiene el ID necesario.
-                                            .Where(r => r.RecetaTipoComida.Any(tc => tc.FkidTipoComida == tipoComidaId))
-
-                                            // 2. Filtramos por las recetas que no se hayan usado recientemente
-                                            .Where(r => !idsProhibidos.Contains(r.IdReceta))
-                                            .ToList();
-
-                // ... [Resto de la lógica de asignación (SIN CAMBIOS)] ...
+                    // 1. Filtramos por el TipoComida usando la colección de navegación
+                    .Where(r => r.RecetaTipoComida.Any(tc => tc.FkidTipoComida == tipoComidaId))
+                    // 2. Filtramos por las recetas que no se hayan usado recientemente
+                    .Where(r => !idsProhibidos.Contains(r.IdReceta))
+                    .ToList();
 
                 if (candidatos.Count > 0)
                 {
-                    // Elegir receta
                     Receta elegida = candidatos[random.Next(candidatos.Count)];
-
-                    // A. MODIFICAR EL OBJETO EN MEMORIA
                     entrada.Fkreceta = elegida.IdReceta;
-
-                    // B. ACTUALIZAR EL MAPA EN MEMORIA (para la siguiente iteración)
                     mapaUsoSemanal[diaActual].Add(elegida.IdReceta);
                 }
             }
 
             _context.SaveChanges();
-
-            TempData["MensajeCalendario"] = "✅ Plan generado en tiempo récord.";
+            TempData["MensajeCalendario"] = "✅ Plan ha sido generado correctamente!.";
             return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
         }
-
     }
 }
