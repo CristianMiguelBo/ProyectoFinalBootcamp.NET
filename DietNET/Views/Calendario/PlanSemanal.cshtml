@@ -72,9 +72,18 @@
 
     <div class="d-flex">
         <div class="input-group scale-hover">
-            <button id="btnAuto" aria-label="Generador automático" class="btn br-18 shadow-none btn-sm align-items-center gap-1">
+            <a id="btnAuto" aria-label="Limpiar Plan" class="btn br-18 shadow-none btn-sm align-items-center gap-1"
+               asp-controller="Calendario"
+               asp-action="BorrarEntradasDelPlanSemanalActual"
+               asp-route-planSemanalID="@Model.PlanSemanalActual.IdPlanSemanal">
+                Vaciar Plan
+            </a>
+            <a id="btnAuto" aria-label="Generador automático" class="btn br-18 shadow-none btn-sm align-items-center gap-1"
+                    asp-controller="Calendario"
+                    asp-action="GeneradorSemanal"
+                    asp-route-planSemanalID="@Model.PlanSemanalActual.IdPlanSemanal">
                 Generador automatico
-            </button>
+            </a>
 
             <!-- Botón Descargar PDF -->
             <a asp-controller=""

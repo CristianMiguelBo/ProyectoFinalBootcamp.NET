@@ -98,6 +98,26 @@ namespace DietNET.DAL
 
         }
 
+        public List<EntradaPlane> GetEntradasPlanByPlanSemanalIDSmall(int? planSemanalID)
+        {
+            List<EntradaPlane> entradasDelPlan = new List<EntradaPlane>();
+
+            try
+            {
+                entradasDelPlan = _context.EntradaPlanes
+                    .Where(e => e.FkplanSemanalNavigation.IdPlanSemanal == planSemanalID)
+                    .ToList();
+
+                return entradasDelPlan;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"!!! -> GetEntradasPlanByPlanSemanalID exception:\n{ex.Message}");
+                return entradasDelPlan;
+            }
+
+        }
+
         public List<EntradaPlane> GetEntradasPlanSinRecetaByPlanSemanalID(int? planSemanalID)
         {
             List<EntradaPlane> entradasVaciasDelPlan = new List<EntradaPlane>();
