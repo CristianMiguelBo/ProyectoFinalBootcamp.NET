@@ -1,0 +1,22 @@
+﻿.recipe-form {
+    max-width: 960px;
+    border-radius: 18px;
+}
+
+/* Paso de preparación */
+#stepsList .step-text {
+    white-space: pre-wrap;
+}
+
+/* Mejoras pequeñas de responsive */
+@media (max-width: 768px) {
+    .recipe-form {
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+.list-group-item div.ms-2 {
+    overflow: hidden;
+    word-wrap: break-word;
+}

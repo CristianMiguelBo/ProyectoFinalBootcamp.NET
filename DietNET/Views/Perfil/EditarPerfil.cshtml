@@ -1,0 +1,131 @@
+﻿@using DietNET.Models.ViewModels
+@model EditarPerfilViewModel
+
+@{
+    ViewData["Title"] = "Editar perfil";
+}
+
+<link rel="stylesheet" href="~/css/EditarPerfil.css" asp-append-version="true" />
+
+<div class="d-flex justify-content-between align-items-center my-3">
+    <a asp-controller="Perfil"
+       asp-action="Cuenta"
+       class="btn shadow-none scale-hover btn-explorar-recetas">
+        Cancelar
+    </a>
+
+    <button type="submit" form="formEditarPerfil" class="btn shadow-none btn-dark scale-hover btn-explorar-recetas">
+        Guardar
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form 
+            id="formEditarPerfil"
+              method="post"
+              enctype="multipart/form-data"
+              asp-controller="Perfil"
+              asp-action="EditarPerfil">
+
+            <div class="row g-4 align-items-center">
+
+                <!-- FOTO PERFIL -->
+                <div class="col-12 col-md-4 text-center">
+
+                    <div class="profile-avatar-edit my-4 mx-auto">
+                        <img id="previewFotoPerfil"
+                             src="@Url.Content(Model.FotoPerfilActual ?? "~/img/default-user.png")"
+                             alt="Perfil" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="fotoPerfil" class="btn shadow-none btn-explorar-recetas">
+                            Cambiar foto
+                        </label>
+
+                        <input type="file"
+                               id="fotoPerfil"
+                               name="FotoPerfil"
+                               class="d-none"
+                               accept="image/*" />
+                    </div>
+
+                    <p class="form-text">
+                        Formatos: JPG, PNG. Máximo 2 MB.
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-8">
+
+                    <div class="mb-4">
+                        <label asp-for="NombreUsuario" class="form-label"></label>
+                        <input asp-for="NombreUsuario" class="form-control shadow-none" />
+                        <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="DescripcionUsuario" class="form-label"></label>
+                        <textarea asp-for="DescripcionUsuario"
+                                  class="form-control shadow-none"
+                                  rows="3"
+                                  placeholder="Enamorado de la gastronomía italiana..."></textarea>
+                        <span asp-validation-for="DescripcionUsuario" class="text-danger"></span>
+                    </div>
+
+
+                    <div class="mb-4">
+                        <label asp-for="EmailUsuario" class="form-label"></label>
+                        <input asp-for="EmailUsuario" class="form-control shadow-none" />
+                        <span asp-validation-for="EmailUsuario" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control shadow-none" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<script>
+    document.getElementById("fotoPerfil").addEventListener("change", function (event) {
+
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // Validar tipo
+        if (!file.type.startsWith("image/")) {
+            alert("El archivo seleccionado no es una imagen");
+            this.value = "";
+            return;
+        }
+
+        // Validar tamaño (2 MB)
+        const maxSize = 2 * 1024 * 1024;
+        if (file.size > maxSize) {
+            alert("La imagen no puede superar los 2 MB");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            document.getElementById("previewFotoPerfil").src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    });
+</script>
+

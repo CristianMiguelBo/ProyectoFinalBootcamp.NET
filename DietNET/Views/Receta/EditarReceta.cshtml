@@ -1,0 +1,245 @@
+﻿@using DietNET.Models.ViewModels
+@model EditarRecetaViewModel
+@{
+    ViewData["Title"] = "Editar receta";
+}
+
+<link rel="stylesheet" href="~/css/EditarReceta.css" asp-append-version="true" />
+
+<div class="container py-4">
+
+    <!-- BOTÓN VOLVER -->
+    <div class="mb-3">
+        <a asp-controller="Perfil" asp-action="Cuenta" aria-label="Volver a mi cuenta" class="text-dark d-inline-flex align-items-center">
+            <i class="bi bi-arrow-left me-1"></i>
+            <span>Volver</span>
+        </a>
+    </div>
+
+    <h2>Editar @Model.Titulo</h2>
+    <h3 class="h6 mb-4 text-danger">*Todos los campos son obligatorios*</h3>
+
+    <!-- FORMULARIO -->
+    <form method="post" asp-controller="Receta" asp-action="EditarReceta" enctype="multipart/form-data">
+
+        <div class="row g-4">
+
+            <!-- Nombre -->
+            <div class="col-12">
+                <label asp-for="Titulo" class="form-label">Nombre de la receta</label>
+                <input asp-for="Titulo" type="text" name="Titulo" class="form-control shadow-none" value="@Model.Titulo">
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+
+            </div>
+
+            <!-- Descripción -->
+            <div class="col-12">
+                <label asp-for="Descripcion" class="form-label">Descripción</label>
+                <textarea asp-for="Descripcion" name="Descripcion" class="form-control shadow-none" rows="3" value="@Model.Descripcion"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <!-- Ingredientes -->
+            <div class="col-12 col-md-6">
+                <label for="ingredientSearch" class="form-label">Ingredientes</label>
+
+                <!-- Buscador -->
+                <div class="mb-2 position-relative">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                        <input type="text"
+                               id="ingredientSearch"
+                               class="form-control shadow-none"
+                               placeholder="Buscar ingrediente..."
+                               autocomplete="off"
+                               aria-label="Limpiar búsqueda de ingredientes">
+                        <button type="button" id="clearIngredientSearch" aria-label="Eliminar ingrediente" class="btn shadow-none btn-outline-secondary">
+                            <i class="bi bi-x" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Sugerencias -->
+                    <ul id="ingredientSuggestions"
+                        class="list-group position-absolute w-100 mt-1 d-none"
+                        role="listbox">
+                    </ul>
+                </div>
+
+                <p class="form-text mb-2">Selecciona un ingrediente y luego indica la cantidad y unidad.</p>
+
+                <!-- Tabla de ingredientes -->
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ingrediente</th>
+                                <th style="width: 40%;">Cantidad / Unidad</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ingredientsList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Para cuántas personas -->
+            <div class="col-12 col-md-6">
+                <label for="Comensales" class="form-label">Personas</label>
+                <select asp-for="Comensales" id="Comensales" name="Comensales" class="form-select shadow-none">
+                    <option value="">Selecciona...</option>
+
+                    @for(int i = 1; i <= 4; i++)
+                    {
+                        @if(i == Model.Comensales)
+                        {
+                            <option value="@i" selected>@i persona</option>
+                        }
+                        else
+                        {
+                            <option value="@i">@i persona</option>
+
+                        }
+                       
+                    }
+
+                    
+                </select>
+                <span asp-validation-for="Comensales" class="text-danger"></span>
+
+
+                <!-- Etiquetas -->
+                <div class="mb-3">
+                    <legend class="form-label mb-1">Tipo de comida</legend>
+                    <div class="row row-cols-2 g-1">
+                        @foreach (TipoComida tipo in Model.CheckTiposComida)
+                        {
+                            var idChk = $"tipo_{tipo.IdTipoComida}";
+
+                            <div class="col">
+                                <div class="form-check">
+                                    <input class="form-check-input shadow-none"
+                                           type="checkbox"
+                                           id="@idChk"
+                                           name="TiposComida"
+                                           value="@tipo.IdTipoComida"
+                                           @(Model.TiposComidaReceta != null &&
+                                             Model.TiposComidaReceta.Any(r => r.FkidTipoComida == tipo.IdTipoComida)
+                                             ? "checked" : "") />
+
+                                    <label class="form-check-label" for="@idChk">
+                                        @tipo.DescripcionTipoComida
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Tiempo preparación -->
+                <div class="mb-3">
+                    <label for="tiempoPreparacion" class="form-label">
+                        Tiempo de preparación (minutos)
+                    </label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range"
+                               class="form-range"
+                               min="0"
+                               max="180"
+                               step="5"
+                               value="@Model.TiempoPreparacionMin"
+                               id="tiempoPreparacion"
+                               name="TiempoPreparacionMin"
+                               aria-describedby="tiempoHelp tiempoValor" />
+                        <span id="tiempoValor" class="badge bg-light text-dark border">
+                            20 min
+                        </span>
+                    </div>
+                    <div id="tiempoHelp" class="form-text">
+                        Ajusta el tiempo aproximado que tarda en prepararse.
+                    </div>
+                </div>
+
+
+                <!-- PREPARACIÓN (pasos) -->
+                <section class="mt-4">
+                    <h3 class="h5 mb-3">Preparación</h3>
+
+                    <div class="mb-3">
+                        <label for="stepText" class="form-label">
+                            Escribe el paso <span id="currentStepNumber">1</span>
+                        </label>
+                        <textarea id="stepText"
+                                  class="form-control shadow-none"
+                                  rows="3"
+                                  aria-describedby="stepHelp"></textarea>
+                        <div id="stepHelp" class="form-text">
+                            Escribe el paso y pulsa <strong>Añadir paso</strong>. Luego podrás editarlo o eliminarlo.
+                        </div>
+                    </div>
+
+                    <div class="mb-3 d-flex flex-wrap gap-2">
+                        <button type="button" id="btnAddStep" class="btn shadow-none btn-dark btn-sm br-18">
+                            Añadir paso
+                        </button>
+                        <button type="button" id="btnClearStep" class="btn btn-outline-secondary btn-sm shadow-none br-18">
+                            Limpiar texto
+                        </button>
+                    </div>
+
+                    <ol id="stepsList"
+                        class="list-group list-group-numbered"
+                        aria-live="polite"
+                        aria-label="Lista de pasos de la receta">
+                    </ol>
+                </section>
+
+                <div class="form-group">
+                    <div class="img me-4">
+                        <label class="form-label">Imagen Actual</label>
+                        <img src="@Url.Content(Model.ImgRecetaRuta)" alt="Imagen actual de la receta @Model.Titulo" />
+                    </div>
+                    <div class="file">
+                        <label asp-for="ImagenReceta" class="form-label">Cambiar Imagen</label>
+                        <input asp-for="ImagenReceta" type="file" class="form-control shadow-none br-18" />
+                        <span asp-validation-for="ImagenReceta" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <input name="IdReceta" type="hidden" value="@Model.IdReceta" />
+
+
+                <!-- BOTONES FORM -->
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-primary br-18 shadow-none">
+                        Guardar receta
+                    </button>
+                    <a asp-controller="Perfil" asp-action="Cuenta" class="btn btn-outline-secondary shadow-none br-18">
+                        Cancelar
+                    </a>
+                </div>
+
+            </div>
+    </form>
+</div>
+
+<script>
+    const availableIngredients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.ListaIngredientes.Select(i => new { Id = i.IdIngredientes, Nombre = i.NombreIngredientes })
+    ));
+    const availableUnits = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.ListaUnidades.Select(u => new { Id = u.IdUnidad, Nombre = u.DescripcionUnidad })
+    ));
+    const pasosReceta = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.PasosReceta.Select(p => new { Id = p.IdPasosReceta, Texto = p.DescripcionPaso, Paso = p.Paso })
+    ));
+    const recetaIngredientes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.RecetasIngrediente.Select(ri => new {
+            Id = ri.IdRecetasIngredientes,
+            IngredienteId = ri.FkidIngrediente,
+            UnidadId = ri.FkidUnidad,
+            Cantidad = ri.Cantidad
+        })
+    ));
+</script>
+<script src="~/js/EditarReceta.js" asp-append-version="true"></script>

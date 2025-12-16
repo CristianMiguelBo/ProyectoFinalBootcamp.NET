@@ -1,0 +1,133 @@
+﻿{
+   "CodeGenerationMode": 4,
+   "ContextClassName": "DietNetContext",
+   "ContextNamespace": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "IrregularWords": null,
+   "MinimumProductVersion": "2.6.1224",
+   "ModelNamespace": null,
+   "OutputContextPath": null,
+   "OutputPath": "Models",
+   "PluralRules": null,
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "DietNET",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 2,
+   "SelectedToBeGenerated": 0,
+   "SingularRules": null,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "[dbo].[AlergenoIngredientes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Alergenos]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[CategoriaIngredienteRestricciones]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[CategoriaIngredientes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DiaSemanas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Dificultades]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[EntradaPlanes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[IngredienteCategoriaIngredientes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Ingredientes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[PasoRecetas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[PlanSemanal]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RecetaIngredientes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Recetas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RecetaTipoComidas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Restricciones]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[TipoComidas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Unidades]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[UsuarioAlergenos]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[UsuarioRecetaFavoritas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[UsuarioRestricciones]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Usuarios]",
+         "ObjectType": 0
+      }
+   ],
+   "UiHint": null,
+   "UncountableWords": null,
+   "UseAsyncStoredProcedureCalls": true,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": false,
+   "UseDatabaseNamesForRoutines": true,
+   "UseDateOnlyTimeOnly": true,
+   "UseDbContextSplitting": false,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": true,
+   "UseInternalAccessModifiersForSprocsAndFunctions": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UsePrefixNavigationNaming": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false,
+   "UseT4Split": false
+}

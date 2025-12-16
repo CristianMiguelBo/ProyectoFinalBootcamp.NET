@@ -1,0 +1,186 @@
+﻿/* =======================
+   Buscador
+   ======================= */
+
+.buscador-recetas {
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #e2e2ea; /* contorno gris suave */
+}
+
+    /* Lupa del buscador */
+    .buscador-recetas .input-group-text,
+    .buscador-recetas .form-control {
+        background-color: #f7f7f7;
+        border: none;
+    }
+
+        /* Quitar focus azul */
+        .buscador-recetas .form-control:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+
+/* =======================
+   Checkbox de filtros
+   ======================= */
+
+.btn-check {
+    /* Checkbox de Bootstrap es invisible, no necesita borde */
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+}
+
+#checkboxIndex .filtro-chip {
+    margin: 30px 8px 30px 0;
+    border-radius: 20px;
+}
+
+/* estado checked / hover */
+.btn-check:active + .btn-outline-secondary,
+.btn-outline-secondary:hover,
+.btn-check:checked + .btn-outline-secondary,
+.btn-outline-secondary.active,
+.btn-outline-secondary.dropdown-toggle.show,
+.btn-outline-secondary:active {
+    color: black;
+    background: #e9f0ce;
+    border-color: #687339;
+}
+
+/* tick cuando está marcado */
+.btn-outline-secondary::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+}
+
+.btn-check:checked + .btn-outline-secondary::before {
+    content: "✓";
+    margin-right: 6px;
+    width: auto;
+    transition: .2s;
+}
+
+
+/* =======================
+   Tarjetas
+   ======================= */
+
+/* enlace sin aspecto de enlace */
+.recipe-card-link {
+    display: block;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+    /* evitar color azul/subrayado en TODOS los estados del enlace */
+    .recipe-card-link:hover,
+    .recipe-card-link:focus,
+    .recipe-card-link:active {
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+
+.recipe-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+/* hover solo mueve la tarjeta */
+.recipe-card-link:hover .recipe-card {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* contenedor de imagen */
+.recipe-thumb {
+    position: relative;
+}
+
+    .recipe-thumb img {
+        height: 120px;
+        width: 100%;
+        border-radius: 16px 16px 12px 12px;
+        background: #e9e5f8;
+        margin-bottom: 6px;
+        object-fit: cover;
+    }
+
+/* etiqueta flotante con tipos de comida */
+.recipe-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ffffff;
+    border-radius: 999px;
+    border: 1px solid #d0d0d8;
+    padding: 3px 10px;
+    font-size: .70rem;
+    color: #000;
+    white-space: nowrap;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* zona texto */
+.recipe-body {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-title {
+    font-weight: 600;
+    font-weight: 600;
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recipe-desc {
+    font-size: .8rem;
+    color: #7a7a85;
+    font-size: .85rem;
+    color: #4b4b57;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 2.5rem;
+}
+
+.recipe-meta {
+    font-size: .75rem;
+    color: #50505a;
+}
+
+    .recipe-meta i {
+        margin-right: 4px;
+    }
+
+
+@media (max-width: 768px) {
+    #checkboxIndex {
+        margin: 10px 0;
+        align-items: center !important;
+        text-align: center;
+    }
+    #checkboxIndex .filtro-chip {
+        margin: 10px;
+    }
+}

@@ -1,26 +1,97 @@
 html {
-    font-size: 14px;
-}
-
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
     position: relative;
     min-height: 100%;
 }
 
-body {
-    margin-bottom: 60px;
+#logo {
+    width: 50px;
 }
 
-body > header > nav > div > div > ul {
-        justify-content: right;
+/* Bordes Botones */
+.br-18 {
+    border-radius: 18px;
+}
+
+/* Botones que se agrandan */
+.scale-hover:hover {
+    transform: scale(1.05) !important;
+}
+
+/* ============================
+   NAVBAR
+   ============================ */
+
+/* Espaciado extra */
+.main-nav__link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    color: #000;
+    text-decoration: none;
+}
+
+/* ICONO INACTIVO */
+.main-nav__icon {
+    font-size: 1.4rem;
+    color: #888;
+    transition: color .2s ease, transform .15s ease;
+}
+
+/* ICONO ACTIVO (solo el icono cambia de color) */
+.main-nav__link.is-active .main-nav__icon-wrapper, .main-nav__link:hover .main-nav__icon-wrapper {
+    color: #a5b945 !important;
+    background-color: #e9f0ce;
+    border-radius: 20px;
+}
+
+#mainNav > ul > li > a > span.main-nav__icon-wrapper {
+    width: 50px;
+    text-align: center;
+}
+
+/* El texto NO cambia de color */
+.main-nav__label {
+    font-size: .85rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Accesibilidad */
+.main-nav__link:focus-visible {
+    outline: 2px solid #e9f0ce;
+    outline-offset: 4px;
+}
+
+/* Foto de perfil */
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+    .profile-avatar img {
+        width: 100%;
+    }
+
+/* Móvil: layout limpio y más espaciado */
+@media (max-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+    .main-nav__list {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .main-nav__link {
+        padding: 6px 10px;
+    }
 }
