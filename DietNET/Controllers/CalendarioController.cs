@@ -254,93 +254,11 @@ namespace DietNET.Controllers
                 }
             }
 
-            // Guardado por Lotes
             _context.SaveChanges();
 
             TempData["MensajeCalendario"] = "✅ Plan generado en tiempo récord.";
             return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
         }
-
-
-        //private (List<Receta>, List<Receta>, List<Receta>) GetRecetasUsadasActualAnteriorProximo(PlanSemanal planActual, EntradaPlane entradaActual)
-        //{
-        //    EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
-        //    RecetaDAL recetaDAL = new RecetaDAL(_context);
-
-        //    List<Receta> recetasDiaActual = new List<Receta>();
-        //    List<Receta> recetasDiaPasado = new List<Receta>();
-        //    List<Receta> recetasDiaFuturo = new List<Receta>();
-        //    List<EntradaPlane> entradasRecetasBetadas = new List<EntradaPlane>();
-
-        //    // 1. reciger el dia entero (mismo plan, mismo diaSemana)
-        //    entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana);
-        //    foreach (EntradaPlane entrada in entradasRecetasBetadas)
-        //    {
-        //        recetasDiaActual.Add(recetaDAL.GetRecetaById(entrada.Fkreceta));
-        //    }
-
-        //    // 2. recoger del dia anterior
-        //    if (entradaActual.FkdiaSemana > 1)
-        //    {
-        //        entradasRecetasBetadas.Clear();
-        //        entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana - 1));
-        //        foreach (EntradaPlane entrada in entradasRecetasBetadas)
-        //        {
-        //            recetasDiaPasado.Add(recetaDAL.GetRecetaById(entrada.Fkreceta));
-        //        }
-        //    }
-
-        //    // 3. recoger del dia siguiente
-        //    if (entradaActual.FkdiaSemana < 7)
-        //    {
-        //        entradasRecetasBetadas.Clear();
-        //        entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana + 1));
-        //        foreach (EntradaPlane entrada in entradasRecetasBetadas)
-        //        {
-        //            recetasDiaFuturo.Add(recetaDAL.GetRecetaById(entrada.Fkreceta));
-        //        }
-        //    }
-
-        //    return (recetasDiaPasado, recetasDiaActual, recetasDiaFuturo);
-        //}
-
-        //private List<Receta> GetRecetasEntrada(int? planSemanalID, int? diaSemana)
-        //{
-        //    PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
-        //    EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
-        //    RecetaDAL recetaDAL = new RecetaDAL(_context);
-
-        //    List<EntradaPlane> entradasRecetasBetadas = new List<EntradaPlane>();
-        //    List<Receta> recetasBetadas = new List<Receta>();
-
-        //    // reciger el dia entero (mismo plan, mismo diaSemana)
-        //    entradasRecetasBetadas = entradaPlanDAL.GetRecetasUsadas(planSemanalID, diaSemana);
-        //    foreach (EntradaPlane e in entradasRecetasBetadas)
-        //    {
-        //        Receta r = recetaDAL.GetRecetaById(e.Fkreceta);
-        //        if (r != null)
-        //            recetasBetadas.Add(r);
-        //    }
-
-        //    return recetasBetadas;
-        //}
-
-        //private List<Receta> GetBiblioteca()
-        //{
-        //    List<Receta> biblioteca = new List<Receta>();
-        //    int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
-
-        //    RecetaDAL recetaDAL = new RecetaDAL(_context);
-        //    FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
-
-        //    List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(userID);
-        //    List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(userID);
-
-        //    biblioteca.AddRange(recetasUsuario);
-        //    biblioteca.AddRange(recetasFavoritas);
-
-        //    return biblioteca;
-        //}
 
     }
 }
