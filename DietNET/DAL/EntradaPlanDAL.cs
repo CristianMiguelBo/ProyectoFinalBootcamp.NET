@@ -105,6 +105,7 @@ namespace DietNET.DAL
             try
             {
                 entradasDelPlan = _context.EntradaPlanes
+                    .Include(r => r.FktipoComidaNavigation)
                     .Where(e => e.FkplanSemanalNavigation.IdPlanSemanal == planSemanalID)
                     .ToList();
 
