@@ -44,6 +44,14 @@ namespace DietNET.DAL
             return entradaPlan;
         }
 
+        public List<EntradaPlane> GetEntradasPlanByIdReceta(int? IdReceta)
+        {
+
+            return _context.EntradaPlanes
+                .Where(e => e.Fkreceta == IdReceta)
+                .ToList();
+        }
+
         public List<EntradaPlane> GetAllEntradasPlanByUserID(int? userID)
         {
             if (userID == null) return new List<EntradaPlane>();
