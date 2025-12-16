@@ -4,8 +4,6 @@ using DietNET.Models.ViewModels;
 using DietNET.Services;
 using DietNET.Tools;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using Microsoft.IdentityModel.Tokens;
 
 namespace DietNET.Controllers
 {

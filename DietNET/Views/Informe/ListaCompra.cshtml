@@ -1,0 +1,87 @@
+﻿@using DietNET.Models.ViewModels
+@model ListaCompraViewModel
+
+@{
+    ViewData["Title"] = "Lista de Compra";
+	Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <img class="mb-4" src="/recursos/logo.png" />
+    <title>Lista de la compra @Model.FechaInicioSemana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 20px;
+            color: #333;
+        }
+
+        img {
+            width: 100px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.1em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>Lista de la compra para la semana de @Model.FechaInicioSemana</h1>
+    <p>Usuario: @Model.NombreUsuario</p>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Ingrediente</th>
+                <th>Cantidad</th>
+                <th>Unidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.ListaCompraIngredientes)
+            {
+                <tr>
+                    <td>@row.NombreIngredientes</td>
+                    <td>@row.Cantidad</td>
+                    <td>@row.DescripcionUnidad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

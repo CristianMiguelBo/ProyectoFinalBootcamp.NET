@@ -10,14 +10,14 @@
 
     <!-- BOTÓN VOLVER -->
     <div class="mb-3">
-        <a asp-controller="Perfil" asp-action="Cuenta" class="text-dark d-inline-flex align-items-center">
+        <a asp-controller="Perfil" asp-action="Cuenta" aria-label="Volver a mi cuenta" class="text-dark d-inline-flex align-items-center">
             <i class="bi bi-arrow-left me-1"></i>
             <span>Volver</span>
         </a>
     </div>
 
-    <h2 class="mb-4">Editar @Model.Titulo</h2>
-    <h6 class="mb-4 text-warning">*Todos los campos son obligatorios*</h6>
+    <h2>Editar @Model.Titulo</h2>
+    <h3 class="h6 mb-4 text-danger">*Todos los campos son obligatorios*</h3>
 
     <!-- FORMULARIO -->
     <form method="post" asp-controller="Receta" asp-action="EditarReceta" enctype="multipart/form-data">
@@ -46,14 +46,15 @@
                 <!-- Buscador -->
                 <div class="mb-2 position-relative">
                     <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
                         <input type="text"
                                id="ingredientSearch"
                                class="form-control shadow-none"
                                placeholder="Buscar ingrediente..."
-                               autocomplete="off">
-                        <button type="button" id="clearIngredientSearch" class="btn shadow-none btn-outline-secondary">
-                            <i class="bi bi-x"></i>
+                               autocomplete="off"
+                               aria-label="Limpiar búsqueda de ingredientes">
+                        <button type="button" id="clearIngredientSearch" aria-label="Eliminar ingrediente" class="btn shadow-none btn-outline-secondary">
+                            <i class="bi bi-x" aria-hidden="true"></i>
                         </button>
                     </div>
 
@@ -83,8 +84,8 @@
 
             <!-- Para cuántas personas -->
             <div class="col-12 col-md-6">
-                <label asp-for="Comensales" class="form-label">Personas</label>
-                <select asp-for="Comensales" name="Comensales" class="form-select shadow-none">
+                <label for="Comensales" class="form-label">Personas</label>
+                <select asp-for="Comensales" id="Comensales" name="Comensales" class="form-select shadow-none">
                     <option value="">Selecciona...</option>
 
                     @for(int i = 1; i <= 4; i++)
@@ -112,15 +113,22 @@
                     <div class="row row-cols-2 g-1">
                         @foreach (TipoComida tipo in Model.CheckTiposComida)
                         {
+                            var idChk = $"tipo_{tipo.IdTipoComida}";
+
                             <div class="col">
                                 <div class="form-check">
                                     <input class="form-check-input shadow-none"
                                            type="checkbox"
+                                           id="@idChk"
                                            name="TiposComida"
-                                           value="@tipo.IdTipoComida" @(Model.TiposComidaReceta != null && 
-                                           Model.TiposComidaReceta.Any(r => r.FkidTipoComida == tipo.IdTipoComida) ? 
-                                           "checked" : "") />
-                                    <label class="form-check-label">@tipo.DescripcionTipoComida</label>
+                                           value="@tipo.IdTipoComida"
+                                           @(Model.TiposComidaReceta != null &&
+                                             Model.TiposComidaReceta.Any(r => r.FkidTipoComida == tipo.IdTipoComida)
+                                             ? "checked" : "") />
+
+                                    <label class="form-check-label" for="@idChk">
+                                        @tipo.DescripcionTipoComida
+                                    </label>
                                 </div>
                             </div>
                         }
@@ -154,7 +162,7 @@
 
                 <!-- PREPARACIÓN (pasos) -->
                 <section class="mt-4">
-                    <h2 class="h5 mb-3">Preparación</h2>
+                    <h3 class="h5 mb-3">Preparación</h3>
 
                     <div class="mb-3">
                         <label for="stepText" class="form-label">
@@ -188,7 +196,7 @@
                 <div class="form-group">
                     <div class="img me-4">
                         <label class="form-label">Imagen Actual</label>
-                        <img src="@Url.Content(Model.ImgRecetaRuta)" />
+                        <img src="@Url.Content(Model.ImgRecetaRuta)" alt="Imagen actual de la receta @Model.Titulo" />
                     </div>
                     <div class="file">
                         <label asp-for="ImagenReceta" class="form-label">Cambiar Imagen</label>

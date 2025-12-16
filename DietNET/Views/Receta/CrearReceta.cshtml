@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="~/css/CrearReceta.css" asp-append-version="true" />
 
 <div class="container py-4">
-    <h2 class="mb-4">Crear nueva receta</h2>
-    <h6 class="mb-4 text-warning">*Todos los campos son obligatorios*</h6>
+    <h2>Crear nueva receta</h2>
+    <h3 class="h6 mb-4 text-danger">*Todos los campos son obligatorios*</h3>
 
     <!-- FORMULARIO -->
     <form method="post" asp-controller="Receta" asp-action="CrearReceta" enctype="multipart/form-data">
@@ -42,9 +42,10 @@
                                id="ingredientSearch"
                                class="form-control shadow-none"
                                placeholder="Buscar ingrediente..."
-                               autocomplete="off">
-                        <button type="button" id="clearIngredientSearch" class="btn btn-outline-secondary shadow-none">
-                            <i class="bi bi-x"></i>
+                               autocomplete="off"
+                               aria-controls="ingredientSuggestions" />
+                        <button type="button" id="clearIngredientSearch" aria-label="Limpiar búsqueda de ingredientes" class="btn btn-outline-secondary shadow-none">
+                            <i class="bi bi-x" aria-hidden="true"></i>
                         </button>
                     </div>
 
@@ -75,7 +76,7 @@
             <!-- Para cuántas personas -->
             <div class="col-12 col-md-6">
                 <label asp-for="Comensales" class="form-label">Personas</label>
-				<select asp-for="Comensales" name="Comensales" class="form-select shadow-none" @* required *@>
+				<select asp-for="Comensales" name="Comensales" class="form-select shadow-none">
                     <option value="">Selecciona...</option>
                     <option value="1">1 persona</option>
                     <option value="2">2 personas</option>
@@ -91,13 +92,18 @@
                     <div class="row row-cols-2 g-1">
                         @foreach (TipoComida tipo in Model.CheckTiposComida)
                         {
+                            var idChk = $"tipo_{tipo.IdTipoComida}";
+
                             <div class="col">
                                 <div class="form-check">
                                     <input class="form-check-input shadow-none"
                                            type="checkbox"
+                                           id="@idChk"
                                            name="TiposComida"
                                            value="@tipo.IdTipoComida" />
-                                    <label class="form-check-label">@tipo.DescripcionTipoComida</label>
+                                    <label class="form-check-label" for="@idChk">
+                                        @tipo.DescripcionTipoComida
+                                    </label>
                                 </div>
                             </div>
                         }
@@ -140,6 +146,7 @@
                         <textarea id="stepText"
                                   class="form-control shadow-none"
                                   rows="3"
+                                  name="StepText"
                                   aria-describedby="stepHelp"></textarea>
                         <div id="stepHelp" class="form-text">
                             Escribe el paso y pulsa <strong>Añadir paso</strong>. Luego podrás editarlo o eliminarlo.
@@ -159,11 +166,7 @@
                         class="list-group list-group-numbered"
                         aria-live="polite"
                         aria-label="Lista de pasos de la receta">
-                        @* C#: aquí podrías rellenar pasos existentes si editas una receta *@
                     </ol>
-
-                    <!-- C#: aquí puedes tener un input oculto donde guardes los pasos serializados -->
-                    @* <input type="hidden" name="PasosJson" id="PasosJson" /> *@
                 </section>
 
                 <div class="form-group">

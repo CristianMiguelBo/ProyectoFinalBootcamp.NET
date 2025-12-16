@@ -295,6 +295,10 @@
     }
 
     #weekNav {
-        text-align: center;
+        display: inline !important;
     }
+        #weekNav > div.d-flex > div, #weekNav > div:nth-child(1) {
+            justify-content: center;
+            text-align:center;
+        }
 }
