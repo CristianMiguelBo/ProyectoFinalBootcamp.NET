@@ -128,73 +128,136 @@ namespace DietNET.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult QuitarRecetaDeEntrada(int idEntradaPlan)
         {
-            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
-            entradaPlanDAL.QuitarRecetaDeEntrada(idEntradaPlan);
+            BorrarRecetaDeEntrada(idEntradaPlan);
 
             return RedirectToAction(nameof(PlanSemanal));
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult GeneradorSemanal(int idPlanSemanal)
+        public void BorrarRecetaDeEntrada(int idEntradaPlan)
         {
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            entradaPlanDAL.QuitarRecetaDeEntrada(idEntradaPlan);
+        }
+
+        [HttpGet]
+        public IActionResult BorrarEntradasDelPlanSemanalActual(int? planSemanalID)
+        {
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            List<EntradaPlane> ListaEntradas = entradaPlanDAL.GetEntradasPlanByPlanSemanalIDSmall(planSemanalID);
+
+            foreach (var entrada in ListaEntradas)
+            {
+                BorrarRecetaDeEntrada(entrada.IdEntradaPlan);
+            }
+
+            PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
+            PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(planSemanalID);
+
+            return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
+        }
+
+        public IActionResult GeneradorSemanal(int? planSemanalID)
+        {
+            // 1. Validaciones básicas e inicialización (SIN CAMBIOS)
+            if (planSemanalID == null) return RedirectToAction(nameof(PlanSemanal));
+
             PlanSemanalDAL planSemanalDAL = new PlanSemanalDAL(_context);
             EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            RecetaDAL recetaDAL = new RecetaDAL(_context);
+            Random random = new Random();
 
-            PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(idPlanSemanal);
+            // Carga Masiva (Eager Loading)
+            List<Receta> bibliotecaRecetas = recetaDAL.GetAllReceta();
 
-            // 1.Coger las entradas vacias de un PlanSemanal
-            List<EntradaPlane> entradasVacias = entradaPlanDAL.GetEntradasPlanSinRecetaByPlanSemanalID(idPlanSemanal);
+            // Obtener info del plan (para el return final)
+            PlanSemanal planActual = planSemanalDAL.GetPlanSemanalById(planSemanalID);
 
-            // 2.Rellenar con una receta que cumpla x condiciones:
-            //      2.1. Que la receta no este ya en el mimso dia
-            //      2.2. Que la receta no haya estado presente en el dia anterior
-            //      (Si no hay recetas disponibles que cumplan esos requisitos dejar vacio)
+            if (planActual == null) return RedirectToAction(nameof(PlanSemanal));
+
+            if (bibliotecaRecetas == null || bibliotecaRecetas.Count == 0)
+            {
+                TempData["MensajeCalendario"] = "⚠️ No tienes recetas en tu biblioteca.";
+                return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
+            }
+
+            // Traemos TODAS las entradas del plan (llenas y vacías)
+            List<EntradaPlane> todasLasEntradas = entradaPlanDAL.GetEntradasPlanByPlanSemanalIDSmall(planSemanalID);
+
+            // Separamos en memoria las que vamos a rellenar
+            List<EntradaPlane> entradasVacias = todasLasEntradas
+                                                .Where(e => e.Fkreceta == null)
+                                                .ToList();
+
+            if (entradasVacias.Count == 0)
+            {
+                TempData["MensajeCalendario"] = "⚠️ El plan ya está completo.";
+                return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
+            }
+
+            // Mapa de Uso en Memoria (SIN CAMBIOS)
+            Dictionary<int, HashSet<int>> mapaUsoSemanal = new Dictionary<int, HashSet<int>>();
+            for (int i = 1; i <= 7; i++) mapaUsoSemanal[i] = new HashSet<int>();
+
+            foreach (var ent in todasLasEntradas.Where(e => e.Fkreceta != null))
+            {
+                if (ent.FkdiaSemana.HasValue)
+                {
+                    mapaUsoSemanal[ent.FkdiaSemana.Value].Add(ent.Fkreceta.Value);
+                }
+            }
+
+
+            // -----------------------------------------------------------------------
+            // 3. El Bucle Rápido (Corregido para relación N:M)
+            // -----------------------------------------------------------------------
             foreach (EntradaPlane entrada in entradasVacias)
             {
-                // Coger entradasdel mismo dia, del anterior y proximo
-                List<Receta> recetasParaRellenar = GetRecetasUsadasActualAnteriorProximo(planActual, entrada);
+                int diaActual = entrada.FkdiaSemana.Value;
+                int tipoComidaId = entrada.FktipoComida.Value; // <-- ID del TipoComida que buscamos
+                int diaAyer = diaActual - 1;
+                int diaManana = diaActual + 1;
 
-                GetBiblioteca();
+                // ... [Restricciones temporales (idsProhibidos)] ...
+
+                // Construimos la lista de IDs prohibidos (sin cambios)
+                HashSet<int> idsProhibidos = new HashSet<int>();
+
+                // Restricciones temporales (Hoy, Ayer, Mañana)
+                idsProhibidos.UnionWith(mapaUsoSemanal[diaActual]);
+                if (diaAyer >= 1) idsProhibidos.UnionWith(mapaUsoSemanal[diaAyer]);
+                if (diaManana <= 7) idsProhibidos.UnionWith(mapaUsoSemanal[diaManana]);
+
+
+                // ** CAMBIO CLAVE AQUÍ: Filtrado N:M **
+                List<Receta> candidatos = bibliotecaRecetas
+                                            // 1. Filtramos por el TipoComida usando la colección de navegación
+                                            // (Asumiendo que la propiedad se llama 'FktipoComidas' o similar)
+                                            // Usamos Any() para verificar si la colección contiene el ID necesario.
+                                            .Where(r => r.RecetaTipoComida.Any(tc => tc.FkidTipoComida == tipoComidaId))
+
+                                            // 2. Filtramos por las recetas que no se hayan usado recientemente
+                                            .Where(r => !idsProhibidos.Contains(r.IdReceta))
+                                            .ToList();
+
+                // ... [Resto de la lógica de asignación (SIN CAMBIOS)] ...
+
+                if (candidatos.Count > 0)
+                {
+                    // Elegir receta
+                    Receta elegida = candidatos[random.Next(candidatos.Count)];
+
+                    // A. MODIFICAR EL OBJETO EN MEMORIA
+                    entrada.Fkreceta = elegida.IdReceta;
+
+                    // B. ACTUALIZAR EL MAPA EN MEMORIA (para la siguiente iteración)
+                    mapaUsoSemanal[diaActual].Add(elegida.IdReceta);
+                }
             }
 
-            return View();
-        }
+            _context.SaveChanges();
 
-        private List<Receta> GetRecetasUsadasActualAnteriorProximo(PlanSemanal planActual, EntradaPlane entradaActual)
-        {
-            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
-            List<Receta> recetasBetadas = new List<Receta>();
-
-            // 1. reciger el dia entero (mismo plan, mismo diaSemana)
-            recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, entradaActual.FkdiaSemana));
-
-            // 2. recoger del dia anterior
-            if (entradaActual.FkdiaSemana > 1)
-            {
-                recetasBetadas.AddRange(entradaPlanDAL.GetRecetasUsadas(planActual.IdPlanSemanal, (entradaActual.FkdiaSemana - 1)));
-            }
-
-            // 3. recoger del dia siguiente
-
-            return recetasBetadas;
-        }
-
-        private List<Receta> GetBiblioteca()
-        {
-            List<Receta> biblioteca = new List<Receta>();
-            int userID = (int)HttpContext.Session.GetInt32("IDUsuario");
-
-            RecetaDAL recetaDAL = new RecetaDAL(_context);
-            FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
-
-            List<Receta> recetasUsuario = recetaDAL.RecetasByUserID(userID);
-            List<Receta> recetasFavoritas = favoritoDAL.GetFavoritasByUsuario(userID);
-
-            biblioteca.AddRange(recetasUsuario);
-            biblioteca.AddRange(recetasFavoritas);
-
-            return biblioteca;
+            TempData["MensajeCalendario"] = "✅ Plan generado en tiempo récord.";
+            return RedirectToAction(nameof(PlanSemanal), new { inicioSemana = planActual.InicioSemana });
         }
 
     }

@@ -32,6 +32,14 @@ namespace DietNET.DAL
 
             return recetas;
         }
+
+        public List<Receta> GetAllRecetaSmall()
+        {
+            var recetas = _context.Recetas
+                .ToList();
+            return recetas;
+        }
+
         public Receta GetRecetaByIdSmall(int idReceta)
         {
             var receta = _context.Recetas
@@ -39,7 +47,7 @@ namespace DietNET.DAL
             return receta;
         }
 
-        public Receta GetRecetaById(int idReceta)
+        public Receta GetRecetaById(int? idReceta)
         {
             var receta = _context.Recetas
                 .Include(r => r.RecetaTipoComida)

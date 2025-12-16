@@ -98,6 +98,27 @@ namespace DietNET.DAL
 
         }
 
+        public List<EntradaPlane> GetEntradasPlanByPlanSemanalIDSmall(int? planSemanalID)
+        {
+            List<EntradaPlane> entradasDelPlan = new List<EntradaPlane>();
+
+            try
+            {
+                entradasDelPlan = _context.EntradaPlanes
+                    .Include(r => r.FktipoComidaNavigation)
+                    .Where(e => e.FkplanSemanalNavigation.IdPlanSemanal == planSemanalID)
+                    .ToList();
+
+                return entradasDelPlan;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"!!! -> GetEntradasPlanByPlanSemanalID exception:\n{ex.Message}");
+                return entradasDelPlan;
+            }
+
+        }
+
         public List<EntradaPlane> GetEntradasPlanSinRecetaByPlanSemanalID(int? planSemanalID)
         {
             List<EntradaPlane> entradasVaciasDelPlan = new List<EntradaPlane>();
@@ -118,25 +139,24 @@ namespace DietNET.DAL
 
         }
 
-        public List<Receta> GetRecetasUsadas(int planSemanalID, int? diaSemanaID)
+        public List<EntradaPlane> GetRecetasUsadas(int? planSemanalID, int? diaSemanaID)
         {
-            List<Receta> recetasUsadas = new List<Receta>();
-            List<EntradaPlane> entradaDia = new List<EntradaPlane>();
+            List<EntradaPlane> entradasDia = new List<EntradaPlane>();
 
             try
             {
-                entradaDia = GetEntradasPlanByPlanSemanalID(planSemanalID)
+                entradasDia = GetEntradasPlanByPlanSemanalID(planSemanalID)
                     .Where(e => e.FkdiaSemana == diaSemanaID)
                     .Where(e => e.Fkreceta != null)
                     .ToList();
 
                 // devuelve entradas con recetas null?
-                return recetasUsadas;
+                return entradasDia;
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"!!! -> GetRecetasUsadas exception:\n{ex.Message}");
-                return recetasUsadas;
+                return entradasDia;
             }
 
         }
