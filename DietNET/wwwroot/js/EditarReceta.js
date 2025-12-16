@@ -182,8 +182,8 @@ function renderIngredientsTable() {
             </td>
             <td>
                 <div class="input-group input-group-sm">
-                    <input type="text" class="form-control cantidad shadow-none" name="Cantidades" value="${htmlAttributeEncode(ing.cantidad)}" placeholder="Cantidad" aria-label="Cantidad para ${escapeHtml(ing.nombre)}">
-                    <select class="form-select shadow-none" name="Unidades" aria-label="Unidad para ${escapeHtml(ing.nombre)}">
+                    <input type="text" class="form-control cantidad shadow-none" name="Cantidades" value="${htmlAttributeEncode(ing.cantidad)}" placeholder="Cantidad" aria-label="Cantidad">
+                    <select class="form-select shadow-none" name="Unidades" aria-label="Unidad">
                         <option value="" disabled ${ing.unidadId === null ? "selected" : ""}>Elige</option>
                         ${options}
                     </select>

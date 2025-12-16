@@ -210,10 +210,10 @@ function renderIngredientsTable() {
                 name="Cantidades"
                 value="${ing.cantidad}"
                 placeholder="Cantidad"
-                aria-label="Cantidad para ${escapeHtml(ing.nombre)}">
+                aria-label="Cantidad">
                 <select class="form-select shadow-none"
                     name="Unidades"
-                    aria-label="Unidad para ${escapeHtml(ing.nombre)}">
+                    aria-label="Unidad">
                     <option value="" disabled ${ing.unidadId === null ? "selected" : ""}>Elige</option>
                     ${options}
                 </select>
