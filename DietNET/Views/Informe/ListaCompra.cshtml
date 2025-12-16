@@ -3,10 +3,12 @@
 
 @{
     ViewData["Title"] = "Lista de Compra";
+	Layout = null;
 }
 <!DOCTYPE html>
 <html>
 <head>
+    <img class="mb-4" src="/recursos/logo.png" />
     <title>Lista de la compra @Model.FechaInicioSemana</title>
     <style>
         body {
@@ -14,6 +16,10 @@
             background-color: #f8f9fa;
             margin: 20px;
             color: #333;
+        }
+
+        img {
+            width: 100px;
         }
 
         h1 {
