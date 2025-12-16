@@ -121,11 +121,19 @@ namespace DietNET.Controllers
             RecetasIngredientesDAL recetasIngredientesDAL = new RecetasIngredientesDAL(_context);
             RecetaTipoComidasDAL recetaTipoComidasDAL = new RecetaTipoComidasDAL(_context);
             FavoritoDAL favoritoDAL = new FavoritoDAL(_context);
+            EntradaPlanDAL entradaPlanDAL = new EntradaPlanDAL(_context);
+            
 
             pasosRecetaDAL.DeletePasosRecetaByRecetaId(IdReceta);
             recetasIngredientesDAL.DeleteRecetaIngredienteByRecetaId(IdReceta);
             recetaTipoComidasDAL.DeleteRecetaTipoComidasByRecetaId(IdReceta);
             favoritoDAL.EliminarFavoritoByIdReceta(IdReceta);
+            var entradasPlan = entradaPlanDAL.GetEntradasPlanByIdReceta(IdReceta);
+
+            foreach (var entrada in entradasPlan)
+            {
+                entradaPlanDAL.QuitarRecetaDeEntrada(entrada.IdEntradaPlan);
+            }
 
             string imgRecetaRuta = recetaDAL.GetRecetaById(IdReceta).ImgRecetaRuta;
             FilesHelper.DeleteImage(imgRecetaRuta, ImageFolder.Receta);

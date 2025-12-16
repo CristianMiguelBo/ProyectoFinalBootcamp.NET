@@ -34,10 +34,14 @@
     font-size: 14px;
 }
 
-#btnAuto, #btnPDF {
+#btnAuto, #btnPDF, #btnVaciar {
     border: 1px solid black;
     height: 2.375rem;
     background-color: #e9f0ce;
+}
+
+#btnAuto, #btnPDF, #btnVaciar {
+    align-content: center;
 }
 
 #btnPDF {
@@ -45,7 +49,7 @@
     padding: 6px 12px;
 }
 
-    #btnPDF:hover, #btnAuto:hover {
+    #btnPDF:hover, #btnAuto:hover, #btnVaciar:hover {
         background-color: #cfdd56;
     }
 
