@@ -5,8 +5,7 @@ namespace DietNET.Models.ViewModels
     public class LoginViewModel
     {
         [Required(ErrorMessage = "El correo electrónico es obligatorio")]
-        //[EmailAddress(ErrorMessage = "Ingrese un correo electrónico válido")] // TODO: Descomentar
-        [Display(Name = "Correo electrónico")]
+        [EmailAddress(ErrorMessage = "Ingrese un correo electrónico válido")]
         [StringLength(100, ErrorMessage = "El correo no puede superar los 100 caracteres")]
         public string Email { get; set; } = string.Empty;
 
