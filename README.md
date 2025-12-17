@@ -41,7 +41,7 @@ Editar Perfil
 ## Instalación y despliegue
 Clonar el repositorio:
 
-https://github.com/carmenppc89/DietNET.git
+https://github.com/CristianMiguelBo/ProyectoFinalBootcamp.NET.git
 
 ## Tecnologías
 Frameworks: asp.NET, Entity Framework
