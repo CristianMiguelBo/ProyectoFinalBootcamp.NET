@@ -1,0 +1,174 @@
+﻿CREATE TABLE Usuarios (
+    IdUsuario INT IDENTITY(1,1) PRIMARY KEY,
+    EmailUsuario VARCHAR(50) NOT NULL,
+    PasswordHash VARBINARY(MAX) NOT NULL,
+    PasswordSalt VARBINARY(MAX) NOT NULL,
+    NombreUsuario VARCHAR(50),
+    FotoPerfil NVARCHAR(MAX),
+    FechaRegistroUsuario DATE,
+    ObjetivoCalUsuario INT,
+    DescripcionUsuario VARCHAR(200)
+);
+
+
+CREATE TABLE PlanSemanal (
+    IdPlanSemanal INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdUsuario INT FOREIGN KEY REFERENCES Usuarios(IdUsuario),
+    InicioSemana DATE
+);
+
+
+CREATE TABLE DiaSemanas (
+    IdDiaSemana INT IDENTITY(1,1) PRIMARY KEY,
+    DescripcionDiaSemana NCHAR(50)
+);
+
+
+CREATE TABLE TipoComidas (
+    IdTipoComida INT IDENTITY(1,1) PRIMARY KEY,
+    DescripcionTipoComida NCHAR(50)
+);
+
+
+CREATE TABLE Dificultades (
+    IdDificultad INT IDENTITY(1,1) PRIMARY KEY,
+    DescripcionDificultad NVARCHAR(50)
+);
+
+
+CREATE TABLE Recetas (
+    IdReceta INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdUsuario INT FOREIGN KEY REFERENCES Usuarios(IdUsuario),
+    Titulo NVARCHAR(150),
+    Descripcion NVARCHAR(MAX),
+    TiempoPreparacionMin INT,
+    Comensales INT,
+    MeGusta INT,
+    ImgRecetaRuta NVARCHAR(MAX),
+    FKIdDificultad INT FOREIGN KEY REFERENCES Dificultades(IdDificultad),
+    EsPublica bit
+);
+
+
+CREATE TABLE PasoRecetas (
+    IdPasosReceta INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdReceta INT FOREIGN KEY REFERENCES Recetas(IdReceta),
+    Paso INT,
+    DescripcionPaso VARCHAR(255)
+);
+
+
+CREATE TABLE CategoriaIngredientes (
+    IdCategoriaIngredientes INT IDENTITY(1,1) PRIMARY KEY,
+    DescripcionCategoriaIngredientes VARCHAR(30)
+);
+
+
+CREATE TABLE Ingredientes (
+    IdIngredientes INT IDENTITY(1,1) PRIMARY KEY,
+    NombreIngredientes VARCHAR(100),
+    KCalX100gr DECIMAL(5,2)
+);
+
+
+CREATE TABLE Unidades (
+    IdUnidad INT IDENTITY(1,1) PRIMARY KEY,
+    DescripcionUnidad VARCHAR(50),
+    DiminutivoUnidad VARCHAR(20)
+);
+
+
+CREATE TABLE RecetaIngredientes (
+    IdRecetasIngredientes INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdReceta INT FOREIGN KEY REFERENCES Recetas(IdReceta),
+    FKIdIngrediente INT FOREIGN KEY REFERENCES Ingredientes(IdIngredientes),
+    Cantidad DECIMAL(6,2),
+    FKIdUnidad INT FOREIGN KEY REFERENCES Unidades(IdUnidad)
+);
+
+
+CREATE TABLE Alergenos (
+    IdAlergeno INT IDENTITY(1,1) PRIMARY KEY,
+    DescripcionAlergeno NCHAR(50)
+);
+
+
+CREATE TABLE Restricciones (
+    IdRestriccion INT IDENTITY(1,1) PRIMARY KEY,
+    NombreRestriccion NCHAR(50),
+    DescripcionRestriccion VARCHAR(255)
+);
+
+
+CREATE TABLE EntradaPlanes (
+    IdEntradaPlan INT IDENTITY(1,1) PRIMARY KEY,
+    FKPlanSemanal INT FOREIGN KEY REFERENCES PlanSemanal(IdPlanSemanal),
+    FKDiaSemana INT FOREIGN KEY REFERENCES DiaSemanas(IdDiaSemana),
+    FKTipoComida INT FOREIGN KEY REFERENCES TipoComidas(IdTipoComida),
+    FKReceta INT FOREIGN KEY REFERENCES Recetas(IdReceta),
+    FKIngrediente INT FOREIGN KEY REFERENCES Ingredientes(IdIngredientes)
+);
+
+
+CREATE TABLE UsuarioRecetaFavoritas (
+    IdUsuarioRecetaFavorita INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdUsuario INT NOT NULL,
+    FKIdReceta INT NOT NULL,
+    FechaAgregado DATE DEFAULT GETDATE(),
+    FOREIGN KEY (FKIdUsuario) REFERENCES Usuarios(IdUsuario),
+    FOREIGN KEY (FKIdReceta) REFERENCES Recetas(IdReceta)
+);
+
+
+CREATE TABLE UsuarioAlergenos (
+    IdUsuarioAlergeno INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdUsuario INT NOT NULL,
+    FKIdAlergeno INT NOT NULL,
+    FOREIGN KEY (FKIdUsuario) REFERENCES Usuarios(IdUsuario),
+    FOREIGN KEY (FKIdAlergeno) REFERENCES Alergenos(IdAlergeno)
+);
+
+
+CREATE TABLE UsuarioRestricciones (
+    IdUsuarioRestriccion INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdUsuario INT NOT NULL,
+    FKIdRestriccion INT NOT NULL,
+    FOREIGN KEY (FKIdUsuario) REFERENCES Usuarios(IdUsuario),
+    FOREIGN KEY (FKIdRestriccion) REFERENCES Restricciones(IdRestriccion)
+);
+
+
+CREATE TABLE RecetaTipoComidas (
+    IdRecetaTipoComida INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdReceta INT NOT NULL,
+    FKIdTipoComida INT NOT NULL,
+    FOREIGN KEY (FKIdReceta) REFERENCES Recetas(IdReceta),
+    FOREIGN KEY (FKIdTipoComida) REFERENCES TipoComidas(IdTipoComida)
+);
+
+
+CREATE TABLE AlergenoIngredientes (
+    IdAlergenoIngrediente INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdAlergeno INT NOT NULL,
+    FKIdIngrediente INT NOT NULL,
+    FOREIGN KEY (FKIdAlergeno) REFERENCES Alergenos(IdAlergeno),
+    FOREIGN KEY (FKIdIngrediente) REFERENCES Ingredientes(IdIngredientes)
+);
+
+
+CREATE TABLE CategoriaIngredienteRestricciones (
+    IdCategoriaIngredienteRestriccion INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdCategoriaIngrediente INT NOT NULL,
+    FKIdRestriccion INT NOT NULL,
+    FOREIGN KEY (FKIdCategoriaIngrediente) REFERENCES CategoriaIngredientes(IdCategoriaIngredientes),
+    FOREIGN KEY (FKIdRestriccion) REFERENCES Restricciones(IdRestriccion)
+);
+
+
+CREATE TABLE IngredienteCategoriaIngredientes (
+    IdIngredienteCategoriaIngrediente INT IDENTITY(1,1) PRIMARY KEY,
+    FKIdIngrediente INT NOT NULL,
+    FKIdCategoriaIngrediente INT NOT NULL,
+    FOREIGN KEY (FKIdIngrediente) REFERENCES Ingredientes(IdIngredientes),
+    FOREIGN KEY (FKIdCategoriaIngrediente) REFERENCES CategoriaIngredientes(IdCategoriaIngredientes)
+);
